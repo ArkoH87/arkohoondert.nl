@@ -605,6 +605,7 @@ function bouw() {
     { map: 'bedankt', titel: 'Bijna klaar · Arko Hoondert', beschrijving: 'Bevestig je inschrijving voor Waarvoor doe je het?.', robots: 'noindex, follow' },
     { map: 'bevestigd', titel: 'Gelukt · Arko Hoondert', beschrijving: 'Je inschrijving voor Waarvoor doe je het? is bevestigd.', robots: 'noindex, follow' },
     // Gratis downloads: landingspagina's (geïndexeerd), de gedeelde inboxpagina en de downloadpagina's (niet geïndexeerd).
+    { map: 'gratis', titel: 'Gratis om mee te beginnen · Arko Hoondert', beschrijving: 'Gratis werkbladen, gidsen, de 4R-scan en het eerste hoofdstuk van Keuzes die standhouden. Kies wat past bij de vraag die nu speelt.' },
     { map: '4r-scan', titel: 'De 4R-scan: houden jouw keuzes stand? · Arko Hoondert', beschrijving: 'In vijf minuten zie je welke van de vier poorten bij jou het eerst wiebelt: richting, rust, ritme of ruimte. Gratis, met de eerstvolgende stap. Je antwoorden blijven in je browser.' },
     ...GRATIS.map((g) => ({ map: `gratis/${g.slug}`, titel: `${g.titel} · Arko Hoondert`, beschrijving: g.beschrijving })),
     ...GRATIS.map((g) => ({ map: `gratis/${g.slug}/download`, titel: `Je download · Arko Hoondert`, beschrijving: g.beschrijving, robots: 'noindex, follow' })),
@@ -621,7 +622,7 @@ function bouw() {
   const vandaag = new Date().toISOString().slice(0, 10);
   const urls = [
     `  <url><loc>${SITE}/</loc><lastmod>${vandaag}</lastmod></url>`,
-    ...['levensplan', 'werkwijze', 'kennismaken', 'nieuwsbrief', 'zeeland', '4r-scan', ...GRATIS.map((g) => `gratis/${g.slug}`)].map((m) => `  <url><loc>${SITE}/${m}/</loc><lastmod>${vandaag}</lastmod></url>`),
+    ...['levensplan', 'werkwijze', 'kennismaken', 'nieuwsbrief', 'zeeland', '4r-scan', 'gratis', ...GRATIS.map((g) => `gratis/${g.slug}`)].map((m) => `  <url><loc>${SITE}/${m}/</loc><lastmod>${vandaag}</lastmod></url>`),
     ...(existsSync(join(ROOT, 'hetgesprek', '_tekst.md')) ? [`  <url><loc>${SITE}/hetgesprek/</loc><lastmod>${vandaag}</lastmod></url>`] : []),
     ...(existsSync(join(ROOT, 'over', '_tekst.md')) ? [`  <url><loc>${SITE}/over/</loc><lastmod>${vandaag}</lastmod></url>`] : []),
     ...['en/', 'en/about/', 'en/staying-for-good/', 'en/introduction/', 'en/guide/'].map((m) => `  <url><loc>${SITE}/${m}</loc><lastmod>${vandaag}</lastmod></url>`),
