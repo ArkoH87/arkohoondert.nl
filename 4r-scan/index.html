@@ -384,15 +384,21 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .scan-stap { background: var(--klei); padding: 22px 24px; border-radius: 4px; margin: 16px 0 28px; }
 .scan-stap p { margin: 0; }
 .scan-ctas { display: flex; gap: 10px; flex-wrap: wrap; margin: 20px 0 8px; }
+.scan-held { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 48px; align-items: center; margin-bottom: 40px; }
+.scan-held .kop { margin-bottom: 0; }
+.scan-held img { display: block; width: 100%; height: auto; border: 1px solid #dcd4c5; box-shadow: 0 1px 2px rgba(24,48,38,.06), 0 14px 30px rgba(24,48,38,.12); }
+@media (max-width: 640px) { .scan-held { grid-template-columns: minmax(0, 1fr) 92px; gap: 16px; align-items: start; margin-bottom: 32px; } .scan-held img { box-shadow: none; } }
 @media (max-width: 520px) { .scan-meter { grid-template-columns: 74px minmax(0, 1fr); } .scan-meter span:last-child { grid-column: 2; } }
 </style>
 <section aria-labelledby="h-scan" style="padding-block:clamp(40px,6vw,88px)">
   <div class="wrap smal">
-    <img src="/4r-scan/omslag-4r-scan.webp" alt="Omslag van De 4R-scan" width="200" height="300" style="display:block;width:200px;height:auto;margin:0 0 32px;border:1px solid #dcd4c5">
+    <div class="scan-held">
     <div class="kop">
       <p class="kicker">De 4R-scan · Gratis</p>
       <h1 id="h-scan">Houden jouw keuzes <span class="lat">stand</span>?</h1>
       <p class="rust">In vijf minuten zie je welke van de vier poorten bij jou het eerst gaat wiebelen als het leven beweegt. Met de eerstvolgende stap, direct te doen.</p>
+    </div>
+    <img src="/4r-scan/omslag-4r-scan.webp" alt="Omslag van De 4R-scan" width="400" height="600">
     </div>
     <div class="scan-poorten" aria-label="De vier poorten">
       <div><b>Richting</b>Waar leef je voor, en dient deze keuze dat?</div>
