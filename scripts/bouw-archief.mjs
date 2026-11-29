@@ -536,7 +536,7 @@ function overPagina() {
 </section>`;
   return pagina({
     titel: 'Over mij · Arko Hoondert',
-    beschrijving: 'Rugbyinternational, tien jaar fondsenwerving, opgebrand, opnieuw begonnen. Nu financieel levensplanner in Zeeland. Het verhaal van Arko Hoondert.',
+    beschrijving: 'Oud-rugbyinternational, vijftien jaar werk voor goede doelen, nu financieel levensplanner in Zeeland. Ik help mensen keuzes maken die standhouden.',
     canoniek: `${SITE}/over/`,
     ogType: 'profile',
     jsonld: { '@context': 'https://schema.org', '@type': 'ProfilePage', url: `${SITE}/over/`, inLanguage: 'nl', mainEntity: { '@type': 'Person', name: 'Arko Hoondert', jobTitle: 'Financieel levensplanner', url: SITE } },
