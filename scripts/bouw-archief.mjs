@@ -505,6 +505,22 @@ function overPagina() {
       <li>Afspraken regel je als de zon schijnt.</li>
       <li>Je weet vooraf wat het kost.</li>
     </ol>
+    <h2>Wat anderen zagen</h2>
+    <div class="stemmen">
+      <figure class="stem">
+        <blockquote><p>“Ik heb Arko leren kennen als iemand die zeer ideëel gedreven is maar ratio, verstand en analytisch vermogen gebruikt om deze ideële doelen waar te maken. Hij onderhoudt voortdurend contacten, kan goed en geduldig omgaan met feedback, is empathisch en verbindend maar verliest nimmer het grotere doel uit het oog.”</p></blockquote>
+        <figcaption><b>Margo Mulder</b><span>Nu burgemeester van Bergen op Zoom, over onze samenwerking voor KWF bij de Ride for the Roses in Goes (2021)</span></figcaption>
+      </figure>
+      <figure class="stem">
+        <blockquote><p>“Sommige mensen maken indruk zodra ze een ruimte binnenkomen. Arko is zo iemand. Naast zijn kwaliteiten als speler viel hij op doordat hij begrijpt hoe mensen en teams werken, en wat hen motiveert om een stap extra te zetten. Zorg voor de ander is een van zijn kernwaarden, en die loopt als een rode draad door alles wat hij sindsdien heeft gedaan.”</p></blockquote>
+        <figcaption><b>Kees Blaas</b><span>Performance Reviewer bij Rugby Europe, over onze tijd bij Utrecht Rugby Club (2025)</span></figcaption>
+      </figure>
+      <figure class="stem">
+        <blockquote><p>“Feitelijk, analytisch, warm en intelligent. Altijd bereid om te leren en te groeien, als professional en als mens.”</p></blockquote>
+        <figcaption><b>Pascal Lansink-Bastemeijer</b><span>Bestuurder, oud-collega (2021)</span></figcaption>
+      </figure>
+    </div>
+    <p class="stem-noot">Uit aanbevelingen op LinkedIn, van mensen met wie ik werkte en speelde. Geen klanten van mijn praktijk. Kees en Pascal schreven in het Engels; de vertaling is van mij.</p>
     <h2>Achtergrond</h2>
     <ul class="achtergrond">
       <li><b>MBA</b><span>Quantic School of Business and Technology</span></li>

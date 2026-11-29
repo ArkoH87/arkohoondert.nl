@@ -268,3 +268,13 @@ body { font-size: 18px; }
 .aanmeld input::placeholder { color: var(--polder-500); }
 .aanmeld .knop { width: 100%; min-height: 54px; justify-content: center; font-size: 17px; }
 .aanmeld .hulp { margin: 0 !important; font: 400 14.5px/1.4 var(--sans) !important; color: var(--polder-500) !important; }
+
+/* Wat anderen zagen (/over/) */
+.stemmen { border-top: 1px solid var(--polder); }
+.stem { margin: 0; padding: 22px 0; border-bottom: 1px solid var(--lijn); }
+.stem blockquote { margin: 0; }
+.stem blockquote p { margin: 0; font: 300 20px/1.6 var(--serif); color: var(--polder-900); }
+.stem figcaption { display: grid; gap: 2px; margin-top: 12px; font-family: var(--sans); }
+.stem figcaption b { font-weight: 600; color: var(--polder); }
+.stem figcaption span { font-size: 15px; color: var(--polder-500); }
+.stem-noot { margin: 12px 0 0; font: 400 14.5px/1.45 var(--sans); color: var(--polder-500); }
