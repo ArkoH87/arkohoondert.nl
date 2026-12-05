@@ -82,7 +82,11 @@ function kopUitSchil(canoniek) {
 }
 const voetUitSchil = () => schil().match(/<footer class="voet donker">[\s\S]*?<\/footer>/)[0];
 
-function pagina({ titel, beschrijving, canoniek, ogType = 'website', jsonld, inhoud }) {
+// Deelafbeelding: standaard de dijkfoto; Waarvoor doe je het? (edities, overzicht, aanmeldpagina) toont het portret.
+const OG_DIJK = 'arko-hoondert-og.jpg';
+const OG_PORTRET = 'arko-hoondert-og-portret.jpg';
+
+function pagina({ titel, beschrijving, canoniek, ogType = 'website', jsonld, inhoud, ogImage = OG_DIJK }) {
   return `<!doctype html>
 <html lang="nl">
 <head>
@@ -101,7 +105,7 @@ function pagina({ titel, beschrijving, canoniek, ogType = 'website', jsonld, inh
 <meta property="og:url" content="${canoniek}">
 <meta property="og:title" content="${esc(titel)}">
 <meta property="og:description" content="${esc(beschrijving)}">
-<meta property="og:image" content="${SITE}/arko-hoondert-og.jpg">
+<meta property="og:image" content="${SITE}/${ogImage}">
 <link rel="preload" href="/fonts/instrument-sans-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/literata-300.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/waarvoor-doe-je-het/stijl.css">
@@ -166,6 +170,7 @@ ${aanmelden()}`;
     beschrijving: e.beschrijving || e.titel,
     canoniek: url,
     ogType: 'article',
+    ogImage: OG_PORTRET,
     jsonld: {
       '@context': 'https://schema.org', '@type': 'Article', headline: e.titel, description: e.beschrijving || undefined,
       datePublished: e.datum, inLanguage: 'nl', url, mainEntityOfPage: url,
@@ -253,6 +258,7 @@ function overzicht(edities) {
     titel: 'Edities · Waarvoor doe je het? · Arko Hoondert',
     beschrijving: 'Alle edities van Waarvoor doe je het?, de nieuwsbrief van Arko Hoondert. Elke zondag één vraag, één inzicht en één stap.',
     canoniek: `${SITE}${PAD}`,
+    ogImage: OG_PORTRET,
     jsonld: { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Waarvoor doe je het?', url: `${SITE}${PAD}`, inLanguage: 'nl', author: { '@type': 'Person', name: 'Arko Hoondert' } },
     inhoud,
   });
@@ -374,7 +380,7 @@ function vulIn(html, edities = []) {
 }
 
 // Pagina's in de schil van de homepage.
-function vanHome({ map, titel, beschrijving, extra = '', kaal = false, jsonld = null, robots = null, edities = [] }) {
+function vanHome({ map, titel, beschrijving, extra = '', kaal = false, jsonld = null, robots = null, edities = [], ogImage = null }) {
   const bron = join(ROOT, map, '_sectie.html');
   if (!existsSync(bron)) return null;
   const url = `${SITE}/${map}/`;
@@ -392,6 +398,7 @@ function vanHome({ map, titel, beschrijving, extra = '', kaal = false, jsonld = 
     .replace(/url\((['"]?)fonts\//g, 'url($1/fonts/')
     .replace(`<a class="lnk" href="/${map}/">`, `<a class="lnk" href="/${map}/" aria-current="page">`)
     .replace(`<a class="knop leeg" href="/${map}/">`, `<a class="knop leeg" href="/${map}/" aria-current="page">`);
+  if (ogImage) s = s.replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${SITE}/${ogImage}">`);
   if (kaal) s = s.replace('<header class="balk">', '<header class="balk kaal">');
   if (robots) s = s.replace(/<meta name="robots" content="[^"]*">/, `<meta name="robots" content="${robots}">`);
   return s.replace('<!--@inhoud-->', vulIn(readFileSync(bron, 'utf8'), edities) + extra);
@@ -600,7 +607,7 @@ function bouw() {
     { map: 'levensplan', titel: 'Wat is een levensplan? · Arko Hoondert', beschrijving: 'Een financieel levensplan begint bij hoe je wilt leven en rekent daarna uit wat dat betekent voor je geld. Met een voorbeeld van begin tot eind.', extra: SLOT },
     { map: 'werkwijze', titel: 'Werkwijze en prijzen · Arko Hoondert', beschrijving: 'Kies waar je begint: een levensplan, je testament, geven aan een goed doel of één grote keuze. Vaste prijzen inclusief btw, vooraf op papier. Plus jaarabonnementen.', extra: SLOT, jsonld: faqJsonld('werkwijze', 'Werkwijze en prijzen') },
     { map: 'kennismaken', titel: 'Kennismaken · Arko Hoondert', beschrijving: 'Plan een kosteloze kennismaking van 20 minuten via video. Daarna weet je of een plan je verder helpt.' },
-    { map: 'nieuwsbrief', titel: 'Waarvoor doe je het? · De nieuwsbrief van Arko Hoondert', beschrijving: 'Elke zondag één vraag over je leven en je geld. Gratis, afmelden kan onder elke mail.', kaal: true },
+    { map: 'nieuwsbrief', titel: 'Waarvoor doe je het? · De nieuwsbrief van Arko Hoondert', beschrijving: 'Elke zondag één vraag over je leven en je geld. Gratis, afmelden kan onder elke mail.', kaal: true, ogImage: OG_PORTRET },
     { map: 'zeeland', titel: 'Financiële planning in Zeeland · Arko Hoondert', beschrijving: 'Financiële levensplanning in Zeeland, bij je thuis, buiten of via video. Geen producten, geen provisie, vaste prijs vooraf.', extra: SLOT },
     { map: 'bedankt', titel: 'Bijna klaar · Arko Hoondert', beschrijving: 'Bevestig je inschrijving voor Waarvoor doe je het?.', robots: 'noindex, follow' },
     { map: 'bevestigd', titel: 'Gelukt · Arko Hoondert', beschrijving: 'Je inschrijving voor Waarvoor doe je het? is bevestigd.', robots: 'noindex, follow' },
