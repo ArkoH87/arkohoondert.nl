@@ -6,6 +6,7 @@ onderwerp: Richting
 kort: Acht stenen op de grond, en de vraag hoe je naar de zevende kijkt.
 beschrijving: Voor ondernemers rond de vijftig die leven alsof tijd eindeloos is. Hoeveel stenen heb je nog? Een oefening die laat zien dat kiezen de kern is.
 linkedin: https://www.linkedin.com/pulse/de-acht-stenen-arko-hoondert--tqbke
+offline: ja
 ---
 Een wildernisgids legde acht stenen op de grond en vroeg een man van 56 hoe hij naar de zevende keek.
 

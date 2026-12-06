@@ -51,6 +51,7 @@ Onder `/waarvoor-doe-je-het/` staan alle edities van de nieuwsbrief, nieuwste ee
 | Bestand | Wat |
 | --- | --- |
 | `waarvoor-doe-je-het/_edities/*.md` | De bron: één bestand per editie, met kopblok (nummer, titel, datum, beschrijving, linkedin) |
+| `offline: ja` in het kopblok | Haalt een editie van de site, maar bewaart de bron (zo haalt Kit hem niet opnieuw op). Weghalen en opnieuw bouwen zet hem terug |
 | `scripts/bouw-archief.mjs` | Maakt de pagina's, de doorverwijzing en `sitemap.xml`. Draaien: `node scripts/bouw-archief.mjs` |
 | `scripts/haal-uit-kit.mjs` | Haalt verzonden edities uit Kit (Description begint met `Waarvoor doe je het? \| editie N`) |
 | `.github/workflows/archief.yml` | Elke zondag rond 11.17 uur: ophalen, bouwen, opslaan |

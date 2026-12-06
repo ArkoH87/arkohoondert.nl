@@ -359,7 +359,7 @@ const SLOT = `<section aria-labelledby="h-slot">
   </div>
 </section>`;
 
-const BEST_GELEZEN = ['de-drie-levens', 'de-acht-stenen', 'minder-ballen'];
+const BEST_GELEZEN = ['de-drie-levens', 'minder-ballen'];
 function bestGelezen(edities) {
   const rij = (e) => `<li><a href="${PAD}${e.slug}/"><span class="t"><span class="titel">${esc(e.titel)}</span><time datetime="${e.datum}">${datumNL(e.datum)}</time></span>${e.kort ? `<span class="kort">${esc(e.kort)}</span>` : ''}</a></li>`;
   const lijst = BEST_GELEZEN.map((s) => edities.find((e) => e.slug === s)).filter(Boolean);
@@ -577,6 +577,9 @@ const GRATIS = [
 function bouw() {
   const edities = readdirSync(BRON).filter((f) => f.endsWith('.md'))
     .map((f) => leesEditie(f, readFileSync(join(BRON, f), 'utf8')))
+    // Edities met 'offline: ja' in het kopblok blijven als bron bewaard, maar komen niet op de site.
+    // Het bestand blijft staan zodat haal-uit-kit.mjs het nummer kent en de editie niet opnieuw ophaalt.
+    .filter((e) => (e.offline || '').toLowerCase() !== 'ja')
     .sort((a, b) => b.datum.localeCompare(a.datum) || b.nummer - a.nummer);
 
   const slugs = new Set();
