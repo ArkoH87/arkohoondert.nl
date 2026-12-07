@@ -380,7 +380,7 @@ function vulIn(html, edities = []) {
 }
 
 // Pagina's in de schil van de homepage.
-function vanHome({ map, titel, beschrijving, extra = '', kaal = false, jsonld = null, robots = null, edities = [], ogImage = null }) {
+function vanHome({ map, titel, beschrijving, extra = '', kaal = false, jsonld = null, robots = null, edities = [], ogImage = null, ogAlt = null }) {
   const bron = join(ROOT, map, '_sectie.html');
   if (!existsSync(bron)) return null;
   const url = `${SITE}/${map}/`;
@@ -391,7 +391,7 @@ function vanHome({ map, titel, beschrijving, extra = '', kaal = false, jsonld = 
     .replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${url}">`)
     .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${esc(titel)}">`)
     .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(beschrijving)}">`)
-    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${JSON.stringify(jsonld || { '@context': 'https://schema.org', '@type': 'WebPage', name: titel, url, inLanguage: 'nl', isPartOf: { '@type': 'WebSite', url: SITE } })}</script>`)
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, `<script type="application/ld+json">${JSON.stringify(jsonld || { '@context': 'https://schema.org', '@type': 'WebPage', name: titel, url, inLanguage: 'nl', isPartOf: { '@type': 'WebSite', url: SITE }, ...(ogAlt ? { primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/${ogImage}`, width: 1200, height: 630, caption: ogAlt } } : {}) })}</script>`)
     .replace(/<link rel="preload" as="image"[^>]*>\n?/, '')
     .replace(/href="(favicon\.svg|fonts\/|arko-hoondert)/g, 'href="/$1')
     .replace(/src="(arko-hoondert|fonts\/)/g, 'src="/$1')
@@ -399,6 +399,17 @@ function vanHome({ map, titel, beschrijving, extra = '', kaal = false, jsonld = 
     .replace(`<a class="lnk" href="/${map}/">`, `<a class="lnk" href="/${map}/" aria-current="page">`)
     .replace(`<a class="knop leeg" href="/${map}/">`, `<a class="knop leeg" href="/${map}/" aria-current="page">`);
   if (ogImage) s = s.replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${SITE}/${ogImage}">`);
+  // Eigen deelafbeelding (1200x630) met afmetingen en alt-tekst, zodat LinkedIn en andere platforms hem meteen groot tonen.
+  if (ogImage && ogAlt) s = s.replace(/(<meta property="og:image" content="[^"]*">)/, `$1
+<meta property="og:image:secure_url" content="${SITE}/${ogImage}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(ogAlt)}">
+<meta property="og:site_name" content="Arko Hoondert">`)
+    .replace(/<meta name="twitter:card" content="summary_large_image">/, `<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITE}/${ogImage}">
+<meta name="twitter:image:alt" content="${esc(ogAlt)}">`);
   if (kaal) s = s.replace('<header class="balk">', '<header class="balk kaal">');
   if (robots) s = s.replace(/<meta name="robots" content="[^"]*">/, `<meta name="robots" content="${robots}">`);
   return s.replace('<!--@inhoud-->', vulIn(readFileSync(bron, 'utf8'), edities) + extra);
@@ -566,11 +577,11 @@ function laatste(e) {
 
 // Gratis downloads op /gratis/<slug>/ (formulieren in Kit, aangemaakt 25 november 2026).
 const GRATIS = [
-  { slug: 'de-drie-levensvragen', titel: 'Werkblad: de drie levensvragen', beschrijving: 'Gratis werkblad: één cijfer en drie vragen naar George Kinder, over waar je voor leeft. Voordat het over geld gaat.' },
-  { slug: 'keuzes-die-standhouden', titel: 'Keuzes die standhouden: lees het voorproefje', beschrijving: 'Lees de introductie en het eerste hoofdstuk van Keuzes die standhouden, het boek van Arko Hoondert, en kom op de wachtlijst.' },
-  { slug: 'lang-kort-rot-apart', titel: 'Werkblad: lang, kort, rot en apart op één A4', beschrijving: 'Gratis werkblad: leg één keuze langs het lange, korte, rotte en aparte leven en vind je eerste stap.' },
-  { slug: 'waar-ligt-wat', titel: 'Checklist: waar ligt wat', beschrijving: 'Gratis checklist: wat je naasten moeten kunnen vinden als jij er niet bent of even niet kunt.' },
-  { slug: 'geven-met-belastingvoordeel', titel: 'Gids: geven met belastingvoordeel', beschrijving: 'Gratis gids over giftenaftrek, de periodieke gift, geven vanuit je bv en nalaten aan een goed doel. Bedragen 2026.' },
+  { slug: 'de-drie-levensvragen', alt: 'Omslag van het gratis werkblad De drie levensvragen van Arko Hoondert: één cijfer en drie vragen over waar je voor leeft.', titel: 'Werkblad: de drie levensvragen', beschrijving: 'Gratis werkblad: één cijfer en drie vragen naar George Kinder, over waar je voor leeft. Voordat het over geld gaat.' },
+  { slug: 'keuzes-die-standhouden', alt: 'Omslag van het boek Keuzes die standhouden van Arko Hoondert: het 4R-model voor elke grote keuze.', titel: 'Keuzes die standhouden: lees het voorproefje', beschrijving: 'Lees de introductie en het eerste hoofdstuk van Keuzes die standhouden, het boek van Arko Hoondert, en kom op de wachtlijst.' },
+  { slug: 'lang-kort-rot-apart', alt: 'Omslag van het gratis werkblad Lang, kort, rot en apart van Arko Hoondert: één keuze langs de vier levens, op één A4.', titel: 'Werkblad: lang, kort, rot en apart op één A4', beschrijving: 'Gratis werkblad: leg één keuze langs het lange, korte, rotte en aparte leven en vind je eerste stap.' },
+  { slug: 'waar-ligt-wat', alt: 'Omslag van de gratis checklist Waar ligt wat van Arko Hoondert: wat je naasten moeten kunnen vinden als jij het niet kunt zeggen.', titel: 'Checklist: waar ligt wat', beschrijving: 'Gratis checklist: wat je naasten moeten kunnen vinden als jij er niet bent of even niet kunt.' },
+  { slug: 'geven-met-belastingvoordeel', alt: 'Omslag van de gratis gids Geven met belastingvoordeel van Arko Hoondert: geven en nalaten aan het goede doel.', titel: 'Gids: geven met belastingvoordeel', beschrijving: 'Gratis gids over giftenaftrek, de periodieke gift, geven vanuit je bv en nalaten aan een goed doel. Bedragen 2026.' },
 ];
 
 // ---------- bouwen ----------
@@ -616,9 +627,10 @@ function bouw() {
     { map: 'bevestigd', titel: 'Gelukt · Arko Hoondert', beschrijving: 'Je inschrijving voor Waarvoor doe je het? is bevestigd.', robots: 'noindex, follow' },
     // Gratis downloads: landingspagina's (geïndexeerd), de gedeelde inboxpagina en de downloadpagina's (niet geïndexeerd).
     { map: 'gratis', titel: 'Gratis om mee te beginnen · Arko Hoondert', beschrijving: 'Gratis werkbladen, gidsen, de 4R-scan en het eerste hoofdstuk van Keuzes die standhouden. Kies wat past bij de vraag die nu speelt.' },
-    { map: '4r-scan', titel: 'De 4R-scan: houden jouw keuzes stand? · Arko Hoondert', beschrijving: 'In vijf minuten zie je welke van de vier poorten bij jou het eerst wiebelt: richting, rust, ritme of ruimte. Gratis, met de eerstvolgende stap. Je antwoorden blijven in je browser.' },
-    ...GRATIS.map((g) => ({ map: `gratis/${g.slug}`, titel: `${g.titel} · Arko Hoondert`, beschrijving: g.beschrijving })),
-    ...GRATIS.map((g) => ({ map: `gratis/${g.slug}/download`, titel: `Je download · Arko Hoondert`, beschrijving: g.beschrijving, robots: 'noindex, follow' })),
+    { map: '4r-scan', titel: 'De 4R-scan: houden jouw keuzes stand? · Arko Hoondert', beschrijving: 'In vijf minuten zie je welke van de vier poorten bij jou het eerst wiebelt: richting, rust, ritme of ruimte. Gratis, met de eerstvolgende stap. Je antwoorden blijven in je browser.', ogImage: '4r-scan/og-4r-scan.jpg', ogAlt: 'Omslag van De 4R-scan: in vijf minuten zie je welke poort bij jou knelt. Gratis scan van Arko Hoondert.' },
+    // Deelafbeelding per download: de omslag van /gratis/ op 1200x630 (gratis/<slug>/og-<slug>.jpg).
+    ...GRATIS.map((g) => ({ map: `gratis/${g.slug}`, titel: `${g.titel} · Arko Hoondert`, beschrijving: g.beschrijving, ogImage: `gratis/${g.slug}/og-${g.slug}.jpg`, ogAlt: g.alt })),
+    ...GRATIS.map((g) => ({ map: `gratis/${g.slug}/download`, titel: `Je download · Arko Hoondert`, beschrijving: g.beschrijving, robots: 'noindex, follow', ogImage: `gratis/${g.slug}/og-${g.slug}.jpg`, ogAlt: g.alt })),
     { map: 'gratis/4r-werkblad/download', titel: 'Verhuisd: De drie levensvragen · Arko Hoondert', beschrijving: 'Het 4R-werkblad is vervangen door De drie levensvragen.', robots: 'noindex, follow' },
     { map: 'gratis/check-je-inbox', titel: 'Kijk in je inbox · Arko Hoondert', beschrijving: 'Bevestig je e-mailadres, daarna opent je download meteen.', robots: 'noindex, follow' },
   ];
