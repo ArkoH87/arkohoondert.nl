@@ -618,7 +618,7 @@ function bouw() {
   if (over) writeFileSync(join(ROOT, 'over', 'index.html'), over);
   bouwHome(edities);
   const paginas = [
-    { map: 'levensplan', titel: 'Wat is een levensplan? · Arko Hoondert', beschrijving: 'Een financieel levensplan begint bij hoe je wilt leven en rekent daarna uit wat dat betekent voor je geld. Met een voorbeeld van begin tot eind.', extra: SLOT, ogImage: 'levensplan/og-levensplan.jpg', ogAlt: 'Jouw levensplan van Arko Hoondert: eerst je leven, dan je geld. Een plan voor de komende tien tot twintig jaar.' },
+    { map: 'levensplan', titel: 'Wat is een levensplan? · Arko Hoondert', beschrijving: 'Een financieel levensplan begint bij hoe je wilt leven en rekent daarna uit wat dat betekent voor je geld. Met een voorbeeld van begin tot eind.', extra: SLOT, ogImage: 'levensplan/og-levensplan.jpg', ogAlt: 'Arko Hoondert, financieel levensplanner, naast de tekst: eerst je leven, dan je geld. Een plan voor de komende tien tot twintig jaar.' },
     { map: 'werkwijze', titel: 'Werkwijze en prijzen · Arko Hoondert', beschrijving: 'Kies waar je begint: een levensplan, je testament, geven aan een goed doel of één grote keuze. Vaste prijzen inclusief btw, vooraf op papier. Plus jaarabonnementen.', extra: SLOT, jsonld: faqJsonld('werkwijze', 'Werkwijze en prijzen') },
     { map: 'kennismaken', titel: 'Kennismaken · Arko Hoondert', beschrijving: 'Plan een kosteloze kennismaking van 20 minuten via video. Daarna weet je of een plan je verder helpt.' },
     { map: 'nieuwsbrief', titel: 'Waarvoor doe je het? · De nieuwsbrief van Arko Hoondert', beschrijving: 'Elke zondag één vraag over je leven en je geld. Gratis, afmelden kan onder elke mail.', kaal: true, ogImage: OG_PORTRET },
