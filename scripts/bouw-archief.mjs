@@ -616,9 +616,10 @@ function bouw() {
     { map: 'bevestigd', titel: 'Gelukt · Arko Hoondert', beschrijving: 'Je inschrijving voor Waarvoor doe je het? is bevestigd.', robots: 'noindex, follow' },
     // Gratis downloads: landingspagina's (geïndexeerd), de gedeelde inboxpagina en de downloadpagina's (niet geïndexeerd).
     { map: 'gratis', titel: 'Gratis om mee te beginnen · Arko Hoondert', beschrijving: 'Gratis werkbladen, gidsen, de 4R-scan en het eerste hoofdstuk van Keuzes die standhouden. Kies wat past bij de vraag die nu speelt.' },
-    { map: '4r-scan', titel: 'De 4R-scan: houden jouw keuzes stand? · Arko Hoondert', beschrijving: 'In vijf minuten zie je welke van de vier poorten bij jou het eerst wiebelt: richting, rust, ritme of ruimte. Gratis, met de eerstvolgende stap. Je antwoorden blijven in je browser.' },
-    ...GRATIS.map((g) => ({ map: `gratis/${g.slug}`, titel: `${g.titel} · Arko Hoondert`, beschrijving: g.beschrijving })),
-    ...GRATIS.map((g) => ({ map: `gratis/${g.slug}/download`, titel: `Je download · Arko Hoondert`, beschrijving: g.beschrijving, robots: 'noindex, follow' })),
+    { map: '4r-scan', titel: 'De 4R-scan: houden jouw keuzes stand? · Arko Hoondert', beschrijving: 'In vijf minuten zie je welke van de vier poorten bij jou het eerst wiebelt: richting, rust, ritme of ruimte. Gratis, met de eerstvolgende stap. Je antwoorden blijven in je browser.', ogImage: '4r-scan/og-4r-scan.jpg' },
+    // Deelafbeelding per download: de omslag van /gratis/ op 1200x630 (gratis/<slug>/og-<slug>.jpg).
+    ...GRATIS.map((g) => ({ map: `gratis/${g.slug}`, titel: `${g.titel} · Arko Hoondert`, beschrijving: g.beschrijving, ogImage: `gratis/${g.slug}/og-${g.slug}.jpg` })),
+    ...GRATIS.map((g) => ({ map: `gratis/${g.slug}/download`, titel: `Je download · Arko Hoondert`, beschrijving: g.beschrijving, robots: 'noindex, follow', ogImage: `gratis/${g.slug}/og-${g.slug}.jpg` })),
     { map: 'gratis/4r-werkblad/download', titel: 'Verhuisd: De drie levensvragen · Arko Hoondert', beschrijving: 'Het 4R-werkblad is vervangen door De drie levensvragen.', robots: 'noindex, follow' },
     { map: 'gratis/check-je-inbox', titel: 'Kijk in je inbox · Arko Hoondert', beschrijving: 'Bevestig je e-mailadres, daarna opent je download meteen.', robots: 'noindex, follow' },
   ];
