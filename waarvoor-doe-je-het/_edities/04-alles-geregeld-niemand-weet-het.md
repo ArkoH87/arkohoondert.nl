@@ -6,6 +6,7 @@ onderwerp: Rust
 kort: Je hebt alles geregeld. Maar weet iemand waar het ligt?
 beschrijving: Voor ondernemers die alles geregeld hebben. Wie kan erbij als jij drie weken uitvalt? Eén kleine stap die je thuis duidelijkheid geeft over wat waar staat.
 linkedin: https://www.linkedin.com/pulse/alles-geregeld-niemand-die-het-weet-arko-hoondert--ygnyf
+offline: ja
 ---
 Stel: je valt vandaag uit. Niet voorgoed. Gewoon een paar weken niet aanspreekbaar.
 

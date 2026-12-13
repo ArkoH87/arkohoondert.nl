@@ -6,14 +6,14 @@ Neem de keuze mee die je het langst voor je uit schuift. In anderhalf uur, of tw
 ## Wat je kunt verwachten
 Wat voor cijfer geef je je leven nu? Wat schuif je voor je uit? Wat heb je al geregeld, en wat mist er nog? Welke grote levensmomenten komen eraan? Wanneer kun je stoppen, en wanneer is het genoeg? We gaan samen in gesprek over hoe we jouw leven een tikje beter kunnen maken.
 
-Daarna leggen we je inkomen, vermogen, pensioen, wonen en wat je al geregeld hebt ernaast. En we kijken wat er gebeurt in vier levens. Bij een lang leven word je ouder dan je dacht. Bij een kort leven val je eerder weg. Bij een rot leven kun je niet meer werken zoals nu. En bij een apart leven gaan jullie uit elkaar.
+Daarna leggen we je inkomen, vermogen, pensioen, wonen en wat je al geregeld hebt ernaast. En we kijken wat er gebeurt in drie levens. Bij een lang leven word je ouder dan je dacht. Bij een kort leven val je eerder weg. Bij een rot leven kun je niet meer werken zoals nu, of gaan jullie uit elkaar.
 
 Binnen een week krijg je je levenskaart. Dat is één vel met per leven een kleur: groen staat goed, oranje vraagt aandacht, rood is nog niet geregeld. Daaronder staat wat opvalt, en je drie volgende stappen.
 
 Is een volledig plan daarna zinvol, dan zeg ik dat, met een vaste prijs. Is het niet nodig, dan zeg ik dat ook.
 
 ## Over mij
-Ik ben Arko Hoondert, financieel levensplanner. Tien jaar lang was ik betrokken bij het ophalen van ruim 250 miljoen euro voor goede doelen, en ik zat aan veel keukentafels waar het ging over het gevoel van onmacht in het leven. Nu help ik mensen leven vanuit kracht. [Het hele verhaal](https://arkohoondert.nl/over/)
+Ik ben Arko Hoondert, financieel levensplanner. Vijftien jaar werkte ik in marketing en fondsenwerving, en ik zat aan veel keukentafels waar het ging over het gevoel van onmacht in het leven. Nu zit ik aan tafel bij mensen die hun keuzes nog zelf kunnen maken. [Het hele verhaal](https://arkohoondert.nl/over/)
 
 ## Zo werkt het
 1. **Kies een moment.** Je kiest een tijd in mijn agenda, minimaal 10 dagen vooruit, en betaalt meteen, met creditcard, Apple Pay of Google Pay.

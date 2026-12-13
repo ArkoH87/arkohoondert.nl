@@ -25,12 +25,12 @@ Meer was ooit de oplossing. Nu is het een reflex. En zolang jij niet bepaalt wan
 
 Wie die beslissing neemt, merkt dat de vraag kantelt. Van "hoe groei ik maximaal?" naar "hoe zorg ik dat mijn leven klopt, nu en later?" Alles boven genoeg wordt dan geen doel meer, maar keuzeruimte: minder werken, eerder kunnen stoppen, of juist dat ene project mogelijk maken.
 
-Maurice en ik stellen ondernemers in dit gesprek vaak drie vragen. Stel dat je financieel volledig vrij bent: hoe ziet je leven er dan uit? Stel dat je nog een beperkt aantal gezonde jaren hebt: wat ga je anders doen? En stel dat het er nog maar één dag is: wat blijft er dan onaf? Bijna altijd komt hetzelfde thema boven: tijd. Niemand mist aan het eind gemiste targets. Mensen missen gemiste tijd.
+George Kinder, grondlegger van life planning, stelt in dit gesprek drie vragen. Stel dat je financieel volledig vrij bent: hoe ziet je leven er dan uit? Stel dat je nog een beperkt aantal gezonde jaren hebt: wat ga je anders doen? En stel dat het er nog maar één dag is: wat blijft er dan onaf? Bijna altijd komt hetzelfde thema boven: tijd. Niemand mist aan het eind gemiste targets. Mensen missen gemiste tijd.
 
 Deze drie vragen, de 3 Levensvragen, staan overigens in mijn Uitgelicht, voor wie ze er rustig bij wil pakken.
 
 ## Eén stap
 
-Zet het deze week één keer op papier: het bedrag dat jij nodig hebt om prettig te leven. Niet in je hoofd, daar woont het al jaren zonder resultaat. Op papier. Het hoeft niet te kloppen tot achter de komma; het hoeft alleen te bestaan. Vanaf dat moment heeft meer een finishlijn.
+Zet het deze week één keer op papier: het bedrag dat jij nodig hebt om prettig te leven. Niet in je hoofd, daar woont het al jaren zonder resultaat. Op papier. Het hoeft niet te kloppen tot achter de komma; het hoeft alleen te bestaan. Vanaf dat moment heeft meer een grens.
 
 Dus: wanneer is het voor jou genoeg? Ik ben benieuwd of je die vraag durft te beantwoorden.

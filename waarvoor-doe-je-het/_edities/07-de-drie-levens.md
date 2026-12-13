@@ -13,7 +13,7 @@ Het gaat zelden echt over geld. Het gaat over wat je met je leven wilt, en of je
 
 ## Het inzicht
 
-Een leven laat zich niet in één rechte lijn vatten, want je leeft drie levens tegelijk. Bij elk van die levens hoort één vraag. Samen zijn het de drie levensvragen waar alles in dit vak op terugvoert.
+Een leven laat zich niet in één rechte lijn vatten, want je leeft drie levens tegelijk. Bij elk van die levens hoort één vraag. Samen zijn het de drie levensvragen waar alles in dit vak op terugvoert. Ze komen van George Kinder, de grondlegger van life planning.
 
 Het lange leven. De toekomst waar je naartoe werkt: de jaren die je hopelijk krijgt, je pensioen, de vrijheid om ooit te doen wat je wilt. Dit leven vraagt om richting en geduld. De eerste levensvraag hoort hierbij. Stel je eens voor dat je financieel volledig vrij en onafhankelijk bent, en dat je genoeg geld hebt om in al je behoeften te voorzien, nu en in de toekomst. Hoe zou je leven er dan uitzien? Zou je ook maar iets veranderen, groot of klein? Gun je dromen alle ruimte.
 

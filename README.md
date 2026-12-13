@@ -42,7 +42,6 @@ De website van Arko Hoondert, financieel levensplanner in Zeeland. Eén statisch
 - Google Search Console: domein verifiëren (TXT-record) en de sitemap indienen.
 - Google Bedrijfsprofiel aanmaken met hetzelfde adres, telefoonnummer en dezelfde naam.
 - LinkedIn-profiel: website arkohoondert.nl toevoegen.
-- Samenwerkingsblok met Maurice van den Hemel terugzetten zodra hij akkoord geeft.
 
 ## Archief Waarvoor doe je het?
 

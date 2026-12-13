@@ -309,8 +309,7 @@ const VOORBEELDEN = `<div class="voorbeelden">
           <div class="vier">
             <span style="border-top-color:var(--groen)"><b>Lang leven</b>Rond tot op hoge leeftijd</span>
             <span style="border-top-color:var(--vonk)"><b>Kort leven</b>Testament verouderd</span>
-            <span style="border-top-color:var(--rood)"><b>Rot leven</b>Zeven maanden vangnet</span>
-            <span style="border-top-color:var(--groen)"><b>Apart leven</b>Uitgesproken</span>
+            <span style="border-top-color:var(--rood);grid-column:1 / -1"><b>Rot leven</b>Zeven maanden vangnet</span>
           </div>
           <p class="regel"><b>Drie volgende stappen</b></p>
           <ol><li>Vierde vrije dag van Paul inplannen</li><li>Testament laten nakijken</li><li>Vangnet van Ingrid bespreken met een adviseur</li></ol>
@@ -500,7 +499,7 @@ function overPagina() {
   const inhoud = `<section class="over-mij">
   <div class="wrap smal">
     <h1>Hoi, ik ben Arko Hoondert.</h1>
-    <p class="rust intro">Financieel levensplanner in Zeeland. Ik help mensen rond en na hun veertigste hun leven opnieuw inrichten, en reken uit of het klopt.</p>
+    <p class="rust intro">Financieel levensplanner in Zeeland, in opleiding tot Certified Financial Planner. Ik help mensen rond en na hun veertigste hun leven opnieuw inrichten, en reken uit of hun keuzes standhouden.</p>
     <figure class="foto"><img src="/arko-hoondert-grijs-overhemd.webp" alt="Arko Hoondert in een grijs overhemd" width="1026" height="765" loading="eager"></figure>
     <h2>De versie van twintig seconden</h2>
     <ol class="tijdlijn">
@@ -513,13 +512,17 @@ function overPagina() {
       <p>Die vertel ik je liever zelf, en dan wil ik vooral jouw verhaal horen. In een kennismaking van twintig minuten via video stel je je vraag en kijken we samen of het klikt. Het kost niets.</p>
       <p><a class="knop leeg" href="/kennismaken/">Plan een kennismaking</a></p>
     </div>
+    <h2>Hoe ik werk</h2>
+    <div class="tekst">
+      <p>Ik doe het denkwerk met je, niet het productwerk. Geen hypotheek, verzekering of belegging, geen belastingaangifte en geen testament. Daarvoor heb je een adviseur met vergunning, een fiscalist en een notaris. Ik zorg dat je weet wat je hen vraagt.</p>
+    </div>
     <h2>Waar ik voor sta</h2>
     <ol class="credo">
       <li>Liever écht zijn dan lijken.</li>
-      <li>Eerst je leven, dan je geld.</li>
+      <li>Geld is een middel, geen score.</li>
       <li>Ik zeg wat ik zie. De keuze blijft van jou.</li>
       <li>Ik verkoop geen financiële producten. Daardoor kan ik ook zeggen dat je iets niet moet doen.</li>
-      <li>Een plan moet vier levens overleven: lang, kort, rot en apart.</li>
+      <li>Een plan moet drie levens aankunnen: lang, kort en rot.</li>
       <li>Afspraken regel je als de zon schijnt.</li>
       <li>Je weet vooraf wat het kost.</li>
     </ol>
@@ -542,7 +545,8 @@ function overPagina() {
     <h2>Achtergrond</h2>
     <ul class="achtergrond">
       <li><b>MBA</b><span>Quantic School of Business and Technology</span></li>
-      <li><b>Vijftien jaar fondsenwerving</b><span>Oprichter van PeerWorks, voormalig hoofd fondsenwerving en MT-lid bij KWF</span></li>
+      <li><b>Opleiding CFP</b><span>Certified Financial Planner, lopend</span></li>
+      <li><b>Vijftien jaar marketing en fondsenwerving</b><span>Oprichter van PeerWorks, voormalig hoofd fondsenwerving en MT-lid bij KWF</span></li>
       <li><b>Grote giften en nalatenschappen</b><span>Adviseur bij Het Zeeuwse Landschap, naast mijn praktijk</span></li>
     </ul>
     <div class="over-aanmelden">
@@ -554,7 +558,7 @@ function overPagina() {
 </section>`;
   return pagina({
     titel: 'Over mij · Arko Hoondert',
-    beschrijving: 'Oud-rugbyinternational, vijftien jaar werk voor goede doelen, nu financieel levensplanner in Zeeland. Ik help mensen keuzes maken die standhouden.',
+    beschrijving: 'Oud-rugbyinternational, vijftien jaar marketing en fondsenwerving, nu financieel levensplanner in Zeeland en in opleiding tot CFP. Ik help mensen keuzes maken die standhouden.',
     canoniek: `${SITE}/over/`,
     ogType: 'profile',
     jsonld: { '@context': 'https://schema.org', '@type': 'ProfilePage', url: `${SITE}/over/`, inLanguage: 'nl', mainEntity: { '@type': 'Person', name: 'Arko Hoondert', jobTitle: 'Financieel levensplanner', url: SITE } },
@@ -579,7 +583,7 @@ function laatste(e) {
 const GRATIS = [
   { slug: 'de-drie-levensvragen', alt: 'Omslag van het gratis werkblad De drie levensvragen van Arko Hoondert: één cijfer en drie vragen over waar je voor leeft.', titel: 'Werkblad: de drie levensvragen', beschrijving: 'Gratis werkblad: één cijfer en drie vragen naar George Kinder, over waar je voor leeft. Voordat het over geld gaat.' },
   { slug: 'keuzes-die-standhouden', alt: 'Omslag van het boek Keuzes die standhouden van Arko Hoondert: het 4R-model voor elke grote keuze.', titel: 'Keuzes die standhouden: lees het voorproefje', beschrijving: 'Lees de introductie en het eerste hoofdstuk van Keuzes die standhouden, het boek van Arko Hoondert, en kom op de wachtlijst.' },
-  { slug: 'lang-kort-rot-apart', alt: 'Omslag van het gratis werkblad Lang, kort, rot en apart van Arko Hoondert: één keuze langs de vier levens, op één A4.', titel: 'Werkblad: lang, kort, rot en apart op één A4', beschrijving: 'Gratis werkblad: leg één keuze langs het lange, korte, rotte en aparte leven en vind je eerste stap.' },
+  { slug: 'lang-kort-rot-apart', alt: 'Omslag van het gratis werkblad van Arko Hoondert: één keuze langs de drie levens, op één A4.', titel: 'Werkblad: lang, kort en rot op één A4', beschrijving: 'Gratis werkblad: leg één keuze langs het lange, korte en rotte leven en vind je eerste stap.' },
   { slug: 'waar-ligt-wat', alt: 'Omslag van de gratis checklist Waar ligt wat van Arko Hoondert: wat je naasten moeten kunnen vinden als jij het niet kunt zeggen.', titel: 'Checklist: waar ligt wat', beschrijving: 'Gratis checklist: wat je naasten moeten kunnen vinden als jij er niet bent of even niet kunt.' },
   { slug: 'geven-met-belastingvoordeel', alt: 'Omslag van de gratis gids Geven met belastingvoordeel van Arko Hoondert: geven en nalaten aan het goede doel.', titel: 'Gids: geven met belastingvoordeel', beschrijving: 'Gratis gids over giftenaftrek, de periodieke gift, geven vanuit je bv en nalaten aan een goed doel. Bedragen 2026.' },
 ];
@@ -618,7 +622,8 @@ function bouw() {
   if (over) writeFileSync(join(ROOT, 'over', 'index.html'), over);
   bouwHome(edities);
   const paginas = [
-    { map: 'levensplan', titel: 'Wat is een levensplan? · Arko Hoondert', beschrijving: 'Een financieel levensplan begint bij hoe je wilt leven en rekent daarna uit wat dat betekent voor je geld. Met een voorbeeld van begin tot eind.', extra: SLOT, ogImage: 'levensplan/og-levensplan.jpg', ogAlt: 'Arko Hoondert, financieel levensplanner, naast de tekst: eerst je leven, dan je geld. Een plan voor de komende tien tot twintig jaar.' },
+    { map: 'boek', titel: 'Keuzes die standhouden · Het boek van Arko Hoondert', beschrijving: 'Waarom keuzes die op papier kloppen in het leven omvallen, en de vier poorten waar elke grote keuze doorheen moet. Lees het eerste hoofdstuk gratis.', extra: SLOT },
+    { map: 'levensplan', titel: 'Wat is een levensplan? · Arko Hoondert', beschrijving: 'Een financieel levensplan begint bij hoe je wilt leven en rekent daarna uit wat dat betekent voor je geld. Met een voorbeeld van begin tot eind.', extra: SLOT },
     { map: 'werkwijze', titel: 'Werkwijze en prijzen · Arko Hoondert', beschrijving: 'Kies waar je begint: een levensplan, je testament, geven aan een goed doel of één grote keuze. Vaste prijzen inclusief btw, vooraf op papier. Plus jaarabonnementen.', extra: SLOT, jsonld: faqJsonld('werkwijze', 'Werkwijze en prijzen') },
     { map: 'kennismaken', titel: 'Kennismaken · Arko Hoondert', beschrijving: 'Plan een kosteloze kennismaking van 20 minuten via video. Daarna weet je of een plan je verder helpt.' },
     { map: 'nieuwsbrief', titel: 'Waarvoor doe je het? · De nieuwsbrief van Arko Hoondert', beschrijving: 'Elke zondag één vraag over je leven en je geld. Gratis, afmelden kan onder elke mail.', kaal: true, ogImage: OG_PORTRET },
@@ -644,7 +649,7 @@ function bouw() {
   const vandaag = new Date().toISOString().slice(0, 10);
   const urls = [
     `  <url><loc>${SITE}/</loc><lastmod>${vandaag}</lastmod></url>`,
-    ...['levensplan', 'werkwijze', 'kennismaken', 'nieuwsbrief', 'zeeland', '4r-scan', 'gratis', ...GRATIS.map((g) => `gratis/${g.slug}`)].map((m) => `  <url><loc>${SITE}/${m}/</loc><lastmod>${vandaag}</lastmod></url>`),
+    ...['levensplan', 'werkwijze', 'boek', 'kennismaken', 'nieuwsbrief', 'zeeland', '4r-scan', 'gratis', ...GRATIS.map((g) => `gratis/${g.slug}`)].map((m) => `  <url><loc>${SITE}/${m}/</loc><lastmod>${vandaag}</lastmod></url>`),
     ...(existsSync(join(ROOT, 'hetgesprek', '_tekst.md')) ? [`  <url><loc>${SITE}/hetgesprek/</loc><lastmod>${vandaag}</lastmod></url>`] : []),
     ...(existsSync(join(ROOT, 'over', '_tekst.md')) ? [`  <url><loc>${SITE}/over/</loc><lastmod>${vandaag}</lastmod></url>`] : []),
     ...['en/', 'en/about/', 'en/staying-for-good/', 'en/introduction/', 'en/guide/'].map((m) => `  <url><loc>${SITE}/${m}</loc><lastmod>${vandaag}</lastmod></url>`),

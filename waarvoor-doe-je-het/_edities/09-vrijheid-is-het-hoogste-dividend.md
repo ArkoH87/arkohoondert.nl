@@ -13,7 +13,7 @@ Vraag het iemand aan het eind van zijn leven, en je hoort iets anders.
 
 ## Het inzicht
 
-Wie mensen hoort terugkijken, hoort zelden wat ze bezaten. Wel of ze hun tijd konden besteden zoals ze wilden. Met wie ze wilden, waaraan ze wilden. De hoogste opbrengst van geld is geen bezit. Het is zeggenschap over je eigen tijd.
+Wie mensen hoort terugkijken, hoort zelden wat ze bezaten. Wel of ze hun tijd konden besteden zoals ze wilden. Met wie ze wilden, waaraan ze wilden. De hoogste opbrengst van geld is geen bezit. Het is zeggenschap over je eigen tijd. Morgan Housel noemt dat het hoogste dividend dat geld uitkeert.
 
 Het onderzoek wijst opvallend consequent dezelfde kant op. Decennia aan studies naar welzijn laten zien dat het gevoel van controle over je eigen leven een van de sterkste voorspellers van levensgeluk is. Sterker dan inkomen of status, zodra de basis op orde is. Psychologen noemen het autonomie. Niet rijk zijn maakt het verschil, maar het gevoel dat je leven van jou is.
 
@@ -28,5 +28,3 @@ Tijd is bovendien het enige bezit dat niet terugkomt. Geld dat je verliest, kun 
 Koop deze week één uur terug. Schrap of delegeer één terugkerende verplichting die er alleen nog staat omdat hij er altijd al stond. Eén uur lijkt weinig. Maar het is het eerste dividend dat je jezelf uitkeert.
 
 Wat zou jij doen met één teruggekochte middag per week? Ik lees de antwoorden met plezier.
-
-*Wil je meer van dit soort inzichten? Lees dan onze wekelijkse nieuwsbrief [Goed Geregeld op Zaterdag](https://goedgeregeldopzaterdag.kit.com/).*

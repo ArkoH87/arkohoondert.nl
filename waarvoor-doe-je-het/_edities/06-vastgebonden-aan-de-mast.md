@@ -17,7 +17,7 @@ Die scène gaat allang niet meer over een held op een boot. Hij gaat over ons.
 
 De sirenen zingen namelijk altijd. De beurs die keldert en influistert: verkoop nu alles. De hype die zegt: spring er juist vol in. De buurman met zijn nieuwe BMW. De onrust die roept: doe iets, wat dan ook. De stormen zijn de tegenslagen. Een klant die wegvalt, een markt die omslaat, een diagnose. En Ithaca, het eiland waar Odysseus tien jaar lang naar terug probeert te komen, is geen plek op de kaart. Het is waar jij naartoe wilt. Het leven dat je voor ogen hebt.
 
-Ik ken ondernemers die op papier alles voor elkaar hebben. De omzet klopt, de agenda is vol, het vermogen groeit. En toch die stille onrust: waarvoor doe ik dit eigenlijk? Dat is het geluid van iemand die hard vaart, maar het kompas is kwijtgeraakt. Snelheid zonder richting is geen vooruitgang. Het is dwalen met stijl.
+Ik ken ondernemers die op papier alles voor elkaar hebben. De omzet klopt, de agenda is vol, het vermogen groeit. En toch die stille onrust: waarvoor doe ik dit eigenlijk? Dat is het geluid van iemand die hard vaart, maar niet meer weet waar hij heen wil. Snelheid zonder richting is geen vooruitgang. Het is dwalen met stijl.
 
 ## Het inzicht
 
@@ -29,7 +29,7 @@ Een plan is de mast waaraan je jezelf vastbindt voordat je langs de sirenen vaar
 
 Een plan is niet bedoeld om je rijker te rekenen. Dat is hooguit een bijproduct. Het is bedoeld om je een vaste koers te geven waaraan je elke beslissing kunt toetsen. Zodat je bij de eerste golf niet je hele richting overboord gooit voor de gril van één dag.
 
-Daarom is een plan ook iets anders dan een betere kaart. Meer detail, meer producten, meer rendement: allemaal nuttig, maar een kaart vertelt alleen waar je bent. Ze zegt niets over waar je heen wilt. Daarvoor heb je een kompas nodig. En het verschil telt juist als de mist opkomt en je de kust niet meer ziet. Die mist komt altijd. De vraag is nooit óf de storm opsteekt, maar of je keuzes standhouden als het tegenzit.
+Daarom is een plan ook iets anders dan een betere kaart. Meer detail, meer producten, meer rendement: allemaal nuttig, maar een kaart vertelt alleen waar je bent. Ze zegt niets over waar je heen wilt. Daarvoor moet je weten waar jouw Ithaca ligt. En het verschil telt juist als de mist opkomt en je de kust niet meer ziet. Die mist komt altijd. De vraag is nooit óf de storm opsteekt, maar of je keuzes standhouden als het tegenzit.
 
 Een goed plan begint dan ook niet bij de cijfers, maar bij de vraag naar je Ithaca. Wat zou je doen als je financieel vrij was, welke keuzes schuif je nu vooruit, en is het geregeld voor de mensen die je ooit achterlaat.
 

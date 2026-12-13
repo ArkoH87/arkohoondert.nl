@@ -23,7 +23,7 @@ Ik heb families gesproken in de maanden na een overlijden. Wat daar misging, was
 
 Dat betekent niet dat jullie voortaan alles samen moeten doen. Taken verdelen werkt, en niet iedereen hoeft verstand te hebben van pensioen of verzekeringen. Wie de ander dwingt om mee te kijken, krijgt vooral ruzie aan de keukentafel. De ander hoeft het werk ook niet over te nemen. Het is genoeg als hij of zij weet waar te beginnen als jij er een tijd niet bent.
 
-Niet: is het geregeld? Maar: voor welk van de vier levens is het geregeld?
+Niet: is het geregeld? Maar: voor welk van de drie levens is het geregeld?
 
 Kies deze week één avond en ga naast elkaar zitten, aan dezelfde kant van de tafel. Stel samen één vraag: waar staat alles, en wie weet ervan? Schrijf op wat de ander nog niet wist, maar schrijf nooit de wachtwoorden zelf op. Weinig tijd? Begin dan bij wie er als eerste gebeld moet worden als het tegenzit.
 
