@@ -1,0 +1,139 @@
+// /welkom/: de pagina direct na aanmelden voor de nieuwsbrief. Drie klikvragen, daarna één hulpmiddel dat bij het antwoord past.
+// Werkt alleen met het adres dat de site net zelf heeft verstuurd (zie _bron/site.js); dat adres staat in sessionStorage
+// en komt nooit in een webadres. Zonder adres toont de pagina alleen het slot.
+// Instellingen (formulier en tags) staan in WELKOM in _bron/paginas.mjs. /welkom/?voorbeeld laat de vragen zien zonder iets te versturen.
+import { KIT, WELKOM } from './paginas.mjs';
+
+const optie = (v, a, t) => `<button type="button" data-v="${v}" data-a="${a}">${t}</button>`;
+const vraag = (n, id, kop, opties) => `
+  <section class="w-stap" id="w-${id}" hidden>
+   <p class="lab">Vraag ${n} van 3</p>
+   <h2>${kop}</h2>
+   <div class="w-opties">${opties.join('')}</div>
+   <p><button class="w-over" type="button" data-over="${id}">Sla deze vraag over</button></p>
+  </section>`;
+
+const script = `
+<script>
+(function () {
+  var FORM = ${WELKOM.form}, TAGS = ${JSON.stringify({ keuze: WELKOM.keuze, drempel: WELKOM.drempel, samen: WELKOM.samen })};
+  var KIT = ${JSON.stringify({ stoppen: KIT.stoppen, kinderen: KIT.kindHelpen, nalaten: KIT.nalaten })};
+  var voorbeeld = /[?&]voorbeeld/.test(location.search);
+  var adres = ''; try { adres = sessionStorage.getItem('ah-welkom') || ''; } catch (e) {}
+  if (!adres && !voorbeeld) return; // zonder adres blijft alleen het slot staan
+  var ZIN = {
+    richting: 'Zolang je niet weet wat je wilt, voelt elke keuze willekeurig.',
+    rust: 'Wie bang is dat het tegenzit, wacht liever nog een jaar.',
+    ritme: 'Er niet aan toe komen is zelden een kwestie van tijd. Het is een avond die niet in de agenda staat.',
+    ruimte: 'Zonder een idee van genoeg schuift de streep elk jaar op.'
+  };
+  var AANBOD = {
+    stoppen: { kop: 'Wanneer kan ik stoppen?', tekst: '{D} een korte cursus per mail. Vijf lessen in tien dagen, elk met één korte opdracht. Aan het eind heb je je eigen werkblad en je lijst open vragen. Het is uitleg en geen persoonlijk advies.', knop: 'Stuur mij de eerste les', form: KIT.stoppen },
+    kinderen: { kop: 'Je kind helpen zonder jezelf tekort te doen', tekst: '{D} een gespreksleidraad. Acht vragen voordat je een bedrag noemt. Eerst voor jou en je partner, dan voor het gesprek met je kind.', knop: 'Stuur mij de gespreksleidraad', form: KIT.kinderen },
+    nalaten: { kop: 'Wat wil ik nalaten?', tekst: '{D} een vragenlijst. Tien vragen voor je naar de notaris gaat. In twintig minuten weet je wat je wilt, wat je nog niet weet en wat je gaat vragen.', knop: 'Stuur mij de vragenlijst', form: KIT.nalaten },
+    scan: { kop: 'De 4R-scan', tekst: '{D} de 4R-scan. Twaalf stellingen, drie minuten. Je ziet meteen waar je keuzes stevig staan en waar ze wiebelen.', knop: 'Doe de 4R-scan', href: '/4r-scan/' },
+    boek: { kop: 'Keuzes die standhouden, het boek', tekst: 'Het boek verschijnt in 2027. Tot die tijd schrijf ik het in het openbaar, elke zaterdag één essay. Als lezer hoor je het als eerste wanneer het uit is.', knop: 'Lees over het boek', href: '/boek/' }
+  };
+  var BIJ = { stoppen: 'stoppen', kinderen: 'kinderen', nalaten: 'nalaten', huis: 'scan', open: 'scan' };
+  var gekozen = {};
+  var el = function (id) { return document.getElementById(id); };
+  var stappen = ['w-keuze', 'w-drempel', 'w-samen', 'w-aanbod', 'w-slot'];
+  function toon(id) {
+    stappen.forEach(function (s) { el(s).hidden = s !== id; });
+    el('w-klein').hidden = id === 'w-aanbod' || id === 'w-slot';
+    el('w-intro').hidden = id === 'w-slot';
+    var kop = el(id).querySelector('h2'); if (kop) { kop.setAttribute('tabindex', '-1'); kop.focus({ preventScroll: true }); }
+  }
+  function stuur(form, tag) {
+    if (voorbeeld || !form || !adres) return Promise.resolve(false);
+    var data = new FormData();
+    data.append('email_address', adres);
+    if (tag) data.append('tags[]', tag);
+    return fetch('https://app.kit.com/forms/' + form + '/subscriptions', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.ok; }).catch(function () { return false; });
+  }
+  function aanbod() {
+    var a = AANBOD[BIJ[gekozen.keuze] || 'boek'];
+    var zin = a === AANBOD.boek ? '' : (ZIN[gekozen.drempel] || '');
+    var h = '<p class="lab">Voor jou</p><h2>' + a.kop + '</h2>' + (zin ? '<p>' + zin + '</p>' : '')
+      + '<p>' + a.tekst.replace('{D}', zin ? 'Daarom maakte ik' : 'Ik maakte') + '</p>'
+      + '<p class="w-knoppen">' + (a.href ? '<a class="knop" href="' + a.href + '">' + a.knop + '</a>' : '<button class="knop" type="button" id="w-ja">' + a.knop + '</button>')
+      + '<button class="w-over" type="button" id="w-nee">Nee, dank je</button></p><p class="klein" id="w-meld" role="status"></p>';
+    el('w-aanbod').innerHTML = h;
+    el('w-nee').addEventListener('click', function () { slot(''); });
+    var ja = el('w-ja');
+    if (ja) ja.addEventListener('click', function () {
+      ja.disabled = true;
+      if (voorbeeld || !a.form) { slot(voorbeeld ? 'Voorbeeld: er is niets verstuurd.' : ''); return; }
+      stuur(a.form).then(function (ok) {
+        if (ok) slot('Onderweg. Kijk zo in je mail.');
+        else { ja.disabled = false; el('w-meld').textContent = 'Het versturen lukte niet. Probeer het nog eens, of mail me op arko@arkohoondert.nl.'; }
+      });
+    });
+    toon('w-aanbod');
+  }
+  function slot(regel) {
+    el('w-slotkop').textContent = 'Dank je.';
+    el('w-slotregel').textContent = regel; el('w-slotregel').hidden = !regel;
+    toon('w-slot');
+  }
+  // Vraag 2 en 3 gaan over "die keuze". Wie bij vraag 1 niets bepaalds koos of oversloeg, krijgt ze over een grote keuze in het algemeen.
+  function vervolg() {
+    var los = !gekozen.keuze || gekozen.keuze === 'open';
+    el('w-drempel').querySelector('h2').textContent = los ? 'Wat maakt een grote keuze voor jou lastig?' : 'Wat maakt die keuze lastig?';
+    el('w-samen').querySelector('h2').textContent = los ? 'Met wie maak je zo’n keuze?' : 'Met wie maak je die keuze?';
+    toon('w-drempel');
+  }
+  var volgende = { keuze: vervolg, drempel: function () { toon('w-samen'); }, samen: aanbod };
+  el('w-vak').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.over) { volgende[b.dataset.over](); return; }
+    if (!b.dataset.v) return;
+    gekozen[b.dataset.v] = b.dataset.a;
+    stuur(FORM, (TAGS[b.dataset.v] || {})[b.dataset.a]); // elk antwoord gaat meteen weg, zodat een half ingevulde rij niet verloren gaat
+    volgende[b.dataset.v]();
+  });
+  el('w-intro').hidden = false;
+  if (!FORM) el('w-concept').hidden = false;
+  toon('w-keuze');
+})();
+</script>`;
+
+export const WELKOMPAGINA = {
+  lang: 'nl', pad: '/welkom/', titel: 'Je leest mee · Arko Hoondert', breed: true, h: `
+<div class="welkom">
+ <div class="welkom-l stapel">
+  <p class="lab">Gelukt</p>
+  <h1>Je leest vanaf nu mee.</h1>
+  <p class="intro" id="w-intro" hidden>Ik wil schrijven over wat er bij jou speelt. Vertel me in <b>tien seconden</b> iets over jezelf.</p>
+  <div class="welkom-wie"><img class="rond" src="/img/vierkant.webp" alt="Arko Hoondert" width="112" height="112"><img class="sig" src="/img/handtekening-polder.svg" alt="Handtekening van Arko" width="230" height="72"></div>
+ </div>
+ <div class="welkom-r blok" id="w-vak">${vraag(1, 'keuze', 'Welke keuze speelt er nu bij jou?', [
+    optie('keuze', 'stoppen', 'Stoppen of minder werken'),
+    optie('keuze', 'kinderen', 'De kinderen helpen'),
+    optie('keuze', 'huis', 'Het huis: blijven, aflossen of verhuizen'),
+    optie('keuze', 'nalaten', 'Wat ik nalaat'),
+    optie('keuze', 'open', 'Nog niets bepaalds')])}${vraag(2, 'drempel', 'Wat maakt die keuze lastig?', [
+    optie('drempel', 'richting', 'Ik weet niet goed wat ik wil'),
+    optie('drempel', 'rust', 'Ik ben bang dat het tegenzit'),
+    optie('drempel', 'ritme', 'Ik kom er niet aan toe'),
+    optie('drempel', 'ruimte', 'Ik weet niet wat genoeg is')])}${vraag(3, 'samen', 'Met wie maak je die keuze?', [
+    optie('samen', 'alleen', 'Alleen'),
+    optie('samen', 'partner', 'Samen met mijn partner'),
+    optie('samen', 'familie', 'Met mijn kinderen of mijn ouders')])}
+  <section class="w-stap" id="w-aanbod" hidden></section>
+  <section class="w-stap" id="w-slot">
+   <h2 id="w-slotkop">Zaterdag krijg je je eerste essay.</h2>
+   <p id="w-slotregel" hidden></p>
+   <p>De welkomstmail is onderweg. Daarna krijg je elke zaterdagochtend één essay. Wil je niet wachten? Begin met deze drie.</p>
+   <ul class="w-essays">
+    <li><a href="/essays/de-drie-levens/">De drie levens</a></li>
+    <li><a href="/essays/aangeboden/">Aangeboden</a></li>
+    <li><a href="/essays/minder-ballen/">Minder ballen</a></li>
+   </ul>
+   <p><a class="pijl" href="/">Terug naar home →</a></p>
+  </section>
+  <p class="klein" id="w-klein" hidden>Overslaan mag. Je antwoorden bewaar ik bij je inschrijving. Ik gebruik ze om te kiezen waarover ik schrijf en welk hulpmiddel ik je laat zien. <a href="/privacy/">Lees de privacyverklaring</a>.</p>
+  <p class="klein conceptregel" id="w-concept" hidden>Concept: de antwoorden worden nog niet bewaard.</p>
+ </div>
+</div>${script}` };

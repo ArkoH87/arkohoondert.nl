@@ -89,3 +89,27 @@
     if (e.key === 'Escape' && kop.classList.contains('open')) { kop.classList.remove('open'); knop.setAttribute('aria-expanded', 'false'); knop.focus(); }
   });
 })();
+
+// Nieuwsbrief zonder bevestigingsklik: de site verstuurt het formulier zelf en gaat door naar /welkom/ met de drie vragen.
+// Staat uit zolang WELKOM.direct in _bron/paginas.mjs false is; dan gaat het formulier gewoon naar Kit, zoals altijd.
+// Het adres blijft in dit tabblad (sessionStorage) en komt niet in een webadres. Lukt het versturen niet, dan gaat het formulier alsnog gewoon naar Kit.
+(function () {
+  var DIRECT = 'false' === 'true', NIEUWS = '10201840';
+  if (!DIRECT || document.documentElement.lang !== 'nl' || !window.fetch) return;
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (!f.matches || !f.matches('form.mail') || (f.getAttribute('action') || '').indexOf('/forms/' + NIEUWS + '/') < 0) return;
+    var adres = f.querySelector('input[name="email_address"]'); if (!adres || !adres.value) return;
+    e.preventDefault();
+    var knop = f.querySelector('button[type="submit"]'); if (knop) knop.disabled = true;
+    var gewoon = function () { if (knop) knop.disabled = false; f.submit(); };
+    fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json().catch(function () { return {}; }) : { status: 'failed' }; })
+      .then(function (j) {
+        if (j.status === 'failed') { gewoon(); return; }
+        try { sessionStorage.setItem('ah-welkom', adres.value); } catch (x) {}
+        location.href = '/welkom/';
+      })
+      .catch(gewoon);
+  });
+})();
