@@ -1,6 +1,12 @@
 // Pagina's van arkohoondert.nl. Gemaakt uit het klikbare voorbeeld (dec 2026).
 // Interne links staan als #sleutel; bouw-site.mjs maakt er echte adressen van.
-export const KIT={nieuws:10201840,wachtlijst:10233835,drieLevensvragen:10239348,waarLigtWat:10239339,geven:10239342,stayingForGood:10239088};
+// Kit-formulieren. Een 0 betekent: het formulier bestaat nog niet in Kit. De pagina wordt dan wel gebouwd,
+// maar het formulier staat uit, de pagina krijgt noindex en staat niet in de sitemap (zie bouw-site.mjs).
+// alsIkErNietMeerBen gebruikt het bestaande formulier van Waar ligt wat.
+export const KIT={nieuws:10201840,wachtlijst:10233835,drieLevensvragen:10239348,waarLigtWat:10239339,geven:10239342,stayingForGood:10239088,
+ alsIkErNietMeerBen:10239339,stoppen:0,nalaten:0,kindHelpen:0,scan:0};
+// Kit-tags die een formulier meestuurt (tags[]): het vrijwillige vakje voor de nieuwsbrief en de poort uit de 4R-scan.
+export const TAG={nieuwsbrief:25950077,poort:[26466285,26466286,26466287,26466288]};
 export function maak(ctx){
 const NAV={nl:[['home','Home'],['over','Over'],['essays','Essays'],['resources','Resources'],['levensplanning','Levensplanning']],
  en:[['en','Home'],['en-about','About'],['en-essays','Essays'],['en-resources','Resources'],['en-life-planning','Life planning']]};
@@ -136,20 +142,28 @@ P.essay={lang:'nl',t:'Essay',hoort:'essays',h:`
 
 const omslag=(soort,titel,onder='Arko Hoondert')=>`<div class="omslag" aria-hidden="true"><small>${soort}</small><b>${titel}</b><span>${onder}</span></div>`;
 const gids=(lab,titel,zin,ga,href)=>`<div class="gids"><p class="lab">${lab}</p><h3>${titel}</h3><p>${zin}</p><a class="ga" href="${href}">${ga} →</a></div>`;
-const RIMG={'De drie levensvragen':'drie-levensvragen','Waar ligt wat':'waar-ligt-wat','De 4R-scan':'4r-scan','Staying for good':'staying-for-good'};
+const RIMG={'De drie levensvragen':'drie-levensvragen','Als ik er niet meer ben':'als-ik-er-niet-meer-ben','De 4R-scan':'4r-scan','Staying for good':'staying-for-good','Wanneer kan ik stoppen?':'wanneer-kan-ik-stoppen','Wat wil ik nalaten?':'wat-wil-ik-nalaten','Je kind helpen':'je-kind-helpen'};
 const kaartje=(soort,lab,titel,zin,ga,href)=>`<li><a class="rkaart" href="${href}"><img class="rimg" src="/img/r-${RIMG[titel]}.webp" alt="" width="600" height="800" loading="lazy"><p class="lab">${lab}</p><h3>${titel}</h3><p>${zin}</p><span class="ga">${ga} →</span></a></li>`;
+// Kaartjes van stukken waarvan het Kit-formulier nog niet bestaat, komen pas op de pagina als het formulier er is.
+const MEER=[
+ KIT.stoppen&&kaartje('E-mailcursus','Je werk','Wanneer kan ik stoppen?','Vijf korte lessen: wat wil je met je tijd, wat komt er later binnen en wat heb je nodig?','Start de cursus','/resources/wanneer-kan-ik-stoppen/'),
+ KIT.nalaten&&kaartje('Vragenlijst','Je nalatenschap','Wat wil ik nalaten?','Tien vragen voor je naar de notaris gaat.','Vraag de vragenlijst aan','/resources/wat-wil-ik-nalaten/'),
+ KIT.kindHelpen&&kaartje('Gespreksleidraad','Je kinderen','Je kind helpen','Acht vragen voordat je een bedrag noemt, zonder jezelf tekort te doen.','Vraag de leidraad aan','/resources/je-kind-helpen/'),
+].filter(Boolean);
+const TELWOORD=['Drie','Vier','Vijf','Zes'][MEER.length];
 P.resources={lang:'nl',t:'Resources',h:`
 <section class="sec"><div class="kol c stapel">
  <p class="lab">Wat ik voor je maakte</p>
  <h1 class="rkop">Resources voor keuzes<br>die standhouden.</h1>
- <p class="intro">Drie gratis hulpmiddelen en een online cursus om je leven en je geld zelf op een rij te zetten.</p>
+ <p class="intro">${TELWOORD} gratis hulpmiddelen en een online cursus om je leven en je geld zelf op een rij te zetten.</p>
 </div></section>
 <section class="sec rblok"><div class="breed">
  <div class="c stapel"><h2>Begin met iets gratis.</h2><p class="mute">Iets bruikbaars waar je vandaag mee aan de slag kunt.</p></div>
  <ul class="rkaarten">
   ${kaartje('Werkblad','Je leven','De drie levensvragen','Eén cijfer en drie vragen over waar je voor leeft. Voordat het over geld gaat.','Download het gratis werkblad','/resources/de-drie-levensvragen/')}
-  ${kaartje('Checklist','Je naasten','Waar ligt wat','Wat je naasten moeten kunnen vinden als jij er niet bent of even niet kunt.','Download de gratis checklist','/resources/waar-ligt-wat/')}
-  ${kaartje('Scan','Je grote keuzes','De 4R-scan','In vijf minuten zie je welke van de vier poorten bij jou knelt: richting, rust, ritme of ruimte.','Doe de gratis scan','/4r-scan/')}
+  ${kaartje('Invuloverzicht','Je naasten','Als ik er niet meer ben','Zet in één avond op papier waar alles ligt en wie wat moet weten.','Vraag het overzicht aan','/resources/als-ik-er-niet-meer-ben/')}
+  ${kaartje('Scan','Je grote keuzes','De 4R-scan','In drie minuten zie je welke van de vier poorten bij jou knelt: richting, rust, ritme of ruimte.','Doe de gratis scan','/4r-scan/')}
+  ${MEER.join('\n  ')}
  </ul>
 </div></section>
 <section class="sec rblok"><div class="breed rcursus">

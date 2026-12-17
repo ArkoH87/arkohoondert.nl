@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>De 4R-scan: houden jouw keuzes stand? · Arko Hoondert</title>
-<meta name="description" content="In vijf minuten zie je welke van de vier poorten bij jou het eerst gaat wiebelen: richting, rust, ritme of ruimte. Gratis, je antwoorden blijven in je browser.">
+<meta name="description" content="In drie minuten zie je welke van de vier poorten bij jou het eerst gaat wiebelen: richting, rust, ritme of ruimte. Je antwoorden blijven in je browser.">
 <link rel="canonical" href="https://arkohoondert.nl/4r-scan/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="nl_NL">
 <meta property="og:url" content="https://arkohoondert.nl/4r-scan/">
 <meta property="og:title" content="De 4R-scan: houden jouw keuzes stand? · Arko Hoondert">
-<meta property="og:description" content="In vijf minuten zie je welke van de vier poorten bij jou het eerst gaat wiebelen: richting, rust, ritme of ruimte. Gratis, je antwoorden blijven in je browser.">
+<meta property="og:description" content="In drie minuten zie je welke van de vier poorten bij jou het eerst gaat wiebelen: richting, rust, ritme of ruimte. Je antwoorden blijven in je browser.">
 <meta property="og:image" content="https://arkohoondert.nl/img/og/4r-scan.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://arkohoondert.nl/img/og/4r-scan.jpg">
 <link rel="preload" href="/fonts/spectral-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stijl.css?v=a7930c01">
+<link rel="stylesheet" href="/stijl.css?v=6fa9675e">
 <script>document.documentElement.className='js'</script>
 <script src="/site.js?v=cb90f8bf" defer></script>
 </head>
@@ -84,15 +84,22 @@
 .scan-held .kop { margin-bottom: 0; }
 .scan-held img { display: block; width: 100%; height: auto; border: 1px solid #dcd4c5; box-shadow: 0 1px 2px rgba(24,48,38,.06), 0 14px 30px rgba(24,48,38,.12); }
 @media (max-width: 640px) { .scan-held { grid-template-columns: minmax(0, 1fr) 92px; gap: 16px; align-items: start; margin-bottom: 32px; } .scan-held img { box-shadow: none; } }
+.scan-tussen { margin-top: 56px; border-top: 3px solid var(--polder); padding-top: 32px; }
+.scan-tussen .rij { display: flex; gap: 10px; flex-wrap: wrap; }
+.scan-tussen .rij input { flex: 1 1 240px; }
+.scanpagina form.aanmeld label.vinkje { display: flex; gap: 10px; align-items: flex-start; font: 400 15px/1.45 var(--ui); color: var(--polder-800); margin: 12px 0 0; }
+.scanpagina form.aanmeld label.vinkje input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: #183026; }
+.scan-tussen .sla-over { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px solid var(--polder); border-radius: 4px; background: transparent; color: var(--polder); font: 500 16px var(--ui); cursor: pointer; }
+.scan-tussen .knop[disabled] { opacity: .45; cursor: not-allowed; }
 @media (max-width: 520px) { .scan-meter { grid-template-columns: 74px minmax(0, 1fr); } .scan-meter span:last-child { grid-column: 2; } }
 </style>
 <section aria-labelledby="h-scan" style="padding-block:clamp(40px,6vw,88px)">
   <div class="wrap smal">
     <div class="scan-held">
     <div class="kop">
-      <p class="kicker">De 4R-scan · Gratis</p>
+      <p class="kicker">De 4R-scan</p>
       <h1 id="h-scan">Houden jouw keuzes stand?</h1>
-      <p class="rust">In vijf minuten zie je welke van de vier poorten bij jou het eerst gaat wiebelen als het leven beweegt. Met de eerstvolgende stap, direct te doen.</p>
+      <p class="rust">In drie minuten zie je welke van de vier poorten bij jou het eerst gaat wiebelen als het leven beweegt. Met de eerstvolgende stap, direct te doen.</p>
     </div>
     <img src="/img/r-4r-scan.webp" alt="De 4R-scan als doos op een houten tafel" width="600" height="800">
     </div>
@@ -102,15 +109,15 @@
       <div><b>Ritme</b>Past het in wat je elke maand volhoudt?</div>
       <div><b>Ruimte</b>Wat is genoeg, en wat mag er nu al?</div>
     </div>
-    <p class="klein">Je ziet je uitkomst direct, ook als je niets achterlaat. Je antwoorden blijven in je browser: ik zie ze niet en ze worden nergens opgeslagen.</p>
+    <p class="klein">Je ziet je uitkomst altijd, ook als je niets achterlaat. Vraag je het verslag aan, dan bewaar ik alleen je e-mailadres en de poort waar je begint. Je antwoorden blijven in je browser.</p>
 
     <form id="scan" novalidate style="margin-top:28px">
-      <div class="scan-voortgang" aria-live="polite"><span id="scan-teller">0 van 18 beantwoord</span><div class="balk-in"><i id="scan-balk"></i></div></div>
-      <h2 style="font-size:22px;margin:24px 0 6px">Zestien stellingen</h2>
+      <div class="scan-voortgang" aria-live="polite"><span id="scan-teller">0 van 13 beantwoord</span><div class="balk-in"><i id="scan-balk"></i></div></div>
+      <h2 style="font-size:22px;margin:24px 0 6px">Twaalf stellingen</h2>
       <p class="klein" style="margin:0 0 12px">Kies wat het meest klopt. Twijfel je, kies dan deels.</p>
       <ol class="scan-lijst" id="scan-lijst"></ol>
-      <h2 style="font-size:22px;margin:40px 0 6px">Nog twee vragen</h2>
-      <fieldset style="border:0;padding:0;margin:0 0 28px">
+      <h2 style="font-size:22px;margin:40px 0 6px">Nog één vraag</h2>
+      <fieldset style="border:0;padding:0;margin:0">
         <legend style="font-size:18px;color:var(--polder-800)">Wat zou jou op dit moment het meeste opleveren?</legend>
         <div class="scan-kies">
           <label><input type="radio" name="wens" value="stoppen">Weten wanneer ik kan stoppen, of minder kan gaan werken.</label>
@@ -121,20 +128,31 @@
           <label><input type="radio" name="wens" value="besluit">Duidelijkheid bij een groot besluit dat financieel zwaar weegt.</label>
         </div>
       </fieldset>
-      <fieldset style="border:0;padding:0;margin:0">
-        <legend style="font-size:18px;color:var(--polder-800)">Welke vorm past op dit moment het best bij jou?</legend>
-        <div class="scan-kies">
-          <label><input type="radio" name="vorm" value="zelf">Ik ga liever eerst zelf aan de slag, met werkbladen en de nieuwsbrief.</label>
-          <label><input type="radio" name="vorm" value="klankbord">Een klankbord dat af en toe met me meedenkt.</label>
-          <label><input type="radio" name="vorm" value="planner">Eén vaste planner die het overziet en jaren met me meeloopt.</label>
-        </div>
-      </fieldset>
       <p id="scan-melding" class="klein" role="alert" style="margin:20px 0 0;color:var(--polder)"></p>
       <p style="margin-top:20px"><button class="knop vol" type="submit">Toon mijn uitkomst</button></p>
     </form>
 
+    <div id="scan-tussen" class="scan-tussen" hidden tabindex="-1" aria-labelledby="h-tussen">
+      <p class="kicker">Bijna klaar</p>
+      <h2 id="h-tussen" style="font-size:clamp(28px,4vw,40px);line-height:1.1;margin:12px 0 0">Je uitkomst staat klaar</h2>
+      <p style="margin:14px 0 0">Je ziet zo bij welke poort je begint en wat je eerste stap is. Wil je er ook mee aan de slag? Dan stuur ik je het verslag bij jouw poort: wat je uitkomst betekent, drie vragen om verder te komen en één oefening van twintig minuten.</p>
+      <form class="aanmeld" id="scan-verslag" novalidate style="margin-top:20px">
+        <label for="mail-4r">Je e-mailadres</label>
+        <div class="rij"><input id="mail-4r" name="email_address" type="email" autocomplete="email" placeholder="naam@voorbeeld.nl"></div>
+        <p class="hulp" style="margin:10px 0 0">Ik stuur het verslag naar dit adres. Ik stuur alleen mee bij welke poort je begint. Je antwoorden zelf blijven in je browser.</p>
+        <label class="vinkje"><input type="checkbox" id="scan-nb">Ja, stuur me ook elke zaterdag Keuzes die standhouden, mijn wekelijkse essay. Afmelden kan onder elke mail, met één klik.</label>
+        <p id="scan-verslag-melding" class="klein" role="alert" style="margin:12px 0 0;color:var(--polder)"></p>
+        <div class="scan-ctas" style="margin-top:16px">
+          <button class="knop vol" type="submit" id="scan-stuur">Stuur het verslag en toon mijn uitkomst</button>
+          <button class="sla-over" type="button" id="scan-sla-over">Nee dank je, toon alleen mijn uitkomst</button>
+        </div>
+        <p class="hulp">Je bevestigt eerst je e-mailadres, daarna komt het verslag. Lees de <a href="/privacy/">privacyverklaring</a>.</p>
+      </form>
+    </div>
+
     <div id="scan-uitkomst" class="scan-uitkomst" hidden tabindex="-1" aria-labelledby="h-uit">
       <p class="kicker">Jouw uitkomst</p>
+      <p id="scan-verstuurd" class="klein" aria-live="polite" style="margin:8px 0 0" hidden></p>
       <h2 id="h-uit" style="font-size:clamp(28px,4vw,40px);line-height:1.1;margin:12px 0 0"></h2>
       <div class="scan-meters" id="scan-meters"></div>
       <p style="font-weight:600;color:var(--polder);margin:0">Je eerstvolgende stap</p>
@@ -148,18 +166,12 @@
       <div style="border-top:1px solid var(--lijn);margin-top:40px;padding-top:28px" id="werkblad">
         <h3 style="font-size:22px;margin:0 0 6px">Begin bij richting: de drie levensvragen</h3>
         <p style="margin:0">Welke poort bij jou ook het minst staat, een keuze houdt pas stand als je weet waarvoor je het doet. Eén cijfer en drie vragen, voor een rustige avond, in te vullen op je scherm of op papier.</p>
-        <form class="aanmeld" action="https://app.kit.com/forms/10239348/subscriptions" method="post" style="margin-top:20px">
-          <label for="mail-4r">Je e-mailadres</label>
-          <div class="rij"><input id="mail-4r" name="email_address" type="email" autocomplete="email" placeholder="naam@voorbeeld.nl" required></div>
-          <label class="vinkje" style="display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;line-height:1.45;color:var(--polder-800);margin-top:6px"><input type="checkbox" required style="flex:none;width:20px;height:20px;min-height:0;margin:1px 0 0;padding:0;accent-color:#183026">Ik ontvang ook mijn wekelijkse essay, Keuzes die standhouden. Dat hoort bij dit gratis werkblad. Afmelden kan onder elke mail, met één klik.</label>
-          <div><button class="knop vol" type="submit" style="margin-top:6px">Stuur me het werkblad</button></div>
-          <p class="hulp">Gratis. Je bevestigt eerst je e-mailadres, daarna opent het werkblad meteen. Je adres gebruik ik alleen voor het werkblad en de nieuwsbrief. Je antwoorden uit de scan stuur ik niet mee. Afmelden kan onder elke mail, met één klik.</p>
-        </form>
+        <p style="margin:14px 0 0"><a class="pijl" href="/resources/de-drie-levensvragen/">Bekijk het werkblad De drie levensvragen →</a></p>
       </div>
     </div>
 
     <p class="klein" style="margin-top:48px">Deze scan is een algemene oriëntatie en vervangt geen persoonlijk financieel advies. Een advies volgt pas nadat we je situatie integraal hebben besproken.</p>
-    <p class="klein">De 4R-scan is gemaakt door Arko Hoondert, financieel levensplanner in Amsterdam en Zeeland. Het model komt uit zijn boek Keuzes die standhouden.</p>
+    <p class="klein">De 4R-scan is gemaakt door Arko Hoondert, financieel levensplanner in Amsterdam. Het model komt uit zijn boek Keuzes die standhouden.</p>
   </div>
 </section>
 <script>
@@ -170,26 +182,27 @@
     { naam: 'Ritme', vraag: 'past het in wat je elke maand volhoudt?', stap: 'Zet één automatische overboeking aan op de dag na je salaris of opname, en plan een vast half uur per week voor je geldzaken. Klein bedrag, vaste tijd.' },
     { naam: 'Ruimte', vraag: 'wat is genoeg, en wat mag er nu al?', stap: 'Schrijf op wat genoeg is, in een bedrag en een jaartal. Kies daarna één ding dat nu al mag, en zet er een datum bij.' }
   ];
-  // Stellingen met de poort (0 tot 3). Getoond in gemengde volgorde.
+  // Twaalf stellingen met de poort (0 tot 3), drie per poort. Getoond in gemengde volgorde.
+  // Vervallen sinds de proef van januari 2027 (één per poort): het bedrag dat genoeg is (richting),
+  // arbeidsongeschiktheid (rust), beslissen op een gepland moment (ritme), tien procent groei (ruimte).
   var S = [
     [0, 'Ik kan in één zin zeggen waarvoor mijn geld er is.'],
-    [0, 'Ik weet welk bedrag voor mij genoeg is, in euro’s en in jaren.'],
     [0, 'Mijn belangrijkste doelen voor de komende tien jaar staan ergens opgeschreven, niet alleen in mijn hoofd.'],
     [0, 'Als iemand vraagt waarom ik werk zoals ik werk, heb ik daar een beter antwoord op dan: zo is het gegroeid.'],
     [1, 'Ik weet hoeveel maanden ik doorkom als mijn inkomen morgen wegvalt.'],
-    [1, 'Ik weet wat er financieel gebeurt als ik langdurig arbeidsongeschikt raak.'],
     [1, 'Mijn naasten weten waar alles staat en wat er geregeld is als ik er niet meer ben.'],
     [1, 'Ik heb doorgerekend of mijn geld meegaat als ik veel ouder word dan ik verwacht.'],
     [2, 'Er gaat elke maand automatisch een vast bedrag opzij, zonder dat ik daarover hoef na te denken.'],
     [2, 'Ik weet wat ik de afgelopen maand heb uitgegeven, zonder te hoeven zoeken.'],
     [2, 'Ik heb een vast moment waarop ik naar mijn geldzaken kijk, niet alleen als er iets misgaat.'],
-    [2, 'Mijn financiële beslissingen neem ik op een gepland moment, niet in reactie op nieuws of een gesprek.'],
     [3, 'Ik gun mezelf nu al dingen die ik belangrijk vind, in plaats van ze uit te stellen tot later.'],
     [3, 'Ik weet wat ik wil nalaten of weggeven, en aan wie.'],
-    [3, 'Als mijn vermogen dit jaar tien procent groeit, verandert dat niets aan wat ik van mezelf verwacht.'],
     [3, 'Ik heb het afgelopen jaar tijd teruggekocht met geld: uitbesteed, minder gewerkt, iets laten doen.']
   ];
-  var VOLGORDE = [4, 0, 12, 8, 1, 9, 5, 13, 2, 6, 14, 10, 7, 3, 11, 15];
+  var N = S.length, MAX = 6;
+  var VOLGORDE = [3, 0, 9, 6, 1, 7, 10, 4, 2, 11, 8, 5];
+  // Ingevuld door bouw-site.mjs: het Kit-formulier voor het verslag (0 = bestaat nog niet), de tags en de pagina's die aan staan.
+  var KIT_SCAN = 0, TAG_NIEUWSBRIEF = 25950077, TAG_POORT = [26466285,26466286,26466287,26466288], KAN = ["/resources/de-drie-levensvragen/","/resources/als-ik-er-niet-meer-ben/","/resources/geven-met-belastingvoordeel/","/en/guide/"];
   var lijst = document.getElementById('scan-lijst');
   VOLGORDE.forEach(function (i) {
     var li = document.createElement('li');
@@ -203,52 +216,84 @@
   function waarde(naam) { var e = form.querySelector('input[name="' + naam + '"]:checked'); return e ? e.value : null; }
   function teller() {
     var n = 0;
-    for (var i = 0; i < 16; i++) if (waarde('s' + i) !== null) n++;
+    for (var i = 0; i < N; i++) if (waarde('s' + i) !== null) n++;
     if (waarde('wens')) n++;
-    if (waarde('vorm')) n++;
-    document.getElementById('scan-teller').textContent = n + ' van 18 beantwoord';
-    document.getElementById('scan-balk').style.width = (n / 18 * 100) + '%';
+    document.getElementById('scan-teller').textContent = n + ' van ' + (N + 1) + ' beantwoord';
+    document.getElementById('scan-balk').style.width = (n / (N + 1) * 100) + '%';
   }
   form.addEventListener('change', teller);
-  function stand(p) { return p >= 7 ? 'staat' : (p >= 4 ? 'wiebelt' : 'knelt'); }
-  var tekst = '';
+  function stand(p) { return p >= 5 ? 'staat' : (p >= 3 ? 'wiebelt' : 'knelt'); }
+  var tekst = '', laagst = 0;
+  var tussen = document.getElementById('scan-tussen'), uit = document.getElementById('scan-uitkomst');
+  function toon(blok) { blok.hidden = false; blok.scrollIntoView({ behavior: 'smooth', block: 'start' }); blok.focus({ preventScroll: true }); }
+
+  // Stap 1: de stellingen zijn ingevuld. De uitkomst wordt klaargezet en het tussenscherm komt in beeld.
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var open = 0;
-    for (var i = 0; i < 16; i++) if (waarde('s' + i) === null) open++;
+    for (var i = 0; i < N; i++) if (waarde('s' + i) === null) open++;
     if (open) { document.getElementById('scan-melding').textContent = open === 1 ? 'Er staat nog één stelling open.' : 'Er staan nog ' + open + ' stellingen open.'; return; }
     document.getElementById('scan-melding').textContent = '';
     var score = [0, 0, 0, 0];
-    for (var j = 0; j < 16; j++) score[S[j][0]] += Number(waarde('s' + j));
-    var laagst = 0;
+    for (var j = 0; j < N; j++) score[S[j][0]] += Number(waarde('s' + j));
+    laagst = 0;
     for (var k = 1; k < 4; k++) if (score[k] < score[laagst]) laagst = k;
     var totaal = score[0] + score[1] + score[2] + score[3];
     var p = P[laagst];
     document.getElementById('h-uit').textContent = 'Je begint bij ' + p.naam + ': ' + p.vraag;
     document.getElementById('scan-meters').innerHTML = P.map(function (q, i) {
-      return '<div class="scan-meter' + (i === laagst ? ' laagst' : '') + '"><b>' + q.naam + '</b><div class="m" role="img" aria-label="' + q.naam + ': ' + score[i] + ' van 8"><i style="width:' + (score[i] / 8 * 100) + '%"></i></div><span>' + score[i] + ' van 8 · ' + stand(score[i]) + '</span></div>';
+      return '<div class="scan-meter' + (i === laagst ? ' laagst' : '') + '"><b>' + q.naam + '</b><div class="m" role="img" aria-label="' + q.naam + ': ' + score[i] + ' van ' + MAX + '"><i style="width:' + (score[i] / MAX * 100) + '%"></i></div><span>' + score[i] + ' van ' + MAX + ' · ' + stand(score[i]) + '</span></div>';
     }).join('');
     document.getElementById('scan-stap').innerHTML = p.stap;
-    var st = totaal <= 13 ? ['Het staat nog los van elkaar', 'Je hebt losse regelingen, maar nog geen samenhangend geheel. De winst zit in overzicht, niet in optimaliseren.']
-      : totaal <= 23 ? ['De basis staat, de samenhang nog niet', 'Het meeste is er wel. Het klopt alleen nog niet met elkaar.']
+    var st = totaal <= 10 ? ['Het staat nog los van elkaar', 'Je hebt losse regelingen, maar nog geen samenhangend geheel. De winst zit in overzicht, niet in optimaliseren.']
+      : totaal <= 17 ? ['De basis staat, de samenhang nog niet', 'Het meeste is er wel. Het klopt alleen nog niet met elkaar.']
       : ['Het klopt, en dat vraagt onderhoud', 'Een sterke uitgangspositie. Het risico is veroudering: een plan dat drie jaar geleden klopte, klopt nu misschien niet meer.'];
-    document.getElementById('scan-stand-kop').textContent = 'In totaal: ' + totaal + ' van 32. ' + st[0] + '.';
+    document.getElementById('scan-stand-kop').textContent = 'In totaal: ' + totaal + ' van ' + (4 * MAX) + '. ' + st[0] + '.';
     document.getElementById('scan-stand').textContent = st[1];
-    var vorm = waarde('vorm'), wens = waarde('wens');
-    var werkblad = '<a class="knop vol" href="#werkblad">Stuur me de drie levensvragen</a>';
-    var nb = '<a class="knop leeg" href="/boek/">Lees elke week mijn essay</a>';
+    // De vraag bepaalt het vervolg: het stuk dat bij je wens past, als die pagina aan staat. Anders de drie levensvragen.
+    var wens = waarde('wens');
+    var VERVOLG = {
+      stoppen: ['/resources/wanneer-kan-ik-stoppen/', 'Start de cursus Wanneer kan ik stoppen?'],
+      kinderen: ['/resources/je-kind-helpen/', 'Vraag de leidraad Je kind helpen aan'],
+      geregeld: ['/resources/als-ik-er-niet-meer-ben/', 'Vraag het overzicht Als ik er niet meer ben aan']
+    };
+    var v = VERVOLG[wens] && KAN.indexOf(VERVOLG[wens][0]) > -1 ? VERVOLG[wens] : ['/resources/de-drie-levensvragen/', 'Vraag de drie levensvragen aan'];
+    var stuk = function (cls) { return '<a class="knop ' + cls + '" href="' + v[0] + '">' + v[1] + '</a>'; };
     var kennis = function (cls) { return '<a class="knop ' + cls + '" href="https://calendar.app.google/uK1NGzYM1U4datPM6">Plan een kennismaking van 20 minuten</a>'; };
-    var gesprek = '<a class="knop vol" href="/levensplanning/#tarieven">Bekijk Het gesprek</a>';
-    var ctas;
-    if (vorm === 'planner') ctas = gesprek + kennis('leeg');
-    else if (vorm === 'klankbord' || wens === 'besluit') ctas = kennis('vol') + '<a class="knop leeg" href="#werkblad">Stuur me de drie levensvragen</a>';
-    else ctas = werkblad + nb;
-    document.getElementById('scan-ctas').innerHTML = ctas;
-    tekst = 'Mijn 4R-scan: ' + P.map(function (q, i) { return q.naam + ' ' + score[i] + '/8 (' + stand(score[i]) + ')'; }).join(', ') + '. Totaal ' + totaal + '/32. Ik begin bij ' + p.naam + '.';
-    var uit = document.getElementById('scan-uitkomst');
-    uit.hidden = false;
-    uit.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    uit.focus({ preventScroll: true });
+    document.getElementById('scan-ctas').innerHTML = wens === 'besluit' ? kennis('vol') + stuk('leeg') : stuk('vol') + kennis('leeg');
+    tekst = 'Mijn 4R-scan: ' + P.map(function (q, i) { return q.naam + ' ' + score[i] + '/' + MAX + ' (' + stand(score[i]) + ')'; }).join(', ') + '. Totaal ' + totaal + '/' + (4 * MAX) + '. Ik begin bij ' + p.naam + '.';
+    uit.hidden = true;
+    toon(tussen);
+  });
+
+  // Stap 2: het tussenscherm. De uitkomst is in beide gevallen gelijk.
+  var verslag = document.getElementById('scan-verslag'), stuur = document.getElementById('scan-stuur');
+  var meld = document.getElementById('scan-verslag-melding'), verstuurd = document.getElementById('scan-verstuurd');
+  if (!KIT_SCAN) { stuur.disabled = true; meld.textContent = 'Concept: het verslag per mail staat nog niet aan.'; }
+  function uitkomst(regel) {
+    verstuurd.textContent = regel || ''; verstuurd.hidden = !regel;
+    tussen.hidden = true;
+    toon(uit);
+  }
+  document.getElementById('scan-sla-over').addEventListener('click', function () { uitkomst(''); });
+  verslag.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!KIT_SCAN) return;
+    var adres = document.getElementById('mail-4r');
+    if (!adres.value || !adres.checkValidity()) { meld.textContent = 'Vul een geldig e-mailadres in, of kies voor alleen de uitkomst.'; adres.focus(); return; }
+    meld.textContent = '';
+    stuur.disabled = true;
+    // Naar Kit gaan alleen het adres, de poort waar je begint en, als het vakje is aangevinkt, de toestemming voor de nieuwsbrief.
+    var data = new FormData();
+    data.append('email_address', adres.value);
+    data.append('tags[]', TAG_POORT[laagst]);
+    if (document.getElementById('scan-nb').checked) data.append('tags[]', TAG_NIEUWSBRIEF);
+    var mislukt = 'Het versturen lukte niet. Je uitkomst staat hieronder. Wil je het verslag toch? Mail me op arko@arkohoondert.nl.';
+    fetch('https://app.kit.com/forms/' + KIT_SCAN + '/subscriptions', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json().catch(function () { return {}; }) : { status: 'failed' }; })
+      .then(function (j) { uitkomst(j.status === 'failed' ? mislukt : 'Kijk in je mail en bevestig je adres. Daarna stuur ik je het verslag bij ' + P[laagst].naam + '.'); })
+      .catch(function () { uitkomst(mislukt); })
+      .then(function () { stuur.disabled = false; });
   });
   document.getElementById('scan-kopieer').addEventListener('click', function () {
     var meld = document.getElementById('scan-gekopieerd');

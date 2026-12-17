@@ -416,3 +416,10 @@ footer .wet{max-width:640px;margin:22px auto 0;font-size:12px;line-height:1.6;co
  .doel{break-inside:avoid}
  a{text-decoration:none}
 }
+/* downloadpagina's: zin boven het formulier, extra blokken onder de lijst, formulier dat nog uit staat */
+.dlboven{font:400 15px/1.5 var(--ui);color:var(--body);margin:0 0 12px}
+.dlextra{margin-top:14px}
+.dlextra h3{font-size:22px;margin:0 0 6px}
+.dlextra p{margin:0}
+.mail .knop[disabled]{opacity:.45;cursor:not-allowed}
+.conceptregel{margin-top:10px}

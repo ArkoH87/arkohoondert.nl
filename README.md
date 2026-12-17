@@ -30,14 +30,14 @@ Het script leest de bronnen in `_bron/` en de essays in `waarvoor-doe-je-het/_ed
 | `/` | `/en/` |
 | `/over/` | `/en/about/` |
 | `/essays/` en `/essays/<slug>/` | `/en/essays/` (Engelse titels, lezen via Google Translate) |
-| `/resources/` met `/resources/de-drie-levensvragen/`, `/resources/waar-ligt-wat/`, `/resources/geven-met-belastingvoordeel/`, `/4r-scan/` | `/en/resources/`, `/en/guide/` |
+| `/resources/` met `/resources/de-drie-levensvragen/`, `/resources/als-ik-er-niet-meer-ben/`, `/resources/wanneer-kan-ik-stoppen/`, `/resources/wat-wil-ik-nalaten/`, `/resources/je-kind-helpen/`, `/resources/geven-met-belastingvoordeel/`, `/4r-scan/` | `/en/resources/`, `/en/guide/` |
 | `/levensplanning/` | `/en/life-planning/` (plus de oude `/en/staying-for-good/`) |
 | `/cursus/` (buiten het menu) | |
 | `/boek/` (Mijn boek, aanmelding nieuwsbrief) | `/en/my-book/` |
 | `/contact/` | `/en/contact/` |
 | `/voorwaarden/`, `/privacy/` | |
 
-Oude adressen (`/werkwijze/`, `/levensplan/`, `/hetgesprek/`, `/kennismaken/`, `/zeeland/`, `/nieuwsbrief/`, `/gratis/...`, `/waarvoor-doe-je-het/...`) sturen door naar de nieuwe.
+Oude adressen (`/werkwijze/`, `/levensplan/`, `/hetgesprek/`, `/kennismaken/`, `/zeeland/`, `/nieuwsbrief/`, `/gratis/...`, `/waarvoor-doe-je-het/...`) sturen door naar de nieuwe. Korte adressen voor posts (`/als-ik-er-niet-meer-ben/`, `/wanneer-kan-ik-stoppen/`, `/wat-wil-ik-nalaten/`, `/je-kind-helpen/`, `/de-drie-levensvragen/`) sturen door naar de pagina onder `/resources/`; het zoekdeel van het adres (utm) gaat mee.
 
 ## Essays uit Kit
 
@@ -52,9 +52,17 @@ Formulieren posten rechtstreeks naar `https://app.kit.com/forms/<id>/subscriptio
 | Nieuwsbrief (Mijn boek, essays, About) | 10201840 |
 | Wachtlijst online cursus | 10233835 |
 | De drie levensvragen | 10239348 |
-| Waar ligt wat | 10239339 |
+| Als ik er niet meer ben (was Waar ligt wat, zelfde formulier) | 10239339 |
+| Wanneer kan ik stoppen? (e-mailcursus) | nog aanmaken, `KIT.stoppen` |
+| Wat wil ik nalaten? | nog aanmaken, `KIT.nalaten` |
+| Je kind helpen | nog aanmaken, `KIT.kindHelpen` |
+| 4R-scan, verslag per mail | nog aanmaken, `KIT.scan` |
 | Geven met belastingvoordeel | 10239342 |
 | Staying for good | 10239088 |
+
+De id's staan in `_bron/paginas.mjs` (`KIT`). Staat er een 0, dan bestaat het formulier nog niet in Kit: de pagina wordt gebouwd met een formulier dat uit staat, krijgt `noindex` en komt niet in de sitemap. De bouw meldt welke pagina's dat zijn.
+
+Het vakje voor de nieuwsbrief op de downloadpagina's is vrijwillig en staat leeg. Aangevinkt stuurt het de tag `toestemming:nieuwsbrief-arko` mee (`tags[]`, id in `TAG.nieuwsbrief`). De 4R-scan stuurt bij het verslag alleen het e-mailadres en de tag van de poort mee (`TAG.poort`), nooit de antwoorden. In Kit moet het segment van de nieuwsbrief dus op die tag draaien en niet op het formulier.
 
 ## Juridisch
 
