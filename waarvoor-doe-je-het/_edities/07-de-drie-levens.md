@@ -29,6 +29,6 @@ En ja, de drie levens staan op gespannen voet met elkaar. Geld opzijzetten voor 
 
 ## Eén stap
 
-Pak deze week een leeg vel en beantwoord de drie levensvragen hierboven, op papier. Eén eerlijke zin per vraag is genoeg. Drie zinnen. Meer is het niet. Je zult merken dat de derde het langst blijft hangen. Wil je de volledige vragen erbij, met alle ruimte om ze rustig te beantwoorden: ze staan als download in mijn Uitgelicht.
+Pak deze week een leeg vel en beantwoord de drie levensvragen hierboven, op papier. Eén eerlijke zin per vraag is genoeg. Drie zinnen. Meer is het niet. Je zult merken dat de derde het langst blijft hangen. Wil je de volledige vragen erbij, met alle ruimte om ze rustig te beantwoorden: ze staan in mijn gratis werkblad [De drie levensvragen](https://arkohoondert.nl/resources/de-drie-levensvragen/).
 
 Welk van de drie levens krijgt bij jou het minste aandacht? Ik vermoed dat ik het antwoord al ken, maar ik lees het graag van jou.

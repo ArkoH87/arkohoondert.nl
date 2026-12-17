@@ -296,11 +296,15 @@ function downloadPagina(d) {
   BRONNEN.push([d.pad, null]);
 }
 
-// ---------- nieuwsbriefpagina (/nieuwsbrief/): één doel, aanmelden; drie nieuwste essays als voorproef ----------
+// ---------- nieuwsbriefpagina (/nieuwsbrief/): één doel, aanmelden; drie vaste essays als voorproef ----------
 function nieuwsbriefPagina() {
   const pad = '/nieuwsbrief/';
   const form = (id) => `<form class="mail" action="https://app.kit.com/forms/${KIT.nieuws}/subscriptions" method="post"><label class="verborgen" for="${id}">E-mailadres</label><input id="${id}" name="email_address" type="email" required placeholder="E-mailadres" autocomplete="email"><button class="knop" type="submit">Meld me aan</button></form>`;
-  const kaarten = ESSAYS.slice(0, 3).map(([t, d, o, , slug]) => `<li><a class="nbkaart" href="/essays/${slug}/"><time datetime="${d}">${datumNL(d)}</time><h3>${esc(t)}</h3><p>${esc(o)}</p><span class="ga">Lees het essay →</span></a></li>`).join('\n  ');
+  // Vaste keuze van Arko (slugs); ontbreekt er één, dan vult de nieuwste aan.
+  const BEGIN = ['minder-ballen', 'de-drie-levens', 'aangeboden'];
+  const gekozen = BEGIN.map((slug) => ESSAYS.find((e) => e[4] === slug)).filter(Boolean);
+  for (const e of ESSAYS) { if (gekozen.length >= 3) break; if (!gekozen.includes(e)) gekozen.push(e); }
+  const kaarten = gekozen.slice(0, 3).map(([t, d, o, , slug]) => `<li><a class="nbkaart" href="/essays/${slug}/"><time datetime="${d}">${datumNL(d)}</time><h3>${esc(t)}</h3><p>${esc(o)}</p><span class="ga">Lees het essay →</span></a></li>`).join('\n  ');
   const inhoud = `
 <section class="sec dlsec"><div class="breed c stapel-l">
  <span class="pil">Welkom bij Keuzes die standhouden</span>
@@ -310,7 +314,7 @@ function nieuwsbriefPagina() {
  <div class="dlform">${form('m-nb')}</div>
 </div></section>
 <section class="sec dlsec"><div class="breed lijn">
- <h2 class="c">Drie recente essays.</h2>
+ <h2 class="c">Begin met deze drie.</h2>
  <ul class="nbkaarten">
   ${kaarten}
  </ul>
