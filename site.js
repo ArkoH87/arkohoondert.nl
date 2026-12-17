@@ -102,12 +102,14 @@
     var adres = f.querySelector('input[name="email_address"]'); if (!adres || !adres.value) return;
     e.preventDefault();
     var knop = f.querySelector('button[type="submit"]'); if (knop) knop.disabled = true;
-    var gewoon = function () { if (knop) knop.disabled = false; f.submit(); };
+    // Het adres gaat ook mee als Kit eerst zijn controle toont: Kit stuurt daarna zelf door naar /welkom/, en daar horen de drie vragen te staan.
+    var onthoud = function () { try { sessionStorage.setItem('ah-welkom', adres.value); sessionStorage.setItem('ah-welkom-t', String(Date.now())); } catch (x) {} };
+    var gewoon = function () { if (knop) knop.disabled = false; onthoud(); f.submit(); };
     fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json().catch(function () { return {}; }) : { status: 'failed' }; })
       .then(function (j) {
         if (j.status !== 'success') { gewoon(); return; } // ook als Kit eerst een controle wil tonen: dan loopt het via Kit zelf
-        try { sessionStorage.setItem('ah-welkom', adres.value); } catch (x) {}
+        onthoud();
         location.href = '/welkom/';
       })
       .catch(gewoon);

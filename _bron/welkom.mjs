@@ -21,6 +21,8 @@ const script = `
   var KIT = ${JSON.stringify({ stoppen: KIT.stoppen, kinderen: KIT.kindHelpen, nalaten: KIT.nalaten })};
   var voorbeeld = /[?&]voorbeeld/.test(location.search);
   var adres = ''; try { adres = sessionStorage.getItem('ah-welkom') || ''; } catch (e) {}
+  // Het adres telt een half uur: lang genoeg voor de controle van Kit, te kort om later nog iets te versturen voor wie die niet afmaakte.
+  try { var sinds = +sessionStorage.getItem('ah-welkom-t'); if (sinds && Date.now() - sinds > 30 * 60 * 1000) adres = ''; } catch (e) {}
   if (!adres && !voorbeeld) return; // zonder adres blijft alleen het slot staan
   var ZIN = {
     richting: 'Zolang je niet weet wat je wilt, voelt elke keuze willekeurig.',
