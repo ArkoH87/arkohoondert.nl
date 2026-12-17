@@ -266,25 +266,27 @@ function downloadPagina(d) {
   const vink = `<label class="vink"><input type="checkbox" name="toestemming" required><span>${d.toestemming}</span></label>`;
   const form = (id) => `<form class="mail dl" action="https://app.kit.com/forms/${d.form}/subscriptions" method="post"><label class="verborgen" for="${id}">${nl ? 'E-mailadres' : 'Email address'}</label><div class="veld"><input id="${id}" name="email_address" type="email" required placeholder="${nl ? 'E-mailadres' : 'Email address'}" autocomplete="email"><button class="knop" type="submit">${d.knop}</button></div>${vink}</form>`;
   const inhoud = `
-<section class="sec"><div class="breed c stapel-l">
+<section class="sec dlsec"><div class="breed c stapel-l">
  <span class="pil">${d.pil}</span>
  <h1 class="dlkop">${d.kop}</h1>
  <p class="intro dlintro">${d.intro}</p>
  <p class="lijnen">${nl ? 'Lees mee met 700+ anderen' : 'Join 700+ readers'}</p>
  <div class="dlform">${form('m-dl')}<p class="klein">${d.klein}</p></div>
 </div></section>
-<section class="sec"><div class="breed dlgrid">
- <div><img class="dlimg" src="/img/${d.img}" alt="${esc(d.imgAlt)}" width="600" height="800"></div>
+<section class="sec dlsec"><div class="breed dlgrid lijn">
+ <div class="dlkaart"><img class="dlimg" src="/img/${d.img}" alt="${esc(d.imgAlt)}" width="600" height="800"></div>
  <div class="stapel-l">
   <h2>${nl ? 'Wat erin staat' : 'What is inside'}</h2>
   <ol class="inhoud">${d.inhoud.map((x) => `<li><span>${x}</span></li>`).join('')}</ol>
   ${d.noot ? `<p class="klein">${d.noot}</p>` : ''}
  </div>
 </div></section>
-<section class="sec"><div class="kol stapel-l">
- <div class="bio"><img src="/img/vierkant.webp" alt="Arko Hoondert" width="90" height="90"><div class="stapel"><p>${d.bio}</p><p class="handtekening">Arko</p></div></div>
-</div></section>
-<section class="sec"><div class="breed c stapel-l">
+<section class="sec dlsec"><div class="breed lijn"><div class="dlbio">
+ <img class="foto" src="/img/vierkant.webp" alt="Arko Hoondert" width="88" height="88" loading="lazy">
+ <p>${d.bio}</p>
+ <img class="sig" src="/img/handtekening-polder.svg" alt="${nl ? 'Handtekening van Arko Hoondert' : 'Arko Hoondert’s signature'}" width="230" height="72" loading="lazy">
+</div></div></section>
+<section class="sec dlsec"><div class="breed c stapel-l lijn">
  <h2>${d.slotkop}</h2>
  <div class="dlform">${form('m-dl2')}</div>
 </div></section>`;
