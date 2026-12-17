@@ -29,7 +29,7 @@ const PERBLAD=10;
 const lijstkop=lang=>{const nl=lang=='nl';return `<div class="essaykop stapel">
   <h1>Essays</h1>
   <p class="intro">${nl?'Elke zaterdag deel ik één les over keuzes die standhouden.':'Every Saturday I share one lesson on making choices that last. I write in Dutch, and you can read every essay in English through Google Translate.'}</p>
-  <form class="mail rij-in" action="https://app.kit.com/forms/${KIT.nieuws}/subscriptions" method="post"><label class="lab" for="m-ess-${lang}">${nl?'E-mailadres':'Email address'}</label><div class="veld"><input id="m-ess-${lang}" name="email_address" type="email" required placeholder="${nl?'Jouw e-mailadres':'Your email address'}" autocomplete="email"><button class="knop" type="submit">${nl?'Doe mee met 700+ lezers':'Join 700+ readers'}</button></div></form>
+  <form class="mail rij-in" action="https://app.kit.com/forms/${KIT.nieuws}/subscriptions" method="post"><label class="lab" for="m-ess-${lang}">${nl?'E-mailadres':'Email address'}</label><div class="veld"><input id="m-ess-${lang}" name="email_address" type="email" required placeholder="${nl?'Jouw e-mailadres':'Your email address'}" autocomplete="email"><button class="knop" type="submit">${nl?'Sluit je aan bij ruim 700 lezers':'Join 700+ readers'}</button></div></form>
   ${vrij(lang)}${nl?'':VERTAAL}
  </div>
  <div class="zoekrij" role="search">
@@ -57,7 +57,7 @@ const slot=lang=>{const nl=lang=='nl',id=nl?'aanmelden':'sign-up';return `<secti
  <div class="blok aanmeld" id="${id}">
   <h2>${nl?'Ontvang het zaterdagessay':'Sign up to get the Saturday Essay'}</h2>
   <p>${nl?'Elke zaterdag deel ik één les over keuzes die standhouden.':'Every Saturday I share one lesson on making choices that last.'}</p>
-  <form class="mail stapel" action="https://app.kit.com/forms/${KIT.nieuws}/subscriptions" method="post"><label for="m-${id}" class="lab">${nl?'E-mailadres':'Email address'}</label><input id="m-${id}" name="email_address" type="email" required placeholder="${nl?'Jouw e-mailadres':'Your email address'}" autocomplete="email"><button class="knop" type="submit">${nl?'Doe mee met 700+ lezers':'Join 700+ readers'}</button></form>
+  <form class="mail stapel" action="https://app.kit.com/forms/${KIT.nieuws}/subscriptions" method="post"><label for="m-${id}" class="lab">${nl?'E-mailadres':'Email address'}</label><input id="m-${id}" name="email_address" type="email" required placeholder="${nl?'Jouw e-mailadres':'Your email address'}" autocomplete="email"><button class="knop" type="submit">${nl?'Sluit je aan bij ruim 700 lezers':'Join 700+ readers'}</button></form>
   ${vrij(lang)}${nl?'':VERTAAL}
  </div>
 </div></section>`};
@@ -174,7 +174,7 @@ P.download={lang:'nl',t:'Downloadpagina',kaal:true,hoort:'resources',h:`
  <span class="pil">Een gratis werkblad van Arko Hoondert</span>
  <h1 style="max-width:950px;margin-inline:auto;font-size:clamp(36px,5.2vw,60px)">Waar leef je eigenlijk voor, voordat het over geld gaat?</h1>
  <p class="intro" style="max-width:640px;margin-inline:auto">Eén cijfer en drie vragen op twee A4'tjes. Het werkblad waarmee elk levensplan bij mij begint.</p>
- <p class="lijnen">Lees mee met 700+ anderen</p>
+ <p class="lijnen">Lees mee met ruim 700 anderen</p>
  <div>${mail('m-dl','Stuur mij het gratis werkblad')}<p class="klein" style="margin-top:10px">Je krijgt het werkblad en elke zaterdag mijn essay. Afmelden kan altijd.</p></div>
 </div></section>
 <section class="sec"><div class="breed dlgrid">
@@ -324,7 +324,7 @@ P.boek={lang:'nl',t:'Mijn boek',hoort:'boek',h:`
  <div class="stapel"><h1>Keuzes die standhouden</h1><p class="dek">Waarom keuzes die op papier kloppen in het leven omvallen. En de vier poorten waar elke grote keuze doorheen moet.</p></div>
  <p style="text-align:left">Ik schrijf dit boek voor wie voor een grote keuze staat. Stoppen met werken. De kinderen helpen. Het huis aflossen of verkopen. Samen verder of niet. De meeste financiële gesprekken beginnen bij wat je hebt. Dit boek begint bij waar je voor leeft. Het verschijnt in 2027.</p>
  <p style="text-align:left">Tot die tijd schrijf ik het in het openbaar. Elke zaterdag verschijnt er een essay in mijn nieuwsbrief, die dezelfde naam draagt. Zo lees je mee terwijl het boek ontstaat.</p>
- <div class="stapel">${mail('m-boek','Doe mee met 700+ lezers')}<p class="klein">Je krijgt elke zaterdag het essay, en je hoort als eerste wanneer het boek verschijnt. Afmelden kan altijd met één klik.</p></div>
+ <div class="stapel">${mail('m-boek','Sluit je aan bij ruim 700 lezers')}<p class="klein">Je krijgt elke zaterdag het essay, en je hoort als eerste wanneer het boek verschijnt. Afmelden kan altijd met één klik.</p></div>
 </div></section>`};
 
 
