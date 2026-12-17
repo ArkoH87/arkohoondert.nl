@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://arkohoondert.nl/arko-hoondert-og-portret.jpg">
 <link rel="preload" href="/fonts/spectral-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stijl.css?v=d6e187dd">
+<link rel="stylesheet" href="/stijl.css?v=d3984f44">
 <script>document.documentElement.className='js'</script>
 <script src="/site.js?v=9c220e11" defer></script>
 </head>
@@ -63,7 +63,18 @@
   <section class="w-stap" id="w-slot">
    <h2 id="w-slotkop">Zaterdag krijg je je eerste essay.</h2>
    <p id="w-slotregel" hidden></p>
-   <p>De welkomstmail is onderweg. Daarna krijg je elke zaterdagochtend één essay. Wil je niet wachten? Begin met deze drie.</p>
+   <p>De welkomstmail is onderweg. Daarna krijg je elke zaterdagochtend één essay.</p>
+   <div class="w-boek">
+    <img src="/img/boek-nl.webp" alt="Het boek Keuzes die standhouden van Arko Hoondert, in een groene band" width="936" height="1240" loading="lazy">
+    <div>
+     <p class="lab">Het boek · verschijnt in 2027</p>
+     <h3>Keuzes die standhouden</h3>
+     <p>Ik schrijf het in het openbaar. Met het essay van zaterdag lees je mee terwijl het ontstaat.</p>
+     <p><button class="knop" type="button" id="w-boekknop" hidden>Geef me een seintje</button><a class="pijl" id="w-boeklink" href="/boek/">Lees over het boek →</a></p>
+     <p class="klein" id="w-boekmeld" role="status"></p>
+    </div>
+   </div>
+   <p>Wil je niet wachten tot zaterdag? Begin met deze drie.</p>
    <ul class="w-essays">
     <li><a href="/essays/de-drie-levens/">De drie levens</a></li>
     <li><a href="/essays/aangeboden/">Aangeboden</a></li>
@@ -77,7 +88,7 @@
 </div>
 <script>
 (function () {
-  var FORM = 0, TAGS = {"keuze":{"stoppen":0,"kinderen":0,"huis":0,"nalaten":0,"open":0},"drempel":{"richting":0,"rust":0,"ritme":0,"ruimte":0},"samen":{"alleen":0,"partner":0,"familie":0}};
+  var FORM = 0, TAG_BOEK = 0, TAGS = {"keuze":{"stoppen":0,"kinderen":0,"huis":0,"nalaten":0,"open":0},"drempel":{"richting":0,"rust":0,"ritme":0,"ruimte":0},"samen":{"alleen":0,"partner":0,"familie":0}};
   var KIT = {"stoppen":10349475,"kinderen":10349486,"nalaten":10349482};
   var voorbeeld = /[?&]voorbeeld/.test(location.search);
   var adres = ''; try { adres = sessionStorage.getItem('ah-welkom') || ''; } catch (e) {}
@@ -92,8 +103,7 @@
     stoppen: { kop: 'Wanneer kan ik stoppen?', tekst: '{D} een korte cursus per mail. Vijf lessen in tien dagen, elk met één korte opdracht. Aan het eind heb je je eigen werkblad en je lijst open vragen. Het is uitleg en geen persoonlijk advies.', knop: 'Stuur mij de eerste les', form: KIT.stoppen },
     kinderen: { kop: 'Je kind helpen zonder jezelf tekort te doen', tekst: '{D} een gespreksleidraad. Acht vragen voordat je een bedrag noemt. Eerst voor jou en je partner, dan voor het gesprek met je kind.', knop: 'Stuur mij de gespreksleidraad', form: KIT.kinderen },
     nalaten: { kop: 'Wat wil ik nalaten?', tekst: '{D} een vragenlijst. Tien vragen voor je naar de notaris gaat. In twintig minuten weet je wat je wilt, wat je nog niet weet en wat je gaat vragen.', knop: 'Stuur mij de vragenlijst', form: KIT.nalaten },
-    scan: { kop: 'De 4R-scan', tekst: '{D} de 4R-scan. Twaalf stellingen, drie minuten. Je ziet meteen waar je keuzes stevig staan en waar ze wiebelen.', knop: 'Doe de 4R-scan', href: '/4r-scan/' },
-    boek: { kop: 'Keuzes die standhouden, het boek', tekst: 'Het boek verschijnt in 2027. Tot die tijd schrijf ik het in het openbaar, elke zaterdag één essay. Als lezer hoor je het als eerste wanneer het uit is.', knop: 'Lees over het boek', href: '/boek/' }
+    scan: { kop: 'De 4R-scan', tekst: '{D} de 4R-scan. Twaalf stellingen, drie minuten. Je ziet meteen waar je keuzes stevig staan en waar ze wiebelen.', knop: 'Doe de 4R-scan', href: '/4r-scan/' }
   };
   var BIJ = { stoppen: 'stoppen', kinderen: 'kinderen', nalaten: 'nalaten', huis: 'scan', open: 'scan' };
   var gekozen = {};
@@ -117,8 +127,9 @@
       .then(function (r) { return r.ok; }).catch(function () { return false; });
   }
   function aanbod() {
-    var a = AANBOD[BIJ[gekozen.keuze] || 'boek'];
-    var zin = a === AANBOD.boek ? '' : (ZIN[gekozen.drempel] || '');
+    var a = AANBOD[BIJ[gekozen.keuze]];
+    if (!a) { slot(''); return; } // vraag 1 overgeslagen: direct naar het slot, daar staat het boek
+    var zin = ZIN[gekozen.drempel] || '';
     var h = '<p class="lab">Voor jou</p><h2>' + a.kop + '</h2>' + (zin ? '<p>' + zin + '</p>' : '')
       + '<p>' + a.tekst.replace('{D}', zin ? 'Daarom maakte ik' : 'Ik maakte') + '</p>'
       + '<p class="w-knoppen">' + (a.href ? '<a class="knop" href="' + a.href + '">' + a.knop + '</a>' : '<button class="knop" type="button" id="w-ja">' + a.knop + '</button>')
@@ -156,6 +167,17 @@
     gekozen[b.dataset.v] = b.dataset.a;
     stuur(FORM, (TAGS[b.dataset.v] || {})[b.dataset.a]); // elk antwoord gaat meteen weg, zodat een half ingevulde rij niet verloren gaat
     volgende[b.dataset.v]();
+  });
+  // Het boek in het slot: één klik, het adres is al bekend.
+  el('w-boekknop').hidden = false; el('w-boeklink').hidden = true;
+  el('w-boekknop').addEventListener('click', function () {
+    var k = el('w-boekknop'), m = el('w-boekmeld');
+    k.disabled = true;
+    if (voorbeeld || !FORM || !TAG_BOEK) { k.hidden = true; m.textContent = voorbeeld ? 'Voorbeeld: er is niets verstuurd.' : 'Genoteerd. Je hoort het als eerste.'; return; }
+    stuur(FORM, TAG_BOEK).then(function (ok) {
+      if (ok) { k.hidden = true; m.textContent = 'Genoteerd. Je hoort het als eerste.'; }
+      else { k.disabled = false; m.textContent = 'Het versturen lukte niet. Probeer het nog eens.'; }
+    });
   });
   el('w-intro').hidden = false;
   el('w-balk').hidden = false;

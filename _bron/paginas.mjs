@@ -16,7 +16,9 @@ export const TAG={nieuwsbrief:25950077,poort:[26466285,26466286,26466287,2646628
 export const WELKOM={direct:false,form:0,
  keuze:{stoppen:0,kinderen:0,huis:0,nalaten:0,open:0},
  drempel:{richting:0,rust:0,ritme:0,ruimte:0},
- samen:{alleen:0,partner:0,familie:0}};
+ samen:{alleen:0,partner:0,familie:0},
+ // boek: tag voor wie in het slot om een seintje vraagt als het boek er is (voorstel interesse:boek)
+ boek:0};
 export function maak(ctx){
 const NAV={nl:[['home','Home'],['over','Over'],['essays','Essays'],['resources','Resources'],['levensplanning','Levensplanning']],
  en:[['en','Home'],['en-about','About'],['en-essays','Essays'],['en-resources','Resources'],['en-life-planning','Life planning']]};

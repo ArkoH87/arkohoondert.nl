@@ -425,6 +425,7 @@ footer .wet{max-width:640px;margin:22px auto 0;font-size:12px;line-height:1.6;co
 .conceptregel{margin-top:10px}
 /* /welkom/: drie klikvragen na aanmelden voor de nieuwsbrief */
 .welkom{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(28px,6vw,72px);align-items:start;max-width:1000px;margin-inline:auto}
+.welkom [hidden]{display:none!important}
 .welkom-wie{display:flex;align-items:center;gap:18px;margin-top:28px}
 .welkom-wie .rond{width:84px;height:84px}
 .welkom-wie .sig{width:170px;height:auto}
@@ -444,6 +445,14 @@ footer .wet{max-width:640px;margin:22px auto 0;font-size:12px;line-height:1.6;co
 .w-over{margin-top:14px;padding:0;border:0;background:none;font:400 15px var(--ui);color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .w-knoppen{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:20px}
 .w-knoppen .w-over{margin-top:0}
+.w-boek{display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;align-items:start;margin:22px 0;padding:20px;background:var(--bg);border:1px solid var(--pale-rule);border-radius:4px}
+.w-boek img{width:100%;height:auto;display:block}
+.w-boek h3{font-size:22px;line-height:1.25;margin:6px 0 8px}
+.w-boek p{font-size:17px;line-height:1.5}
+.w-boek p.lab{font-size:12px;line-height:1.4}
+.w-boek p+p{margin-top:12px}
+.w-boek .knop{min-height:44px;padding:11px 18px;font-size:16px}
+@media(max-width:480px){.w-boek{grid-template-columns:84px minmax(0,1fr);gap:16px;padding:16px}}
 .w-essays{list-style:none;margin:0;padding:0}
 .w-essays li{padding:10px 0;border-bottom:1px solid var(--rule)}
 .w-essays a{font:400 20px/1.3 var(--ed);color:var(--ink);text-decoration:none}
