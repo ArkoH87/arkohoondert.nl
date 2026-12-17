@@ -635,7 +635,7 @@ P['en-staying']={lang:'en',t:'Staying for good',hoort:'en-life-planning',h:`
  <div class="stapel"><p class="lab">What is in the plan</p><h2>Everything a life plan covers</h2><p>Every life plan I make answers four questions. They run through the guide too.</p></div>
  <ol class="stappen">
   <li><div><b>Reason. Where are you heading?</b> Your life goals first, in your own words. Then the numbers.</div></li>
-  <li><div><b>Resilience. Does it hold in all three lives?</b> A long life, a short life and a life that goes wrong, which includes illness and separation. Each one calculated, with what is still missing in your safety net.</div></li>
+  <li><div><b>Resilience. Does it hold in all three lives?</b> A long life, a short life and a life that’s shitty, which includes illness and separation. Each one calculated, with what is still missing in your safety net.</div></li>
   <li><div><b>Rhythm. Does it fit your month and your year?</b> A plan only works if it fits the life you already live, without willpower.</div></li>
   <li><div><b>Room. What is enough?</b> Enough in an amount and a year. And what you no longer need to put off.</div></li>
  </ol>
@@ -656,7 +656,7 @@ P['en-staying']={lang:'en',t:'Staying for good',hoort:'en-life-planning',h:`
  <div class="stapel"><p class="lab">Work with me</p><h2>Two ways to start.</h2><p>Fixed prices, including VAT. Half at the start, half on delivery.</p></div>
  <div class="tabel"><table><tbody>
   <tr><td><b style="font-weight:500;color:var(--ink)">Staying for good review</b><br>One long conversation with you and your partner, prepared with a short questionnaire. Within a week you get a written overview: what to arrange, in which order, and with whom.<span class="ex">Up to two hours · six topics checked · overview within a week · one round of questions by email afterwards · who to ask: notary, tax adviser or pension fund</span></td><td class="n">€ 1,250<span class="ex">€ 1,033 excl. VAT</span></td></tr>
-  <tr><td><b style="font-weight:500;color:var(--ink)">Staying for good plan</b><br>Your whole Dutch life plan. Three futures calculated: a long life, a short life and a life that goes wrong. Your choices written down and ready for the notary.<span class="ex">Income, pensions and savings here and abroad in one overview · hold check after two weeks · self-employed from € 6,000 · a BV, or savings, pensions or a home in two or more countries: custom, with a fixed ceiling</span></td><td class="n">from € 4,500<span class="ex">€ 3,719 excl. VAT</span></td></tr>
+  <tr><td><b style="font-weight:500;color:var(--ink)">Staying for good plan</b><br>Your whole Dutch life plan. Three futures calculated: a long life, a short life and a life that’s shitty. Your choices written down and ready for the notary.<span class="ex">Income, pensions and savings here and abroad in one overview · hold check after two weeks · self-employed from € 6,000 · a BV, or savings, pensions or a home in two or more countries: custom, with a fixed ceiling</span></td><td class="n">from € 4,500<span class="ex">€ 3,719 excl. VAT</span></td></tr>
  </tbody></table></div>
  <p><a class="knop" href="#begin">Book a free introductory call</a></p>
  <p class="klein">Already know you want a review? <a href="${SFG_REVIEW}">Book it straight away</a>, at least ten days ahead, so there is time for the <a href="/en/staying-for-good/before-your-review/">questionnaire</a>. You pay when you book.</p>
