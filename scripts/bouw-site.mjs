@@ -90,10 +90,11 @@ const PAD = {
   cursus: '/cursus/', boek: '/boek/', contact: '/contact/', voorwaarden: '/voorwaarden/', privacy: '/privacy/',
   en: '/en/', 'en-about': '/en/about/', 'en-essays': '/en/essays/', 'en-resources': '/en/resources/',
   'en-life-planning': '/en/life-planning/', 'en-my-book': '/en/my-book/', 'en-contact': '/en/contact/',
+  'en-staying': '/en/staying-for-good/', 'en-staying-review': '/en/staying-for-good/before-your-review/',
   'leer-start': 'https://leer.arkohoondert.nl/', 'leer-proef': 'https://leer.arkohoondert.nl/proef',
 };
 const GEBOUWD = ['home', 'over', 'essays', 'resources', 'levensplanning', 'cursus', 'boek', 'contact', 'voorwaarden', 'privacy',
-  'en', 'en-about', 'en-essays', 'en-resources', 'en-life-planning', 'en-my-book', 'en-contact'];
+  'en', 'en-about', 'en-essays', 'en-resources', 'en-life-planning', 'en-my-book', 'en-contact', 'en-staying', 'en-staying-review'];
 
 function links(html) {
   return html
@@ -189,6 +190,8 @@ const INFO = {
   'en-resources': ['Resources · Arko Hoondert', 'A free guide for internationals who came to the Netherlands for a few years and are now here to stay.'],
   'en-life-planning': ['Life planning, how it works and prices · Arko Hoondert', 'A life plan for the next ten to twenty years, made with you. Fixed price agreed in advance, no commission, everything in English.'],
   'en-my-book': ['Choices that last, the book · Arko Hoondert', 'I am writing my book Keuzes die standhouden (Choices that last) in public. One essay every Saturday. The book comes out in 2027, in Dutch.'],
+  'en-staying': ['Staying for good · Financial planning for internationals in the Netherlands', 'You came for a few years. Now you are here to stay. A review for €1,250 or a full Staying for good plan from €4,500, including VAT.'],
+  'en-staying-review': ['Before your review · Staying for good · Arko Hoondert', 'How to prepare for your Staying for good review: the questionnaire, when to send it and which papers to have at hand.'],
   'en-contact': ['Contact · Arko Hoondert', 'Book a free twenty-minute introductory call, phone or email Arko Hoondert, financial life planner in Amsterdam.'],
 };
 const OG_BOEK = { nl: { src: '/img/og/boek-nl.jpg', alt: 'Het boek Keuzes die standhouden van Arko Hoondert op een houten tafel' }, en: { src: '/img/og/boek-en.jpg', alt: 'The book Keuzes die standhouden by Arko Hoondert on a wooden table' } };
@@ -227,9 +230,9 @@ function bouwVast(k) {
   if (k === 'en-life-planning') jsonld.push(PRAKTIJK, faqLd(S.FAQ_EN));
   if (k === 'contact' || k === 'en-contact') jsonld.push(PRAKTIJK);
   const og = k === 'boek' ? OG_BOEK.nl : k === 'en-my-book' ? OG_BOEK.en : k === 'cursus' ? OG_CURSUS : OG.portret;
-  const html = kopHtml({ lang, titel, beschrijving, pad, alt, og, jsonld }) + links(romp(lang, h, { cur: p.hoort || k, kaal: p.kaal, bare: p.bare })) + staart();
+  const html = kopHtml({ lang, titel, beschrijving, pad, alt, og, jsonld, robots: p.robots || null }) + links(romp(lang, h, { cur: p.hoort || k, kaal: p.kaal, bare: p.bare })) + staart();
   schrijf(pad + 'index.html', html);
-  BRONNEN.push([pad, alt]);
+  if (!p.robots) BRONNEN.push([pad, alt]);
 }
 
 // ---------- essaypagina's ----------
