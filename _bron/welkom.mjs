@@ -1,4 +1,5 @@
-// /welkom/: de pagina direct na aanmelden voor de nieuwsbrief. Drie klikvragen, daarna één hulpmiddel dat bij het antwoord past.
+// /welkom/: de pagina direct na aanmelden voor de nieuwsbrief. Drie klikvragen, daarna één hulpmiddel dat bij het antwoord past
+// (of het boek, zolang het Kit-formulier van dat hulpmiddel nog niet in KIT staat).
 // Werkt alleen met het adres dat de site net zelf heeft verstuurd (zie _bron/site.js); dat adres staat in sessionStorage
 // en komt nooit in een webadres. Zonder adres toont de pagina alleen het slot.
 // Instellingen (formulier en tags) staan in WELKOM in _bron/paginas.mjs. /welkom/?voorbeeld laat de vragen zien zonder iets te versturen.
@@ -46,17 +47,55 @@ const script = `
     el('w-balk').className = 'w-balk' + (id === 'w-aanbod' ? ' kort' : ''); // ruimte voor het kruisje
     var kop = el(id).querySelector('h2'); if (kop) { kop.setAttribute('tabindex', '-1'); kop.focus({ preventScroll: true }); }
   }
-  function stuur(form, tag) {
-    if (voorbeeld || !form || !adres) return Promise.resolve(false);
+  // Kit houdt een bezoeker tegen die kort na elkaar een paar keer iets verstuurt (controle "ben je geen robot").
+  // Daarom gaan de antwoorden niet per klik weg, maar in één verzending: samen met het aanbod, of bij het weggaan.
+  var verstuurd = false, boekKlaar = false;
+  function kitUrl(form) { return 'https://app.kit.com/forms/' + form + '/subscriptions'; }
+  function pakket(tags) {
     var data = new FormData();
     data.append('email_address', adres);
-    if (tag) data.append('tags[]', tag);
-    return fetch('https://app.kit.com/forms/' + form + '/subscriptions', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-      .then(function (r) { return r.ok; }).catch(function () { return false; });
+    tags.forEach(function (t) { if (t) data.append('tags[]', t); });
+    return data;
+  }
+  // De antwoorden die nog niet weg zijn, plus wat er nu bij komt. Wie dit aanroept, verstuurt ze ook.
+  function metAntwoorden(extra) {
+    var t = [];
+    if (!verstuurd) ['keuze', 'drempel', 'samen'].forEach(function (v) { var id = (TAGS[v] || {})[gekozen[v]]; if (id) t.push(id); });
+    verstuurd = true;
+    return t.concat(extra || []);
+  }
+  // Geeft { ok, url }: url is de controlepagina van Kit als Kit eerst wil weten dat het geen robot is.
+  function stuur(form, tags) {
+    if (voorbeeld || !form || !adres) return Promise.resolve({ ok: false });
+    return fetch(kitUrl(form), { method: 'POST', body: pakket(tags), headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (j) { return { ok: j.status === 'success', url: j.status === 'quarantined' && String(j.url || '').indexOf('https://app.kit.com/') === 0 ? j.url : '' }; })
+      .catch(function () { return { ok: false }; });
+  }
+  // Zonder wachten op antwoord: voor wie het aanbod afslaat of de pagina verlaat.
+  function stuurRest() {
+    if (voorbeeld || !FORM || !adres || verstuurd) return;
+    var t = metAntwoorden(); boekknop();
+    if (!t.length) return;
+    var d = pakket(t), ok = false;
+    try { ok = navigator.sendBeacon && navigator.sendBeacon(kitUrl(FORM), d); } catch (e) {}
+    if (!ok) fetch(kitUrl(FORM), { method: 'POST', body: d, keepalive: true }).catch(function () {});
+  }
+  // Het boek in het slot is één klik zolang er nog niets is verstuurd; daarna een gewone link naar de boekpagina.
+  function boekknop() {
+    var kan = !verstuurd && !boekKlaar;
+    el('w-boekknop').hidden = !kan; el('w-boeklink').hidden = kan || boekKlaar;
+  }
+  function meld(p, r, mail) {
+    if (!r.url) { p.textContent = 'Het versturen lukte niet. Probeer het nog eens' + (mail ? ', of mail me op arko@arkohoondert.nl.' : '.'); return; }
+    p.textContent = 'Kit, het programma waarmee ik mail, wil eerst zeker weten dat je geen robot bent. ';
+    var l = document.createElement('a'); l.href = r.url; l.target = '_blank'; l.rel = 'noopener'; l.textContent = 'Bevestig dat hier';
+    p.appendChild(l); p.appendChild(document.createTextNode('. Daarna is het geregeld.'));
   }
   // Eén stap met een kruisje, vóór het dankscherm: het hulpmiddel dat bij vraag 1 past, en anders het boek.
   function aanbod() {
     var a = AANBOD[gekozen.keuze];
+    if (a && !a.form) a = null; // het hulpmiddel staat nog niet aan: dan het boek
     var zin = ZIN[gekozen.drempel] || '';
     var sluit = '<button class="w-sluit" type="button" id="w-sluit" aria-label="Sluiten">×</button>';
     var knoppen = function (tekst) { return '<p class="w-knoppen"><button class="knop" type="button" id="w-ja">' + tekst + '</button><button class="w-over" type="button" id="w-nee">Nee, dank je</button></p><p class="klein" id="w-meld" role="status"></p>'; };
@@ -71,16 +110,22 @@ const script = `
           : '<p>Mijn boek gaat over keuzes die op papier kloppen en in het leven toch omvallen. En over de vier poorten waar elke grote keuze doorheen moet.</p>')
         + '</div></div>' + knoppen('Geef me een seintje');
     }
-    el('w-nee').addEventListener('click', function () { slot(''); });
-    el('w-sluit').addEventListener('click', function () { slot(''); });
+    // Was het boek het aanbod, dan valt er in het slot niets meer te klikken en kunnen de antwoorden meteen weg.
+    // Was het een hulpmiddel, dan wachten ze: het boek in het slot kan nog mee in dezelfde verzending.
+    var nee = function () { if (!a) stuurRest(); slot(''); };
+    el('w-nee').addEventListener('click', nee);
+    el('w-sluit').addEventListener('click', nee);
     var ja = el('w-ja');
     ja.addEventListener('click', function () {
       ja.disabled = true;
-      var form = a ? a.form : FORM, tag = a ? 0 : TAG_BOEK, klaar = a ? 'Onderweg. Kijk zo in je mail.' : 'Genoteerd. Je hoort het als eerste.';
-      if (voorbeeld || !form || (!a && !tag)) { slot(voorbeeld ? 'Voorbeeld: er is niets verstuurd.' : ''); return; }
-      stuur(form, tag).then(function (ok) {
-        if (ok) slot(klaar);
-        else { ja.disabled = false; el('w-meld').textContent = 'Het versturen lukte niet. Probeer het nog eens, of mail me op arko@arkohoondert.nl.'; }
+      var form = a ? a.form : FORM, klaar = a ? 'Onderweg. Kijk zo in je mail.' : 'Genoteerd. Je hoort het als eerste.';
+      if (voorbeeld || !form || (!a && !TAG_BOEK)) { slot(voorbeeld ? 'Voorbeeld: er is niets verstuurd.' : ''); return; }
+      var was = verstuurd;
+      stuur(form, metAntwoorden(a ? [] : [TAG_BOEK])).then(function (r) {
+        if (r.ok) { slot(klaar); return; }
+        meld(el('w-meld'), r, true);
+        if (r.url) { el('w-nee').textContent = 'Verder'; return; } // de verzending wacht bij Kit op de controle
+        verstuurd = was; ja.disabled = false;
       });
     });
     toon('w-aanbod');
@@ -89,6 +134,7 @@ const script = `
     el('w-slotkop').textContent = 'Dank je.';
     el('w-slotregel').textContent = regel; el('w-slotregel').hidden = !regel;
     el('w-slotboek').hidden = boekGezien; // wie het boek net als stap zag, ziet het hier niet nog eens
+    boekknop();
     toon('w-slot');
   }
   // Vraag 2 en 3 gaan over "die keuze". Wie bij vraag 1 niets bepaalds koos of oversloeg, krijgt ze over een grote keuze in het algemeen.
@@ -103,21 +149,26 @@ const script = `
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.over) { volgende[b.dataset.over](); return; }
     if (!b.dataset.v) return;
-    gekozen[b.dataset.v] = b.dataset.a;
-    stuur(FORM, (TAGS[b.dataset.v] || {})[b.dataset.a]); // elk antwoord gaat meteen weg, zodat een half ingevulde rij niet verloren gaat
+    gekozen[b.dataset.v] = b.dataset.a; // gaat pas weg met het aanbod of bij het weggaan (zie stuurRest)
     volgende[b.dataset.v]();
   });
   // Het boek in het slot: één klik, het adres is al bekend.
-  el('w-boekknop').hidden = false; el('w-boeklink').hidden = true;
+  boekknop();
   el('w-boekknop').addEventListener('click', function () {
     var k = el('w-boekknop'), m = el('w-boekmeld');
     k.disabled = true;
     if (voorbeeld || !FORM || !TAG_BOEK) { k.hidden = true; m.textContent = voorbeeld ? 'Voorbeeld: er is niets verstuurd.' : 'Genoteerd. Je hoort het als eerste.'; return; }
-    stuur(FORM, TAG_BOEK).then(function (ok) {
-      if (ok) { k.hidden = true; m.textContent = 'Genoteerd. Je hoort het als eerste.'; }
-      else { k.disabled = false; m.textContent = 'Het versturen lukte niet. Probeer het nog eens.'; }
+    var was = verstuurd;
+    stuur(FORM, metAntwoorden([TAG_BOEK])).then(function (r) {
+      if (r.ok) { boekKlaar = true; boekknop(); m.textContent = 'Genoteerd. Je hoort het als eerste.'; return; }
+      meld(m, r, false);
+      if (r.url) { boekKlaar = true; boekknop(); return; }
+      verstuurd = was; k.disabled = false;
     });
   });
+  // Wie weggaat zonder het aanbod te beantwoorden, of het slot laat staan: de antwoorden gaan alsnog mee.
+  window.addEventListener('pagehide', stuurRest);
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && !el('w-slot').hidden) stuurRest(); });
   el('w-intro').hidden = false;
   el('w-balk').hidden = false;
   if (!FORM) el('w-concept').hidden = false;
@@ -170,7 +221,7 @@ export const WELKOMPAGINA = {
     <li><a href="/essays/aangeboden/">Aangeboden</a></li>
     <li><a href="/essays/minder-ballen/">Minder ballen</a></li>
    </ul>
-   <p><a class="pijl" href="/4r-scan/">Of doe de 4R-scan, drie minuten →</a></p>
+   <p><a class="pijl" href="/4r-scan/">Of doe de 4R-scan, vijf minuten →</a></p>
    <p><a class="pijl" href="/">Terug naar home →</a></p>
   </section>
   <p class="klein" id="w-klein" hidden>Overslaan mag. Je antwoorden bewaar ik bij je inschrijving. Ik gebruik ze om te kiezen waarover ik schrijf en welk hulpmiddel ik je laat zien. <a href="/privacy/">Lees de privacyverklaring</a>.</p>

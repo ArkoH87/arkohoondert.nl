@@ -106,7 +106,7 @@
     fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json().catch(function () { return {}; }) : { status: 'failed' }; })
       .then(function (j) {
-        if (j.status === 'failed') { gewoon(); return; }
+        if (j.status !== 'success') { gewoon(); return; } // ook als Kit eerst een controle wil tonen: dan loopt het via Kit zelf
         try { sessionStorage.setItem('ah-welkom', adres.value); } catch (x) {}
         location.href = '/welkom/';
       })

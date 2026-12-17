@@ -94,7 +94,7 @@
 // Staat uit zolang WELKOM.direct in _bron/paginas.mjs false is; dan gaat het formulier gewoon naar Kit, zoals altijd.
 // Het adres blijft in dit tabblad (sessionStorage) en komt niet in een webadres. Lukt het versturen niet, dan gaat het formulier alsnog gewoon naar Kit.
 (function () {
-  var DIRECT = 'false' === 'true', NIEUWS = '10201840';
+  var DIRECT = 'true' === 'true', NIEUWS = '10201840';
   if (!DIRECT || document.documentElement.lang !== 'nl' || !window.fetch) return;
   document.addEventListener('submit', function (e) {
     var f = e.target;
@@ -106,7 +106,7 @@
     fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json().catch(function () { return {}; }) : { status: 'failed' }; })
       .then(function (j) {
-        if (j.status === 'failed') { gewoon(); return; }
+        if (j.status !== 'success') { gewoon(); return; } // ook als Kit eerst een controle wil tonen: dan loopt het via Kit zelf
         try { sessionStorage.setItem('ah-welkom', adres.value); } catch (x) {}
         location.href = '/welkom/';
       })

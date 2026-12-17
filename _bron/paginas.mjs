@@ -7,18 +7,15 @@ export const KIT={nieuws:10201840,wachtlijst:10233835,drieLevensvragen:10239348,
  alsIkErNietMeerBen:10349505,stoppen:10349475,nalaten:10349482,kindHelpen:10349486,scan:10349493};
 // Kit-tags die een formulier meestuurt (tags[]): het vrijwillige vakje voor de nieuwsbrief en de poort uit de 4R-scan.
 export const TAG={nieuwsbrief:25950077,poort:[26466285,26466286,26466287,26466288]};
-// Welkom na aanmelden voor de nieuwsbrief (/welkom/): drie klikvragen, daarna één hulpmiddel dat bij het antwoord past.
-// direct: false = alles blijft zoals het is (Kit stuurt naar /bedankt/ en vraagt om de bevestigingsklik).
-//   true = de site verstuurt het nieuwsbriefformulier zelf en gaat door naar /welkom/ (zie _bron/site.js).
-//   Zet dit pas op true als in Kit bij het nieuwsbriefformulier "Auto-confirm new subscribers" aan staat.
-// form: eigen Kit-formulier dat alleen de antwoorden als tag aanneemt, zonder bevestigingsmail. 0 = bestaat nog niet; de pagina bewaart dan niets.
-// Tags: 0 = bestaat nog niet in Kit (het voorstel staat in de taglijst in Notion). Een antwoord zonder tag wordt niet verstuurd.
-export const WELKOM={direct:false,form:0,
- keuze:{stoppen:0,kinderen:0,huis:0,nalaten:0,open:0},
- drempel:{richting:0,rust:0,ritme:0,ruimte:0},
- samen:{alleen:0,partner:0,familie:0},
- // boek: tag voor wie in het slot om een seintje vraagt als het boek er is (voorstel interesse:boek)
- boek:0};
+// Welkom na aanmelden voor de nieuwsbrief (/welkom/, zie _bron/welkom.mjs en _bron/site.js).
+// direct: de site verstuurt het nieuwsbriefformulier zelf en gaat door naar /welkom/ (in Kit staat het formulier op Auto-confirm).
+// form: eigen Kit-formulier voor de antwoorden, zonder mail. De getallen daaronder zijn de Kit-tags per antwoord.
+export const WELKOM={direct:true,form:10349943,
+ keuze:{stoppen:27519835,kinderen:27519836,huis:27519837,nalaten:27519838,open:27519839},
+ drempel:{richting:27519840,rust:27519841,ritme:27519842,ruimte:27519843},
+ samen:{alleen:27519844,partner:27519845,familie:27519846},
+ // boek: tag interesse:boek, voor wie om een seintje vraagt als het boek er is
+ boek:27519847};
 export function maak(ctx){
 const NAV={nl:[['home','Home'],['over','Over'],['essays','Essays'],['resources','Resources'],['levensplanning','Levensplanning']],
  en:[['en','Home'],['en-about','About'],['en-essays','Essays'],['en-resources','Resources'],['en-life-planning','Life planning']]};
