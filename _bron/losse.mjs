@@ -40,7 +40,7 @@ export const LOSSE = [
     'Wil je er samen naar kijken? Stuur je antwoorden mee als je een kennismaking plant.'),
   dl('/gratis/waar-ligt-wat/download/', 'Waar ligt wat', 'Hier is je checklist.',
     'Je hoeft hem niet in één avond af te maken. Begin met het eerste onderdeel: wie moet iemand bellen als jou iets overkomt? En vertel daarna aan één persoon dat de lijst bestaat en waar hij ligt.',
-    '/gratis/waar-ligt-wat/waar-ligt-wat-checklist-arko-hoondert.pdf', 'Open de checklist (pdf, 5 pagina’s)',
+    '/gratis/waar-ligt-wat/waar-ligt-wat-checklist-arko-hoondert.pdf', 'Open de checklist (pdf, 6 pagina’s)',
     'Liever samen kijken wat er nog ontbreekt?'),
   dl('/gratis/geven-met-belastingvoordeel/download/', 'Geven met belastingvoordeel', 'Hier is je gids.',
     'Begin bij hoofdstuk 1, In één oogopslag. Daar zie je in twee pagina’s welke route bij jou past. Daarna sla je het hoofdstuk open dat over jouw situatie gaat.',
@@ -63,8 +63,8 @@ export const LOSSE = [
  <p class="lab">Staying for good · Edition 2027.1</p>
  <h1>Thank you. Here are your guides.</h1>
  <p class="intro">Both guides were checked against the rules on 23 November 2026. Start with At a glance in Staying for good. It fits on one page and shows you which chapters matter for you. Still on the expat ruling, or did it end recently? Then read the companion guide as well.</p>
- <p><a class="knop" href="/en/guide/staying-for-good-arko-hoondert.pdf">Staying for good (pdf, 31 pages)</a></p>
- <p><a class="pijl" href="/en/guide/your-30-percent-ruling-and-2027-arko-hoondert.pdf">Your 30% ruling and 2027 (pdf, 17 pages) →</a></p>
+ <p><a class="knop" href="/en/guide/staying-for-good-arko-hoondert.pdf">Staying for good (pdf, 23 pages)</a></p>
+ <p><a class="pijl" href="/en/guide/your-30-percent-ruling-and-2027-arko-hoondert.pdf">Your 30% ruling and 2027 (pdf, 12 pages) →</a></p>
  <p class="klein">The same links are in your first email, so you can find them again later. Over the next two weeks you get four more short emails in English, one topic each.</p>
  <div class="blok stapel"><h2 style="font-size:26px">One conversation, before you decide.</h2><p>Twenty minutes, free, by video, in English.</p><p><a class="pijl" href="${BOOK}">Book an introductory call →</a></p></div>` },
 ];
