@@ -37,4 +37,4 @@ De grafiek van de accountant laat zien wat er in je bedrijf is gegroeid. Wat er 
 
 Arko
 
-P.S. Op [arkohoondert.nl](https://arkohoondert.nl/&utm_medium=email&utm_campaign=wdjh-20) lees je hoe ik met mensen in gesprek ga over wat genoeg voor hen is.
+P.S. Op [arkohoondert.nl](https://arkohoondert.nl/levensplanning/) lees je hoe ik met mensen in gesprek ga over wat genoeg voor hen is.
