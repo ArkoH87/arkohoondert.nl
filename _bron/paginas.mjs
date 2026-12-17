@@ -521,7 +521,7 @@ P['en-resources']={lang:'en',t:'Resources',h:`
 <section class="sec rblok"><div class="breed">
  <div class="c stapel"><h2>Start with a free guide.</h2><p class="mute">Something useful you can put to work today.</p></div>
  <ul class="rkaarten een">
-  ${kaartje('Guide','For internationals','Staying for good','When a short stay turns into a long one, take a fresh look at your pension, your marriage, your will and your home. Nine short chapters, 31 pages.','Get the free guide','/en/guide/')}
+  ${kaartje('Guide','For internationals','Staying for good','When a short stay turns into a long one, take a fresh look at your pension, your marriage, your will and your home. Nine short chapters, 23 pages.','Get the free guide','/en/guide/')}
  </ul>
 </div></section>
 <section class="sec rblok"><div class="kol c stapel">
