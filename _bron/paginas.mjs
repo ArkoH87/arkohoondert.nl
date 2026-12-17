@@ -81,7 +81,7 @@ P.over={lang:'nl',t:'Over',h:`
  <h2>De versie van twintig seconden</h2>
  <ul class="tijd">
   <li><b>2005 tot 2011</b><span>Rugbyinternational. Studie gehaald met de hakken over de sloot, altijd blut.</span></li>
-  <li><b>2011 tot 2021</b><span>Fondsenwerving bij KiKa, PeerWorks en KWF, betrokken bij het ophalen van ruim 250 miljoen euro voor goede doelen.</span></li>
+  <li><b>2011 tot 2021</b><span>Fondsenwerving voor KiKa, PeerWorks en KWF, betrokken bij het ophalen van ruim 250 miljoen euro voor goede doelen.</span></li>
   <li><b>2021 tot 2025</b><span>MBA gehaald, gespeeld op het WK Touch van 2024, cursussen ontwikkeld.</span></li>
   <li><b>2025 tot nu</b><span>Financieel levensplanner.</span></li>
   <li><b>2027</b><span>Mijn boek Keuzes die standhouden verschijnt.</span></li>
@@ -484,7 +484,7 @@ P['en-about']={lang:'en',t:'About',h:`
  <h2>The 20-second version</h2>
  <ul class="tijd">
   <li><b>2005 to 2011</b><span>Played rugby for the Netherlands. Only just got my degree, and was always broke.</span></li>
-  <li><b>2011 to 2021</b><span>Worked in fundraising at KiKa, PeerWorks and KWF, and helped raise more than 250 million euros for charity.</span></li>
+  <li><b>2011 to 2021</b><span>Worked in fundraising for KiKa, PeerWorks and KWF, and helped raise more than 250 million euros for charity.</span></li>
   <li><b>2021 to 2025</b><span>Got my MBA, played in the 2024 Touch Rugby World Cup and created courses.</span></li>
   <li><b>2025 to now</b><span>Working as a financial life planner.</span></li>
   <li><b>2027</b><span>My book is published, in Dutch.</span></li>
