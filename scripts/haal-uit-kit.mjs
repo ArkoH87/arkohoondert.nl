@@ -1,8 +1,8 @@
 // Haalt verzonden edities van Waarvoor doe je het? uit Kit en zet ze als markdown in
-// waarvoor-doe-je-het/_edities/. Daarna bouwt scripts/bouw-archief.mjs de pagina's.
+// waarvoor-doe-je-het/_edities/. Daarna bouwt scripts/bouw-site.mjs de pagina's.
 //
 // Draait elke zondag via .github/workflows/archief.yml. Nodig: geheim KIT_API_KEY (Kit, V4-sleutel).
-// Pakt alleen broadcasts waarvan de Description begint met "Waarvoor doe je het?",
+// Pakt alleen broadcasts waarvan de Description begint met "Waarvoor doe je het?" of "Keuzes die standhouden",
 // bijvoorbeeld: Waarvoor doe je het? | editie 21
 // Bestaat een editie al (zelfde nummer of zelfde kit-id), dan blijft het bestand ongemoeid.
 // Blokken met de klasse alleen-mail komen niet op de site, net als bij Nu of ooit.
@@ -53,7 +53,7 @@ export function htmlNaarMarkdown(html) {
     .replace(/<h1[^>]*>[\s\S]*?<\/h1>/gi, '') // de titel toont de pagina zelf
     .replace(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/gi, (_, t) => `\n\n## ${t}\n\n`)
     .replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_, t) => `\n- ${t}`)
-    .replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (_, u, t) => `[${t}](${u.replace(/[?&]utm_[^&#]*/g, '').replace(/\?$/, '')})`)
+    .replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (_, u, t) => `[${t}](${zonderUtm(u)})`)
     .replace(/<(strong|b)\b[^>]*>([\s\S]*?)<\/\1>/gi, '**$2**')
     .replace(/<(em|i)\b[^>]*>([\s\S]*?)<\/\1>/gi, '*$2*')
     .replace(/<br\s*\/?>/gi, '\n')
@@ -64,12 +64,21 @@ export function htmlNaarMarkdown(html) {
   return h.split('\n').map((r) => r.trim()).join('\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 
+// Haalt utm-parameters weg, ook als ze niet als eerste in de querystring staan.
+function zonderUtm(u) {
+  try {
+    const x = new URL(u.replace(/&amp;/g, '&'));
+    for (const k of [...x.searchParams.keys()]) if (k.startsWith('utm_')) x.searchParams.delete(k);
+    return x.toString().replace(/\?$/, '');
+  } catch { return u; }
+}
+
 async function main() {
   const bestaand = readdirSync(BRON).filter((f) => f.endsWith('.md')).map((f) => readFileSync(join(BRON, f), 'utf8'));
   const bekendeNummers = new Set(bestaand.map((t) => Number((t.match(/^nummer:\s*(\d+)/m) || [])[1])));
   const bekendeIds = new Set(bestaand.map((t) => (t.match(/^kit:\s*(\d+)/m) || [])[1]).filter(Boolean));
 
-  const lijst = (await alleBroadcasts()).filter((b) => (b.description || '').startsWith('Waarvoor doe je het?') && b.published_at);
+  const lijst = (await alleBroadcasts()).filter((b) => /^(Waarvoor doe je het\?|Keuzes die standhouden)/.test(b.description || '') && b.published_at);
   let nieuw = 0;
   for (const kort of lijst) {
     const nummer = Number(((kort.description || '').match(/editie\s+(\d+)/i) || [])[1]);

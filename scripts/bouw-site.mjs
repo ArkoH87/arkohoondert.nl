@@ -1,0 +1,357 @@
+// Bouwt de hele site arkohoondert.nl (nieuwe site, december 2026).
+// Geen afhankelijkheden: node scripts/bouw-site.mjs
+//
+// Bronnen:
+//   _bron/paginas.mjs          teksten en opmaak van alle pagina's (uit het klikbare voorbeeld)
+//   _bron/stijl.css            opmaak, wordt /stijl.css
+//   _bron/site.js              keuzehulp en zoeken in essays, wordt /site.js
+//   _bron/essays.json          onderwerp en Engelse titel per essay
+//   _bron/downloads.mjs        de downloadpagina's van resources
+//   _bron/doorverwijzingen.mjs oude adressen en waar ze nu naartoe gaan
+//   waarvoor-doe-je-het/_edities/*.md   de essays (bron uit Kit, zie haal-uit-kit.mjs)
+
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, rmSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+import { maak, KIT } from '../_bron/paginas.mjs';
+import { DOWNLOADS } from '../_bron/downloads.mjs';
+import { DOOR } from '../_bron/doorverwijzingen.mjs';
+import { LOSSE } from '../_bron/losse.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SITE = 'https://arkohoondert.nl';
+const BRON = join(ROOT, 'waarvoor-doe-je-het', '_edities');
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const MAANDEN = ['januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const datumNL = (iso) => { const [j, m, d] = iso.split('-').map(Number); return `${d} ${MAANDEN[m - 1]} ${j}`; };
+const datumEN = (iso) => { const [j, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${j}`; };
+
+function schrijf(pad, inhoud) {
+  const vol = join(ROOT, pad);
+  mkdirSync(dirname(vol), { recursive: true });
+  writeFileSync(vol, pad.endsWith('.html') ? links(inhoud) : inhoud);
+}
+
+// ---------- essays inlezen ----------
+function leesEditie(bestand, tekst) {
+  const m = tekst.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!m) throw new Error(`${bestand}: geen kopblok gevonden`);
+  const kop = {};
+  for (const regel of m[1].split('\n')) {
+    const i = regel.indexOf(':');
+    if (i > 0) kop[regel.slice(0, i).trim()] = regel.slice(i + 1).trim();
+  }
+  const slug = bestand.replace(/\.md$/, '').replace(/^\d+-/, '');
+  return { ...kop, nummer: Number(kop.nummer), slug, body: m[2].trim() };
+}
+function inline(s) {
+  return esc(s)
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, (_, t, u) => {
+      const intern = u.startsWith(SITE);
+      const doel = intern ? u.replace(SITE, '').replace(/^\/waarvoor-doe-je-het\//, '/essays/') : u;
+      return `<a href="${doel}"${intern ? '' : ' target="_blank" rel="noopener"'}>${t}</a>`;
+    })
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*]+)\*/g, '$1<em>$2</em>');
+}
+function markdownNaarHtml(md) {
+  const uit = [];
+  for (const b of md.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean)) {
+    if (b.startsWith('## ')) { uit.push(`<h2>${inline(b.slice(3))}</h2>`); continue; }
+    if (/^\d+\.\s/.test(b)) { uit.push('<ol>' + b.split('\n').map((r) => `<li>${inline(r.replace(/^\d+\.\s+/, ''))}</li>`).join('') + '</ol>'); continue; }
+    if (/^[-*]\s/.test(b)) { uit.push('<ul>' + b.split('\n').map((r) => `<li>${inline(r.replace(/^[-*]\s+/, ''))}</li>`).join('') + '</ul>'); continue; }
+    if (/^>\s?/.test(b)) { uit.push(`<blockquote><p>${inline(b.replace(/^>\s?/gm, ''))}</p></blockquote>`); continue; }
+    if (b === 'Arko') { uit.push('<p class="naam">Arko</p>'); continue; }
+    uit.push(`<p>${inline(b).replace(/\n/g, '<br>')}</p>`);
+  }
+  return uit.join('\n ');
+}
+const leestijd = (md) => Math.max(1, Math.round(md.split(/\s+/).length / 220));
+
+const META = JSON.parse(readFileSync(join(ROOT, '_bron', 'essays.json'), 'utf8'));
+const edities = readdirSync(BRON).filter((f) => f.endsWith('.md'))
+  .map((f) => leesEditie(f, readFileSync(join(BRON, f), 'utf8')))
+  .filter((e) => (e.offline || '').toLowerCase() !== 'ja')
+  .sort((a, b) => b.datum.localeCompare(a.datum) || b.nummer - a.nummer);
+// [titel, datum, dek, onderwerp, slug, titel EN, dek EN]
+const ESSAYS = edities.map((e) => {
+  const m = META[e.slug] || {};
+  return [e.titel, e.datum, m.dek || e.beschrijving || e.ondertitel || '', m.onderwerp || '', e.slug, m.en_titel || e.titel, m.en_dek || ''];
+});
+
+const S = maak({ ESSAYS });
+const { P } = S;
+
+// ---------- adressen ----------
+const PAD = {
+  home: '/', over: '/over/', essays: '/essays/', resources: '/resources/', levensplanning: '/levensplanning/',
+  cursus: '/cursus/', boek: '/boek/', contact: '/contact/', voorwaarden: '/voorwaarden/', privacy: '/privacy/',
+  en: '/en/', 'en-about': '/en/about/', 'en-essays': '/en/essays/', 'en-resources': '/en/resources/',
+  'en-life-planning': '/en/life-planning/', 'en-my-book': '/en/my-book/', 'en-contact': '/en/contact/',
+  'leer-start': 'https://leer.arkohoondert.nl/', 'leer-proef': 'https://leer.arkohoondert.nl/proef',
+};
+const GEBOUWD = ['home', 'over', 'essays', 'resources', 'levensplanning', 'cursus', 'boek', 'contact', 'voorwaarden', 'privacy',
+  'en', 'en-about', 'en-essays', 'en-resources', 'en-life-planning', 'en-my-book', 'en-contact'];
+
+function links(html) {
+  return html
+    .replace(/href="#([a-z][a-z-]*)"/g, (m, k) => (PAD[k] ? `href="${PAD[k]}"` : m))
+    .replace(/href="#\$\{[^}]*\}"/g, (m) => m);
+}
+
+// ---------- kop van elke pagina ----------
+const versie = (bestand) => createHash('sha1').update(readFileSync(join(ROOT, bestand))).digest('hex').slice(0, 8);
+const OG = {
+  portret: { src: '/arko-hoondert-og-portret.jpg', alt: { nl: 'Portret van Arko Hoondert', en: 'Portrait of Arko Hoondert' } },
+};
+const PERSOON = {
+  '@type': 'Person', '@id': `${SITE}/#arko`, name: 'Arko Hoondert', jobTitle: 'Financieel levensplanner',
+  url: `${SITE}/`, image: `${SITE}/arko-hoondert-og-portret.jpg`, sameAs: ['https://www.linkedin.com/in/arkohoondert/'],
+};
+const PRAKTIJK = {
+  '@type': ['ProfessionalService', 'FinancialService'], '@id': `${SITE}/#praktijk`, name: 'Arko Hoondert',
+  description: 'Financiële levensplanning: een plan voor de komende tien tot twintig jaar, eerst hoe je wilt leven en daarna wat dat betekent voor je geld. Zonder producten en zonder provisie.',
+  url: `${SITE}/`, telephone: '+31651739714', email: 'arko@arkohoondert.nl', image: `${SITE}/arko-hoondert-og-portret.jpg`,
+  address: { '@type': 'PostalAddress', streetAddress: 'Tweede Helmersstraat 41-2', postalCode: '1054 CC', addressLocality: 'Amsterdam', addressCountry: 'NL' },
+  areaServed: [{ '@type': 'Country', name: 'Nederland' }], founder: { '@id': `${SITE}/#arko` },
+  priceRange: '€€', vatID: 'NL004086452B40', identifier: 'KvK 85352012', availableLanguage: ['nl', 'en'],
+};
+
+function kopHtml({ lang, titel, beschrijving, pad, og = OG.portret, alt = null, jsonld = [], robots = null, ogType = 'website' }) {
+  const canon = SITE + pad;
+  const ogSrc = og.src.startsWith('http') ? og.src : SITE + og.src;
+  const ogAlt = typeof og.alt === 'string' ? og.alt : og.alt[lang];
+  const hreflang = alt ? `
+<link rel="alternate" hreflang="${lang}" href="${canon}">
+<link rel="alternate" hreflang="${lang === 'nl' ? 'en' : 'nl'}" href="${SITE + alt}">
+<link rel="alternate" hreflang="x-default" href="${lang === 'nl' ? canon : SITE + alt}">` : '';
+  const ld = jsonld.length ? `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonld })}</script>` : '';
+  return `<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(titel)}</title>
+<meta name="description" content="${esc(beschrijving)}">${robots ? `\n<meta name="robots" content="${robots}">` : ''}
+<link rel="canonical" href="${canon}">${hreflang}
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#f6f2ea">
+<meta name="author" content="Arko Hoondert">
+<meta property="og:type" content="${ogType}">
+<meta property="og:site_name" content="Arko Hoondert">
+<meta property="og:locale" content="${lang === 'nl' ? 'nl_NL' : 'en_GB'}">
+<meta property="og:url" content="${canon}">
+<meta property="og:title" content="${esc(titel)}">
+<meta property="og:description" content="${esc(beschrijving)}">
+<meta property="og:image" content="${ogSrc}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(ogAlt)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${ogSrc}">
+<link rel="preload" href="/fonts/spectral-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/stijl.css?v=${versie('stijl.css')}">
+<script>document.documentElement.className='js'</script>
+<script src="/site.js?v=${versie('site.js')}" defer></script>${ld}
+</head>
+<body>
+<a class="sr" href="#inhoud">${lang === 'nl' ? 'Naar de inhoud' : 'Skip to content'}</a>
+`;
+}
+const BEACON = `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ac8f6780d19e4f298a1befed05f4281c"}'></script>`;
+const staart = () => `${BEACON}\n</body>\n</html>\n`;
+
+// Romp zoals in het voorbeeld: menu, inhoud, voet. 'kaal' = alleen naam bovenaan en een korte voet.
+function romp(lang, inhoud, { cur, kaal = false, bare = false }) {
+  if (bare) return inhoud.replace('<main class="thuis">', '<main class="thuis" id="inhoud">');
+  return (kaal ? S.kaal(lang) : S.kop(lang, cur)) + `<main id="inhoud">${inhoud}</main>` + S.voet(lang, kaal);
+}
+
+// ---------- vaste pagina's ----------
+const INFO = {
+  home: ['Arko Hoondert · Financieel levensplanner', 'Ik help mensen grote levenskeuzes te maken die standhouden, ook financieel. Financieel levensplanner in Amsterdam, Zeeland en online.'],
+  over: ['Over Arko Hoondert', 'Rugbyinternational, tien jaar fondsenwerver en nu financieel levensplanner. Het verhaal achter Keuzes die standhouden.'],
+  essays: ['Essays · Arko Hoondert', 'Elke zaterdag één essay over keuzes die standhouden: over je leven, je geld en de grote beslissingen daartussen.'],
+  resources: ['Resources · Arko Hoondert', 'Gratis werkbladen, een checklist, de 4R-scan en de online cursus Jouw Financieel Levensplan.'],
+  levensplanning: ['Levensplanning, werkwijze en prijzen · Arko Hoondert', 'Een levensplan voor de komende tien tot twintig jaar, gemaakt met jou aan tafel. Vaste prijs vooraf, geen provisie. Gratis kennismaking van twintig minuten.'],
+  cursus: ['Jouw Financieel Levensplan, online cursus · Arko Hoondert', 'Maak je eigen levensplan in je eigen tempo: vijftien workshops op video en een werkboek dat meerekent. Alleen of samen.'],
+  boek: ['Keuzes die standhouden, het boek · Arko Hoondert', 'Ik schrijf het boek Keuzes die standhouden in het openbaar. Elke zaterdag een essay in mijn nieuwsbrief. Het boek verschijnt in 2027.'],
+  contact: ['Contact · Arko Hoondert', 'Plan een gratis kennismaking van twintig minuten, bel of mail Arko Hoondert, financieel levensplanner in Amsterdam.'],
+  voorwaarden: ['Algemene voorwaarden · Arko Hoondert', 'De algemene voorwaarden van Arko Hoondert, financieel levensplanner.'],
+  privacy: ['Privacyverklaring · Arko Hoondert', 'Hoe Arko Hoondert omgaat met je persoonsgegevens: welke gegevens, waarvoor, hoe lang en met wie.'],
+  en: ['Arko Hoondert · Financial life planner in the Netherlands', 'I help people make big life decisions that last, and that work financially too. Financial life planning in English, in Amsterdam and online.'],
+  'en-about': ['About Arko Hoondert', 'Former rugby international, ten years in fundraising, now a financial life planner in the Netherlands.'],
+  'en-essays': ['Essays · Arko Hoondert', 'One essay every Saturday on making choices that last. Written in Dutch, readable in English through Google Translate.'],
+  'en-resources': ['Resources · Arko Hoondert', 'A free guide for internationals who came to the Netherlands for a few years and are now here to stay.'],
+  'en-life-planning': ['Life planning, how it works and prices · Arko Hoondert', 'A life plan for the next ten to twenty years, made with you. Fixed price agreed in advance, no commission, everything in English.'],
+  'en-my-book': ['Choices that last, the book · Arko Hoondert', 'I am writing my book Keuzes die standhouden (Choices that last) in public. One essay every Saturday. The book comes out in 2027, in Dutch.'],
+  'en-contact': ['Contact · Arko Hoondert', 'Book a free twenty-minute introductory call, phone or email Arko Hoondert, financial life planner in Amsterdam.'],
+};
+const OG_BOEK = { nl: { src: '/img/og/boek-nl.jpg', alt: 'Het boek Keuzes die standhouden van Arko Hoondert op een houten tafel' }, en: { src: '/img/og/boek-en.jpg', alt: 'The book Keuzes die standhouden by Arko Hoondert on a wooden table' } };
+const OG_CURSUS = { src: '/img/og/jouw-financieel-levensplan.jpg', alt: 'Het werkboek Jouw Financieel Levensplan op een houten tafel' };
+
+function faqHtml(lijst) { return lijst.map(([v, a]) => `<details><summary>${v}</summary><div>${a}</div></details>`).join(''); }
+const strip = (h) => h.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+function faqLd(lijst) {
+  return { '@type': 'FAQPage', mainEntity: lijst.map(([v, a]) => ({ '@type': 'Question', name: strip(v), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) };
+}
+
+// Essaylijst: alle essays staan in de html, site.js filtert en verdeelt over pagina's.
+function essayLijst(lang) {
+  const en = lang === 'en';
+  return ESSAYS.map(([t, d, o, r, slug, te, oe]) => {
+    const link = en ? `<a href="${S.GT(slug)}" target="_blank" rel="noopener">${esc(te)}</a>` : `<a href="/essays/${slug}/">${esc(t)}</a>`;
+    const zoek = (en ? `${te} ${oe}` : `${t} ${o}`).toLowerCase();
+    return `<li data-o="${esc(r)}" data-z="${esc(zoek)}"><h3>${link}</h3><time datetime="${d}">${en ? datumEN(d) : datumNL(d)}</time><p>${esc(en ? oe : o)}</p></li>`;
+  }).join('\n');
+}
+
+const BRONNEN = []; // voor de sitemap: [pad, alt]
+function bouwVast(k) {
+  const p = P[k];
+  const lang = p.lang;
+  let h = p.h;
+  if (k === 'levensplanning' || k === 'en-life-planning') h = h.replace('<div id="faq"></div>', `<div id="faq">${faqHtml(lang === 'en' ? S.FAQ_EN : S.FAQ)}</div>`);
+  if (k === 'essays' || k === 'en-essays') h = h.replace('<ul class="lijst" id="lijst" data-lang="' + lang + '"></ul>', `<ul class="lijst" id="lijst" data-lang="${lang}">\n${essayLijst(lang)}\n</ul>`);
+  const pad = PAD[k];
+  const alt = lang === 'nl' ? (S.PAAR[k] && PAD[S.PAAR[k]]) : (S.TERUG[k] && PAD[S.TERUG[k]]);
+  const [titel, beschrijving] = INFO[k];
+  const jsonld = [];
+  if (k === 'home' || k === 'en') jsonld.push({ '@type': 'WebSite', '@id': `${SITE}/#site`, url: `${SITE}/`, name: 'Arko Hoondert', inLanguage: ['nl', 'en'] }, PERSOON, PRAKTIJK);
+  if (k === 'over' || k === 'en-about') jsonld.push({ '@type': 'ProfilePage', url: SITE + pad, mainEntity: PERSOON });
+  if (k === 'levensplanning') jsonld.push(PRAKTIJK, faqLd(S.FAQ));
+  if (k === 'en-life-planning') jsonld.push(PRAKTIJK, faqLd(S.FAQ_EN));
+  if (k === 'contact' || k === 'en-contact') jsonld.push(PRAKTIJK);
+  const og = k === 'boek' ? OG_BOEK.nl : k === 'en-my-book' ? OG_BOEK.en : k === 'cursus' ? OG_CURSUS : OG.portret;
+  const html = kopHtml({ lang, titel, beschrijving, pad, alt, og, jsonld }) + links(romp(lang, h, { cur: p.hoort || k, kaal: p.kaal, bare: p.bare })) + staart();
+  schrijf(pad + 'index.html', html);
+  BRONNEN.push([pad, alt]);
+}
+
+// ---------- essaypagina's ----------
+function essayPagina(e, i) {
+  const vorige = edities[i + 1], volgende = edities[i - 1];
+  const dek = (META[e.slug] && META[e.slug].dek) || e.ondertitel || e.beschrijving || '';
+  const pad = `/essays/${e.slug}/`;
+  const inhoud = `
+<article class="sec"><div class="kol">
+ <a class="terug" href="/essays/">← Alle essays</a>
+ <div class="c stapel" style="margin-top:40px"><h1>${esc(e.titel)}</h1>${dek ? `<p class="dek">${esc(dek)}</p>` : ''}<p class="meta">#${e.nummer} · <time datetime="${e.datum}">${datumNL(e.datum)}</time> · ${leestijd(e.body)} minuten lezen</p></div>
+ <hr class="kort">
+ <div class="essay">
+ ${markdownNaarHtml(e.body)}
+ </div>
+ <p class="klein" style="margin-top:28px">Algemene informatie, geen persoonlijk advies. Regels en bedragen kunnen sindsdien zijn veranderd.</p>
+ <div class="blok stapel" style="margin-top:44px"><p class="lab">Keuzes die standhouden</p><h2 style="font-size:28px">Krijg elke zaterdag het volgende essay.</h2><p>Eén keuze, één inzicht en één stap. Om te lezen met je koffie erbij.</p>${S.mail('m-essay', 'Aanmelden')}${S.vrij('nl')}</div>
+ <p class="ui" style="margin-top:28px">Liever samen kijken naar jouw situatie? <a href="/levensplanning/">Bekijk levensplanning</a>.</p>
+ <nav class="buren" aria-label="Meer essays">${vorige ? `<a href="/essays/${vorige.slug}/">← ${esc(vorige.titel)}</a>` : '<span></span>'}${volgende ? `<a href="/essays/${volgende.slug}/">${esc(volgende.titel)} →</a>` : '<span></span>'}</nav>
+</div></article>`;
+  const jsonld = [{
+    '@type': 'Article', headline: e.titel, description: dek, datePublished: e.datum, inLanguage: 'nl',
+    author: PERSOON, publisher: { '@id': `${SITE}/#arko` }, mainEntityOfPage: SITE + pad, image: `${SITE}/arko-hoondert-og-portret.jpg`,
+  }];
+  const html = kopHtml({ lang: 'nl', titel: `${e.titel.replace(/\.$/, '')} · Arko Hoondert`, beschrijving: dek || e.beschrijving, pad, jsonld, ogType: 'article' })
+    + romp('nl', inhoud, { cur: 'essays' }) + staart();
+  schrijf(pad + 'index.html', html);
+  BRONNEN.push([pad, null]);
+}
+
+// ---------- downloadpagina's ----------
+function downloadPagina(d) {
+  const nl = d.lang === 'nl';
+  const vink = `<label class="vink"><input type="checkbox" name="toestemming" required><span>${d.toestemming}</span></label>`;
+  const form = (id) => `<form class="mail dl" action="https://app.kit.com/forms/${d.form}/subscriptions" method="post"><label class="verborgen" for="${id}">${nl ? 'E-mailadres' : 'Email address'}</label><div class="veld"><input id="${id}" name="email_address" type="email" required placeholder="${nl ? 'E-mailadres' : 'Email address'}" autocomplete="email"><button class="knop" type="submit">${d.knop}</button></div>${vink}</form>`;
+  const inhoud = `
+<section class="sec"><div class="breed c stapel-l">
+ <span class="pil">${d.pil}</span>
+ <h1 class="dlkop">${d.kop}</h1>
+ <p class="intro dlintro">${d.intro}</p>
+ <p class="lijnen">${nl ? 'Lees mee met 700+ anderen' : 'Join 700+ readers'}</p>
+ <div class="dlform">${form('m-dl')}<p class="klein">${d.klein}</p></div>
+</div></section>
+<section class="sec"><div class="breed dlgrid">
+ <div><img class="dlimg" src="/img/${d.img}" alt="${esc(d.imgAlt)}" width="600" height="800"></div>
+ <div class="stapel-l">
+  <h2>${nl ? 'Wat erin staat' : 'What is inside'}</h2>
+  <ol class="inhoud">${d.inhoud.map((x) => `<li><span>${x}</span></li>`).join('')}</ol>
+  ${d.noot ? `<p class="klein">${d.noot}</p>` : ''}
+ </div>
+</div></section>
+<section class="sec"><div class="kol stapel-l">
+ <div class="bio"><img src="/img/vierkant.webp" alt="Arko Hoondert" width="90" height="90"><div class="stapel"><p>${d.bio}</p><p class="handtekening">Arko</p></div></div>
+</div></section>
+<section class="sec"><div class="breed c stapel-l">
+ <h2>${d.slotkop}</h2>
+ <div class="dlform">${form('m-dl2')}</div>
+</div></section>`;
+  const html = kopHtml({ lang: d.lang, titel: d.titel, beschrijving: d.beschrijving, pad: d.pad, og: { src: `/img/og/${d.og}`, alt: d.imgAlt } })
+    + romp(d.lang, inhoud, { kaal: true }) + staart();
+  schrijf(d.pad + 'index.html', html);
+  BRONNEN.push([d.pad, null]);
+}
+
+// ---------- losse pagina's (bevestigen, bedankt, downloads na bevestiging) ----------
+function lossePagina(l) {
+  const html = kopHtml({ lang: l.lang, titel: l.titel, beschrijving: l.beschrijving || l.titel, pad: l.pad, robots: 'noindex, follow' })
+    + romp(l.lang, `<section class="sec"><div class="kol stapel-l">${l.h}</div></section>`, { kaal: true }) + staart();
+  schrijf(l.pad + 'index.html', html);
+}
+
+// ---------- doorverwijzingen ----------
+function doorverwijzing(van, naar) {
+  const doel = naar.startsWith('http') ? naar : SITE + naar;
+  schrijf(van + (van.endsWith('/') ? 'index.html' : ''), `<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Deze pagina is verhuisd</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="${doel}">
+<meta http-equiv="refresh" content="0; url=${naar}">
+<script>location.replace(${JSON.stringify(naar)} + location.hash)</script>
+</head>
+<body><p>Deze pagina is verhuisd naar <a href="${naar}">${doel}</a>.</p></body>
+</html>
+`);
+}
+
+// ---------- bouwen ----------
+function bouw() {
+  // oude mappen die niet meer bestaan als pagina, opruimen (de doorverwijzing komt ervoor in de plaats)
+  for (const [van] of DOOR) {
+    if (!van.endsWith('/')) continue;
+    const map = join(ROOT, van);
+    if (existsSync(map)) for (const f of readdirSync(map)) if (f === 'index.html') rmSync(join(map, f));
+  }
+  writeFileSync(join(ROOT, 'stijl.css'), readFileSync(join(ROOT, '_bron', 'stijl.css'), 'utf8'));
+  writeFileSync(join(ROOT, 'site.js'), readFileSync(join(ROOT, '_bron', 'site.js'), 'utf8'));
+  for (const k of GEBOUWD) bouwVast(k);
+  edities.forEach(essayPagina);
+  for (const d of DOWNLOADS) downloadPagina(d);
+  for (const l of LOSSE) lossePagina(l);
+  // De 4R-scan: eigen script in de pagina, opmaak en tekst in _bron/4r-scan.html
+  schrijf('/4r-scan/index.html', kopHtml({ lang: 'nl', titel: 'De 4R-scan: houden jouw keuzes stand? · Arko Hoondert',
+    beschrijving: 'In vijf minuten zie je welke van de vier poorten bij jou het eerst gaat wiebelen: richting, rust, ritme of ruimte. Gratis, je antwoorden blijven in je browser.',
+    pad: '/4r-scan/', og: { src: '/img/og/4r-scan.jpg', alt: 'De 4R-scan als doos op een houten tafel' } })
+    + S.kop('nl', 'resources') + `<main id="inhoud">${readFileSync(join(ROOT, '_bron', '4r-scan.html'), 'utf8')}</main>` + S.voet('nl') + staart());
+  BRONNEN.push(['/4r-scan/', null]);
+  for (const [van, naar] of DOOR) doorverwijzing(van, naar);
+  // oude edities: /waarvoor-doe-je-het/<slug>/ naar /essays/<slug>/, laatste naar de nieuwste
+  for (const e of edities) doorverwijzing(`/waarvoor-doe-je-het/${e.slug}/`, `/essays/${e.slug}/`);
+  doorverwijzing('/waarvoor-doe-je-het/laatste/', `/essays/${edities[0].slug}/`);
+  doorverwijzing('/essays/laatste/', `/essays/${edities[0].slug}/`);
+
+  const vandaag = new Date().toISOString().slice(0, 10);
+  const urls = BRONNEN.map(([pad, alt]) => {
+    const e = edities.find((x) => pad === `/essays/${x.slug}/`);
+    return `  <url><loc>${SITE}${pad}</loc><lastmod>${e ? e.datum : vandaag}</lastmod></url>`;
+  });
+  writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
+  console.log(`Gebouwd: ${GEBOUWD.length} pagina's, ${edities.length} essays, ${DOWNLOADS.length} downloads, ${LOSSE.length} losse pagina's, ${DOOR.length + edities.length + 2} doorverwijzingen.`);
+}
+bouw();
+export { KIT };

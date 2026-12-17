@@ -1,0 +1,70 @@
+// Pagina's waar Kit naartoe stuurt (bevestigen, bedankt, de download na bevestiging).
+// De adressen blijven gelijk, omdat ze in Kit en in de mails staan.
+const BOOK = 'https://calendar.app.google/uK1NGzYM1U4datPM6';
+const wekelijks = 'Dezelfde link staat in je mail, zodat je hem later terugvindt. Je krijgt voortaan ook mijn wekelijkse essay. Afmelden kan onder elke mail, met één klik.';
+const dl = (pad, titel, kop, intro, pdf, knop, vraag, ga = ['Plan een gratis kennismaking', BOOK]) => ({
+  lang: 'nl', pad, titel: `${titel} · Arko Hoondert`, h: `
+ <p class="lab">Gelukt</p>
+ <h1>${kop}</h1>
+ <p class="intro">${intro}</p>
+ <p><a class="knop" href="${pdf}">${knop}</a></p>
+ <p class="klein">${wekelijks}</p>
+ <div class="blok stapel"><h2 style="font-size:26px">${vraag}</h2><p><a class="pijl" href="${ga[1]}">${ga[0]} →</a></p></div>`,
+});
+export const LOSSE = [
+  { lang: 'nl', pad: '/bedankt/', titel: 'Kijk in je mail · Arko Hoondert', h: `
+ <p class="lab">Bijna klaar</p>
+ <h1>Kijk in je mail.</h1>
+ <p class="intro">Ik heb je net een mail gestuurd. Klik op de knop in die mail om je inschrijving te bevestigen.</p>
+ <p>Niets gezien? Kijk bij reclame of spam. De mail komt van arko@arkohoondert.nl.</p>
+ <p><a class="pijl" href="/essays/">Alvast lezen: alle essays →</a></p>` },
+  { lang: 'nl', pad: '/bevestigd/', titel: 'Je leest mee · Arko Hoondert', h: `
+ <p class="lab">Gelukt</p>
+ <h1>Je leest vanaf nu mee.</h1>
+ <p class="intro">De eerste welkomstmail is onderweg. Daarna krijg je elke week mijn nieuwe essay.</p>
+ <p><a class="pijl" href="/essays/">Alvast lezen: alle essays →</a></p>
+ <p class="klein">Speelt er nu al iets? <a href="${BOOK}">Plan een gratis kennismaking van twintig minuten</a>.</p>` },
+  { lang: 'nl', pad: '/gratis/check-je-inbox/', titel: 'Kijk in je inbox · Arko Hoondert', h: `
+ <p class="lab">Bijna klaar</p>
+ <h1>Kijk in je inbox.</h1>
+ <p class="intro">Ik heb je een mail gestuurd met één knop. Klik erop, dan opent je download meteen.</p>
+ <ol class="stappen">
+  <li><div><b>Open de mail van Arko Hoondert.</b> Het afzenderadres is arko@arkohoondert.nl. De mail komt meestal binnen een minuut.</div></li>
+  <li><div><b>Klik op de knop.</b> Daarmee bevestig je dat het adres van jou is. Daarna opent je download.</div></li>
+  <li><div><b>Geen mail gezien?</b> Kijk in je map met ongewenste mail of bij Promoties. Zet het adres dan bij je contacten, dan vind je de volgende mails gewoon terug.</div></li>
+ </ol>
+ <p class="klein">Nog steeds niets na tien minuten? Stuur een mail naar <a href="mailto:arko@arkohoondert.nl">arko@arkohoondert.nl</a>, dan stuur ik het je zelf.</p>` },
+  dl('/gratis/de-drie-levensvragen/download/', 'De drie levensvragen', 'Hier zijn je drie levensvragen.',
+    'Neem er een rustige avond voor. Begin met het cijfer dat je je leven nu geeft en beantwoord de vragen in volgorde. Heb je een partner? Vul het dan allebei apart in.',
+    '/gratis/de-drie-levensvragen/de-drie-levensvragen-arko-hoondert.pdf', 'Open het werkblad (pdf, 7 pagina’s)',
+    'Wil je er samen naar kijken? Stuur je antwoorden mee als je een kennismaking plant.'),
+  dl('/gratis/waar-ligt-wat/download/', 'Waar ligt wat', 'Hier is je checklist.',
+    'Je hoeft hem niet in één avond af te maken. Begin met het eerste onderdeel: wie moet iemand bellen als jou iets overkomt? En vertel daarna aan één persoon dat de lijst bestaat en waar hij ligt.',
+    '/gratis/waar-ligt-wat/waar-ligt-wat-checklist-arko-hoondert.pdf', 'Open de checklist (pdf, 5 pagina’s)',
+    'Liever samen kijken wat er nog ontbreekt?'),
+  dl('/gratis/geven-met-belastingvoordeel/download/', 'Geven met belastingvoordeel', 'Hier is je gids.',
+    'Begin bij hoofdstuk 1, In één oogopslag. Daar zie je in twee pagina’s welke route bij jou past. Daarna sla je het hoofdstuk open dat over jouw situatie gaat.',
+    '/gratis/geven-met-belastingvoordeel/geven-met-belastingvoordeel-arko-hoondert.pdf', 'Open de gids (pdf, 15 pagina’s)',
+    'Wil je een gift of een legaat goed vastleggen?'),
+  dl('/gratis/keuzes-die-standhouden/download/', 'Voorproefje Keuzes die standhouden', 'Hier is je voorproefje.',
+    'Hoofdstuk 1 eindigt met een vraag: welke keuze ligt er bij jou op tafel? Schrijf die op voordat je begint. Dan lees je de vier poorten met je eigen keuze in je achterhoofd.',
+    '/gratis/keuzes-die-standhouden/keuzes-die-standhouden-voorproefje-arko-hoondert.pdf', 'Lees het voorproefje (pdf, 24 pagina’s)',
+    'Wil je weten welke poort bij jou het eerst wiebelt?', ['Doe de 4R-scan', '/4r-scan/']),
+  dl('/gratis/lang-kort-rot-apart/download/', 'Werkblad lang, kort, rot', 'Hier is je werkblad.',
+    'Kies één concrete keuze, geen thema. Vul daarna per leven de vakjes in. Doe je het samen? Vul het eerst ieder voor zich in en leg de bladen dan naast elkaar.',
+    '/gratis/lang-kort-rot-apart/lang-kort-rot-apart-werkblad-arko-hoondert.pdf', 'Open het werkblad (pdf, 3 pagina’s)',
+    'Wil je weten welke poort bij jou het eerst wiebelt?', ['Doe de 4R-scan', '/4r-scan/']),
+  { lang: 'en', pad: '/en/guide/check-your-inbox/', titel: 'Check your inbox · Arko Hoondert', h: `
+ <p class="lab">Staying for good · One more step</p>
+ <h1>Check your inbox.</h1>
+ <p class="intro">I have sent you an email from arko@arkohoondert.nl. Click the button in it to confirm your email address. Both guides open straight away.</p>
+ <p class="klein">Nothing there after a few minutes? Look in your spam or promotions folder. Still nothing? Email me at <a href="mailto:arko@arkohoondert.nl">arko@arkohoondert.nl</a> and I will send you the guide myself.</p>` },
+  { lang: 'en', pad: '/en/guide/download/', titel: 'Your guides · Arko Hoondert', h: `
+ <p class="lab">Staying for good · Edition 2027.1</p>
+ <h1>Thank you. Here are your guides.</h1>
+ <p class="intro">Both guides were checked against the rules on 23 November 2026. Start with At a glance in Staying for good. It fits on one page and shows you which chapters matter for you. Still on the expat ruling, or did it end recently? Then read the companion guide as well.</p>
+ <p><a class="knop" href="/en/guide/staying-for-good-arko-hoondert.pdf">Staying for good (pdf, 31 pages)</a></p>
+ <p><a class="pijl" href="/en/guide/your-30-percent-ruling-and-2027-arko-hoondert.pdf">Your 30% ruling and 2027 (pdf, 17 pages) →</a></p>
+ <p class="klein">The same links are in your first email, so you can find them again later. Over the next two weeks you get four more short emails in English, one topic each.</p>
+ <div class="blok stapel"><h2 style="font-size:26px">One conversation, before you decide.</h2><p>Twenty minutes, free, by video, in English.</p><p><a class="pijl" href="${BOOK}">Book an introductory call →</a></p></div>` },
+];

@@ -1,0 +1,91 @@
+// arkohoondert.nl: zoeken in de essays en de keuzehulp bij de prijzen. Verder niets.
+(function () {
+  const PERBLAD = 10;
+
+  function essays() {
+    const l = document.getElementById('lijst'); if (!l) return;
+    const en = l.dataset.lang === 'en';
+    const items = [...l.querySelectorAll('li[data-z]')];
+    const leeg = document.createElement('li'); leeg.innerHTML = `<p class="mute">${en ? 'No essays found.' : 'Geen essays gevonden.'}</p>`;
+    const b = document.getElementById('bladen');
+    let r = '', q = '', blad = 0;
+    const teken = () => {
+      const z = q.toLowerCase().trim();
+      const rij = items.filter((li) => (!r || li.dataset.o === r) && li.dataset.z.includes(z));
+      const n = Math.max(1, Math.ceil(rij.length / PERBLAD)); blad = Math.min(blad, n - 1);
+      items.forEach((li) => { li.hidden = true; });
+      rij.slice(blad * PERBLAD, (blad + 1) * PERBLAD).forEach((li) => { li.hidden = false; });
+      if (!rij.length) l.appendChild(leeg); else if (leeg.parentNode) leeg.remove();
+      b.innerHTML = n < 2 ? '' : `${blad > 0 ? `<a href="#lijst" data-b="${blad - 1}">${en ? '← Newer essays' : '← Nieuwere essays'}</a>` : '<span></span>'}<span>${en ? `Page ${blad + 1} of ${n}` : `Pagina ${blad + 1} van ${n}`}</span>${blad < n - 1 ? `<a href="#lijst" data-b="${blad + 1}">${en ? 'Older essays →' : 'Oudere essays →'}</a>` : '<span></span>'}`;
+    };
+    document.getElementById('zoek').addEventListener('input', (e) => { q = e.target.value; blad = 0; teken(); });
+    document.getElementById('onderwerp').addEventListener('change', (e) => { r = e.target.value; blad = 0; teken(); });
+    b.addEventListener('click', (e) => { const a = e.target.closest('a[data-b]'); if (!a) return; e.preventDefault(); blad = +a.dataset.b; teken(); l.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    teken();
+  }
+
+  function hulp() {
+    const f = document.getElementById('hulp'); if (!f) return;
+    const en = document.documentElement.lang === 'en';
+    const PR = { loon: [3500, 4500], ez: [4550, 6000], bv: [5450, 7850], keuze: [2250, 2950], nalaten: [1750, 2650], geven: [1350, 1950] };
+    const T = en ? {
+      naam: { heel: 'a Financial Life Plan', keuze: 'a Turning Point', nalaten: 'Your estate in order', geven: 'Giving to charity' },
+      wat: {
+        heel: 'You get a full review of your situation, a meeting about your choices, your three lives with the numbers worked out, your plan and a reference file in writing, and a follow-up meeting to check that it holds.',
+        keuze: 'One big decision explored, with the numbers worked out for a long life, a short life and a life that goes wrong, and your plan in writing.',
+        nalaten: 'Your choices for your will and lasting power of attorney worked out, so you know exactly what to ask the notary. The notary charges separately.',
+        geven: 'Your gift or legacy to charity worked out, including the tax benefit. You choose the charity.' },
+      knop: 'Book a free introductory call',
+      weet: '<h3>Start with the introductory call or a single session.</h3><p style="margin-top:8px">In twenty minutes you’ll find out what suits you. If you’d like to look at one question first, a single session is a good start: € 450 on your own, € 550 together, including VAT (€ 372 and € 455 excl. VAT).</p>',
+      tot: ' to ', past: 'Best fit for you: ',
+      open: 'In the introductory call you’ll hear which one applies, and it won’t change after that.',
+      vast: 'Including VAT. Fixed, even if it takes more time.',
+      betaal: 'Half when we start, half when your plan is finished.', loc: 'en-GB', xl: ' excl. VAT',
+    } : {
+      naam: { heel: 'een Financieel Levensplan', keuze: 'een Kantelmoment', nalaten: 'Nalaten geregeld', geven: 'Geven aan het goede doel' },
+      wat: {
+        heel: 'Je krijgt een inventarisatie, een keuzegesprek, je drie levens doorgerekend, je plan en naslagwerk op papier en een standhoudgesprek.',
+        keuze: 'Eén grote keuze uitgezocht en doorgerekend in een lang, een kort en een rot leven, met je plan op papier.',
+        nalaten: 'Je keuzes voor je testament en levenstestament uitgezocht, zodat je precies weet wat je de notaris vraagt. De notaris rekent apart.',
+        geven: 'Je gift of nalatenschap aan een goed doel uitgezocht, met het belastingvoordeel doorgerekend. Jij kiest het doel.' },
+      knop: 'Plan een gratis kennismaking',
+      weet: '<h3>Begin met de kennismaking of met Het gesprek.</h3><p style="margin-top:8px">In twintig minuten hoor je wat past. Wil je eerst één vraag uitzoeken, dan is Het gesprek een goede start: € 450 alleen, € 550 samen, inclusief btw (€ 372 en € 455 excl. btw).</p>',
+      tot: ' tot ', past: 'Voor jou past ',
+      open: 'In de kennismaking hoor je welke het is, en die verandert daarna niet.',
+      vast: 'Inclusief btw. Vast, ook als het meer tijd kost.',
+      betaal: 'De helft bij de start, de helft als je plan af is.', loc: 'nl-NL', xl: ' excl. btw',
+    };
+    const eur = (n) => '€ ' + n.toLocaleString(T.loc);
+    const exl = (n) => eur(Math.round(n / 1.21));
+    const upd = () => {
+      const q1 = f.q1.value, q2 = f.q2.value, q3 = f.q3.value;
+      document.getElementById('f2').hidden = q1 !== 'heel';
+      document.getElementById('f3').hidden = q1 === 'weet';
+      const a = document.getElementById('antwoord');
+      const knop = `<p style="margin-top:18px"><a class="knop" href="#begin">${T.knop}</a></p>`;
+      if (q1 === 'weet') { a.innerHTML = T.weet + knop; return; }
+      const r = PR[q1 === 'heel' ? q2 : q1];
+      const prijs = q3 === 'weet' ? `${eur(r[0])}${T.tot}${eur(r[1])}` : eur(q3 === 'meer' ? r[1] : r[0]);
+      const prijsex = (q3 === 'weet' ? `${exl(r[0])}${T.tot}${exl(r[1])}` : exl(q3 === 'meer' ? r[1] : r[0])) + T.xl;
+      a.innerHTML = `<p class="lab">${T.past}${T.naam[q1]}</p><p class="prijs">${prijs}</p><p class="klein">${prijsex}</p><p class="klein">${q3 === 'weet' ? T.open : T.vast}</p><p style="margin-top:14px">${T.wat[q1]}</p>${knop}<p class="klein" style="margin-top:14px">${T.betaal}</p>`;
+    };
+    f.addEventListener('change', upd); upd();
+  }
+
+  function start() { essays(); hulp(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+
+// Menu op de telefoon: de knop klapt het menu open en dicht.
+(function () {
+  var kop = document.querySelector('header.top');
+  var knop = kop && kop.querySelector('.hamburger');
+  if (!knop) return;
+  knop.addEventListener('click', function () {
+    var open = kop.classList.toggle('open');
+    knop.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && kop.classList.contains('open')) { kop.classList.remove('open'); knop.setAttribute('aria-expanded', 'false'); knop.focus(); }
+  });
+})();
