@@ -155,6 +155,7 @@ function kopHtml({ lang, titel, beschrijving, pad, og = OG.portret, alt = null, 
 <meta name="twitter:image" content="${ogSrc}">
 <link rel="preload" href="/fonts/spectral-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/stijl.css?v=${versie('stijl.css')}">
+<script>document.documentElement.className='js'</script>
 <script src="/site.js?v=${versie('site.js')}" defer></script>${ld}
 </head>
 <body>

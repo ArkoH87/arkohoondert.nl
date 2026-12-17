@@ -46,7 +46,25 @@ hr.kort{width:56px;border:0;border-top:1px solid var(--rule);margin:28px auto}
 .nav .taal{text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink)}
 header.top{padding-block:22px}
 header.top .nav{max-width:1060px;margin:0 auto;padding-inline:max(5vw,20px)}
-@media(max-width:700px){.nav{gap:6px 18px}.nav .boekknop{margin-left:0}}
+.balk{display:none}
+.nav .taal.mob{display:none}
+@media(max-width:700px){
+ header.top{padding-block:10px 6px}
+ .balk{display:flex;align-items:center;justify-content:space-between;padding-inline:max(5vw,20px)}
+ .merk{font:400 21px/1 var(--ed);color:var(--ink);text-decoration:none;letter-spacing:-.01em;padding:12px 0}
+ .hamburger{appearance:none;background:none;border:0;padding:0;width:44px;height:44px;margin-right:-11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;color:var(--ink)}
+ .hamburger span{display:block;width:22px;height:1px;background:currentColor;transition:transform .18s ease,opacity .18s ease}
+ header.top.open .hamburger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+ header.top.open .hamburger span:nth-child(2){opacity:0}
+ header.top.open .hamburger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+ header.top .nav{flex-direction:column;align-items:stretch;gap:0;flex-wrap:nowrap;text-transform:none;letter-spacing:0;font-size:17px;padding-block:4px 14px}
+ .js header.top .nav{display:none}
+ .js header.top.open .nav{display:flex}
+ header.top .nav a{padding:11px 0;align-self:flex-start}
+ header.top .nav .boekknop{align-self:stretch;margin:10px 0 4px;font-size:14px;min-height:46px}
+ header.top .nav .taal{font-size:15px;color:var(--muted)}
+}
+@media(max-width:700px) and (prefers-reduced-motion:reduce){.hamburger span{transition:none}}
 
 /* knoppen */
 .knop{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 24px;background:var(--ink);border:1px solid var(--ink);border-radius:4px;color:var(--bg);font:400 17px/1.2 var(--ui);text-decoration:none;cursor:pointer}
@@ -68,8 +86,25 @@ form.mail .knop{flex:none;min-height:52px}
 .thuis{min-height:calc(100vh - 47px);display:flex;align-items:center;padding-block:48px}
 .thuis .kol{max-width:840px}
 .rond{width:112px;height:112px;border-radius:50%;object-fit:cover}
-.thuis h1{font-size:clamp(20px,2.6vw,28px);line-height:1.4;text-wrap:balance;letter-spacing:-.012em}
+.kopfoto{display:flex;justify-content:space-between;align-items:flex-start}
+.hallo{font-family:var(--ed);font-weight:400;font-size:clamp(20px,2.6vw,28px);line-height:1.4;text-wrap:balance;letter-spacing:-.012em;color:var(--ink)}
+.thuis h1,.thuis .lead{display:inline;font:inherit;letter-spacing:inherit;margin:0}
 .thuis nav.nav{gap:6px 22px}
+@media(max-width:700px){
+ .thuis{min-height:100vh;align-items:flex-start;padding-block:56px 40px}
+ .thuis .kol{text-align:center;width:100%}
+ .kopfoto{justify-content:center}
+ .kopfoto .nav{display:none}
+ .thuis .rond{width:84px;height:84px}
+ .hallo{text-wrap:pretty}
+ .thuis h1{display:block;font-size:31px;line-height:1.2;letter-spacing:-.02em}
+ .thuis .lead{display:block;margin-top:12px;font-size:18px;line-height:1.5;letter-spacing:0}
+ .thuis nav.nav{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:7px;text-transform:none;letter-spacing:0;font-size:16px}
+ .thuis nav.nav a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px;border:1px solid var(--rule);color:var(--ink);text-decoration:none}
+ .thuis nav.nav a[aria-current]{display:none}
+ .thuis nav.nav .boekknop{margin:0;border-color:var(--ink);border-radius:0;color:var(--bg);font-size:16px}
+ .thuis nav.nav .taal.mob{display:flex;border:0;min-height:44px;font-size:15px;color:var(--muted)}
+}
 
 /* lijsten */
 .lijst{list-style:none;margin:0;padding:0}

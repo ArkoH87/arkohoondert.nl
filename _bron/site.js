@@ -75,3 +75,17 @@
   function start() { essays(); hulp(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+// Menu op de telefoon: de knop klapt het menu open en dicht.
+(function () {
+  var kop = document.querySelector('header.top');
+  var knop = kop && kop.querySelector('.hamburger');
+  if (!knop) return;
+  knop.addEventListener('click', function () {
+    var open = kop.classList.toggle('open');
+    knop.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && kop.classList.contains('open')) { kop.classList.remove('open'); knop.setAttribute('aria-expanded', 'false'); knop.focus(); }
+  });
+})();
