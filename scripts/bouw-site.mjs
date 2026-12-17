@@ -296,6 +296,42 @@ function downloadPagina(d) {
   BRONNEN.push([d.pad, null]);
 }
 
+// ---------- nieuwsbriefpagina (/nieuwsbrief/): één doel, aanmelden; drie nieuwste essays als voorproef ----------
+function nieuwsbriefPagina() {
+  const pad = '/nieuwsbrief/';
+  const form = (id) => `<form class="mail" action="https://app.kit.com/forms/${KIT.nieuws}/subscriptions" method="post"><label class="verborgen" for="${id}">E-mailadres</label><input id="${id}" name="email_address" type="email" required placeholder="E-mailadres" autocomplete="email"><button class="knop" type="submit">Meld me aan</button></form>`;
+  const kaarten = ESSAYS.slice(0, 3).map(([t, d, o, , slug]) => `<li><a class="nbkaart" href="/essays/${slug}/"><time datetime="${d}">${datumNL(d)}</time><h3>${esc(t)}</h3><p>${esc(o)}</p><span class="ga">Lees het essay →</span></a></li>`).join('\n  ');
+  const inhoud = `
+<section class="sec dlsec"><div class="breed c stapel-l">
+ <span class="pil">Welkom bij Keuzes die standhouden</span>
+ <h1 class="dlkop nbkop">Een wekelijks essay over grote levenskeuzes die standhouden.</h1>
+ <p class="intro dlintro nbsub">Over werk, geld en de mensen om wie het gaat.</p>
+ <p class="lijnen">Lees mee met 700+ anderen</p>
+ <div class="dlform">${form('m-nb')}</div>
+</div></section>
+<section class="sec dlsec"><div class="breed lijn">
+ <h2 class="c">Drie recente essays.</h2>
+ <ul class="nbkaarten">
+  ${kaarten}
+ </ul>
+</div></section>
+<section class="sec dlsec"><div class="breed lijn"><div class="dlbio">
+ <img class="foto" src="/img/vierkant.webp" alt="Arko Hoondert" width="88" height="88" loading="lazy">
+ <p>Hoi, ik ben Arko. In 2021 gaf ik mijn droombaan op om opnieuw te beginnen, als financieel levensplanner. In Keuzes die standhouden deel ik elke zaterdag één verhaal over een grote keuze, met één vraag om die week zelf mee verder te gaan. Uit deze essays ontstaat mijn boek. Eén essay, elke zaterdag, in vijf minuten gelezen.</p>
+ <img class="sig" src="/img/handtekening-polder.svg" alt="Handtekening van Arko Hoondert" width="230" height="72" loading="lazy">
+</div></div></section>
+<section class="sec dlsec"><div class="breed c stapel-l lijn">
+ <h2>Tot zaterdag.</h2>
+ <p class="lijnen">Lees mee met 700+ anderen</p>
+ <div class="dlform">${form('m-nb2')}<p class="klein">Eén essay, elke zaterdag. Gratis. Afmelden kan onder elke mail, met één klik.</p></div>
+</div></section>`;
+  const html = kopHtml({ lang: 'nl', titel: 'Keuzes die standhouden, de wekelijkse nieuwsbrief · Arko Hoondert',
+    beschrijving: 'Elke zaterdag één essay over grote levenskeuzes die standhouden, ook financieel. Gratis, in vijf minuten gelezen.', pad })
+    + romp('nl', inhoud, { kaal: true }) + staart();
+  schrijf(pad + 'index.html', html);
+  BRONNEN.push([pad, null]);
+}
+
 // ---------- losse pagina's (bevestigen, bedankt, downloads na bevestiging) ----------
 function lossePagina(l) {
   const html = kopHtml({ lang: l.lang, titel: l.titel, beschrijving: l.beschrijving || l.titel, pad: l.pad, robots: 'noindex, follow' })
@@ -334,6 +370,7 @@ function bouw() {
   for (const k of GEBOUWD) bouwVast(k);
   edities.forEach(essayPagina);
   for (const d of DOWNLOADS) downloadPagina(d);
+  nieuwsbriefPagina();
   for (const l of LOSSE) lossePagina(l);
   // De 4R-scan: eigen script in de pagina, opmaak en tekst in _bron/4r-scan.html
   schrijf('/4r-scan/index.html', kopHtml({ lang: 'nl', titel: 'De 4R-scan: houden jouw keuzes stand? · Arko Hoondert',

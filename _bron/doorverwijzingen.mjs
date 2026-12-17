@@ -5,7 +5,6 @@ export const DOOR = [
   ['/hetgesprek/', '/levensplanning/#tarieven'],
   ['/kennismaken/', '/contact/'],
   ['/zeeland/', '/levensplanning/'],
-  ['/nieuwsbrief/', '/boek/'],
   ['/waarvoor-doe-je-het/', '/essays/'],
   ['/gratis/', '/resources/'],
   ['/gratis/de-drie-levensvragen/', '/resources/de-drie-levensvragen/'],
