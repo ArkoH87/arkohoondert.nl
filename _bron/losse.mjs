@@ -64,6 +64,20 @@ export const LOSSE = [
  <p><a class="knop" href="/gratis/wanneer-kan-ik-stoppen/wanneer-kan-ik-stoppen-werkblad-arko-hoondert.pdf">Open het werkblad (pdf, 2 pagina’s)</a></p>
  <p class="klein">Open of print het werkblad nu vast. Dezelfde link staat in je welkomstmail. Heb je een partner? Doe het dan samen: eerst ieder apart, daarna naast elkaar.</p>
  <p class="klein">De cursus is uitleg en geen persoonlijk advies. Ik bereken geen stopdatum voor je.</p>` },
+  // De cursusmails linken hierheen: les 3 en 4 naar /gedaan/ (met ?les=3 of ?les=4), les 5 naar /klaar/.
+  // In Kit kan op die links een link trigger staan; de pagina's zelf leggen niets vast.
+  { lang: 'nl', pad: '/gratis/wanneer-kan-ik-stoppen/gedaan/', titel: 'Opdracht gedaan · Arko Hoondert', h: `
+ <p class="lab">Gedaan</p>
+ <h1>Dat staat.</h1>
+ <p class="intro">Je hebt de opdracht van deze les gedaan. Bewaar je werkblad, in de volgende les ga je ermee verder. Die les komt vanzelf in je inbox.</p>
+ <p><a class="pijl" href="/gratis/wanneer-kan-ik-stoppen/wanneer-kan-ik-stoppen-werkblad-arko-hoondert.pdf">Open het werkblad opnieuw (pdf) →</a></p>
+ <p class="klein">De cursus is uitleg en geen persoonlijk advies. Ik bereken geen stopdatum voor je.</p>` },
+  { lang: 'nl', pad: '/gratis/wanneer-kan-ik-stoppen/klaar/', titel: 'Je bent klaar · Arko Hoondert', h: `
+ <p class="lab">Afgerond</p>
+ <h1>Je bent klaar.</h1>
+ <p class="intro">Vijf lessen, één werkblad en drie open vragen. Die vragen zijn het belangrijkste wat je overhoudt. Bespreek ze met wie ze aangaan: je partner, je pensioenuitvoerder of de notaris.</p>
+ <p class="klein">De cursus is uitleg en geen persoonlijk advies. Ik bereken geen stopdatum voor je.</p>
+ <div class="blok stapel"><h2 style="font-size:26px">Wil je je open vragen samen doornemen?</h2><p><a class="pijl" href="${BOOK}">Plan een gratis kennismaking →</a></p></div>` },
   { lang: 'nl', pad: '/gratis/4r-scan/verslag/', titel: 'Je verslag is onderweg · Arko Hoondert', h: `
  <p class="lab">Gelukt</p>
  <h1>Je verslag is onderweg.</h1>
