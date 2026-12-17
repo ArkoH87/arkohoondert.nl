@@ -273,7 +273,7 @@ function downloadPagina(d) {
  <span class="pil">${d.pil}</span>
  <h1 class="dlkop">${d.kop}</h1>
  <p class="intro dlintro">${d.intro}</p>
- <p class="lijnen">${nl ? 'Lees mee met 700+ anderen' : 'Join 700+ readers'}</p>
+ <p class="lijnen">${nl ? 'Lees mee met ruim 700 anderen' : 'Join 700+ readers'}</p>
  <div class="dlform">${form('m-dl')}<p class="klein">${d.klein}</p></div>
 </div></section>
 <section class="sec dlsec"><div class="breed dlgrid lijn">
@@ -313,7 +313,7 @@ function nieuwsbriefPagina() {
  <span class="pil">Welkom bij Keuzes die standhouden</span>
  <h1 class="dlkop nbkop">Een wekelijks essay over grote keuzes die standhouden.</h1>
  <p class="intro dlintro nbsub">Over werk, geld en de mensen om wie het gaat.</p>
- <p class="lijnen">Lees mee met 700+ anderen</p>
+ <p class="lijnen">Lees mee met ruim 700 anderen</p>
  <div class="dlform">${form('m-nb')}</div>
 </div></section>
 <section class="sec dlsec"><div class="breed lijn">
@@ -329,7 +329,7 @@ function nieuwsbriefPagina() {
 </div></div></section>
 <section class="sec dlsec"><div class="breed c stapel-l lijn">
  <h2>Tot zaterdag.</h2>
- <p class="lijnen">Lees mee met 700+ anderen</p>
+ <p class="lijnen">Lees mee met ruim 700 anderen</p>
  <div class="dlform">${form('m-nb2')}<p class="klein">Eén essay, elke zaterdag. Gratis. Afmelden kan onder elke mail, met één klik.</p></div>
 </div></section>`;
   const html = kopHtml({ lang: 'nl', titel: 'Keuzes die standhouden, de wekelijkse nieuwsbrief · Arko Hoondert',
