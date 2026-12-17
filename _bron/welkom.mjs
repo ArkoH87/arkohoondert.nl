@@ -3,7 +3,10 @@
 // Werkt alleen met het adres dat de site net zelf heeft verstuurd (zie _bron/site.js); dat adres staat in sessionStorage
 // en komt nooit in een webadres. Zonder adres toont de pagina alleen het slot.
 // Instellingen (formulier en tags) staan in WELKOM in _bron/paginas.mjs. /welkom/?voorbeeld laat de vragen zien zonder iets te versturen.
-import { KIT, WELKOM } from './paginas.mjs';
+import { KIT, WELKOM, GEPARKEERD } from './paginas.mjs';
+
+// Een geparkeerd hulpmiddel wordt in het welkom niet aangeboden: dan volgt het boek.
+const aan = (k) => (GEPARKEERD.includes(k) ? 0 : KIT[k] || 0);
 
 const optie = (v, a, t) => `<button type="button" data-v="${v}" data-a="${a}">${t}</button>`;
 const vraag = (n, id, kop, opties) => `
@@ -18,7 +21,7 @@ const script = `
 <script>
 (function () {
   var FORM = ${WELKOM.form}, TAG_BOEK = ${WELKOM.boek}, TAGS = ${JSON.stringify({ keuze: WELKOM.keuze, drempel: WELKOM.drempel, samen: WELKOM.samen })};
-  var KIT = ${JSON.stringify({ stoppen: KIT.stoppen, kinderen: KIT.kindHelpen, nalaten: KIT.nalaten })};
+  var KIT = ${JSON.stringify({ stoppen: aan('stoppen'), kinderen: aan('kindHelpen'), nalaten: aan('nalaten') })};
   var voorbeeld = /[?&]voorbeeld/.test(location.search);
   var adres = ''; try { adres = sessionStorage.getItem('ah-welkom') || ''; } catch (e) {}
   // Het adres telt een half uur: lang genoeg voor de controle van Kit, te kort om later nog iets te versturen voor wie die niet afmaakte.

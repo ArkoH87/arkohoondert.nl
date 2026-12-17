@@ -14,7 +14,9 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, rmSync
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { maak, KIT, TAG, WELKOM } from '../_bron/paginas.mjs';
+import { maak, KIT, TAG, WELKOM, GEPARKEERD } from '../_bron/paginas.mjs';
+// Geparkeerd hulpmiddel (zie GEPARKEERD in _bron/paginas.mjs): de pagina blijft werken, maar krijgt noindex en staat niet in de sitemap.
+const geparkeerd = (d) => GEPARKEERD.some((k) => KIT[k] && d.form === KIT[k]);
 import { DOWNLOADS } from '../_bron/downloads.mjs';
 import { DOOR } from '../_bron/doorverwijzingen.mjs';
 import { LOSSE } from '../_bron/losse.mjs';
@@ -301,10 +303,10 @@ function downloadPagina(d) {
  <h2>${d.slotkop}</h2>
  <div class="dlform">${form('m-dl2')}</div>
 </div></section>`;
-  const html = kopHtml({ lang: d.lang, titel: d.titel, beschrijving: d.beschrijving, pad: d.pad, og: { src: `/img/og/${d.og}`, alt: d.imgAlt }, robots: uit ? 'noindex, nofollow' : null })
+  const html = kopHtml({ lang: d.lang, titel: d.titel, beschrijving: d.beschrijving, pad: d.pad, og: { src: `/img/og/${d.og}`, alt: d.imgAlt }, robots: uit ? 'noindex, nofollow' : geparkeerd(d) ? 'noindex, follow' : null })
     + romp(d.lang, inhoud, { kaal: true }) + staart();
   schrijf(d.pad + 'index.html', html);
-  if (!uit) BRONNEN.push([d.pad, null]);
+  if (!uit && !geparkeerd(d)) BRONNEN.push([d.pad, null]);
 }
 
 // ---------- nieuwsbriefpagina (/nieuwsbrief/): één doel, aanmelden; drie vaste essays als voorproef ----------
@@ -393,7 +395,7 @@ function bouw() {
   // {{KIT_SCAN}} = formulier voor het verslag (0 = bestaat nog niet, de knop staat dan uit), {{KAN}} = downloadpagina's die aan staan.
   const scan = readFileSync(join(ROOT, '_bron', '4r-scan.html'), 'utf8')
     .replaceAll('{{KIT_SCAN}}', String(KIT.scan || 0)).replaceAll('{{TAG_NIEUWSBRIEF}}', String(TAG.nieuwsbrief))
-    .replaceAll('{{TAG_POORT}}', JSON.stringify(TAG.poort)).replaceAll('{{KAN}}', JSON.stringify(DOWNLOADS.filter((d) => d.form).map((d) => d.pad)));
+    .replaceAll('{{TAG_POORT}}', JSON.stringify(TAG.poort)).replaceAll('{{KAN}}', JSON.stringify(DOWNLOADS.filter((d) => d.form && !geparkeerd(d)).map((d) => d.pad)));
   if (!KIT.scan) CONCEPT.push('/4r-scan/ (verslag per mail)');
   schrijf('/4r-scan/index.html', kopHtml({ lang: 'nl', titel: 'De 4R-scan: houden jouw keuzes stand? · Arko Hoondert',
     beschrijving: 'In drie minuten zie je welke van de vier poorten bij jou het eerst gaat wiebelen: richting, rust, ritme of ruimte. Je antwoorden blijven in je browser.',
