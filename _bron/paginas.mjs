@@ -1,6 +1,15 @@
 // Pagina's van arkohoondert.nl. Gemaakt uit het klikbare voorbeeld (dec 2026).
 // Interne links staan als #sleutel; bouw-site.mjs maakt er echte adressen van.
 export const KIT={nieuws:10201840,wachtlijst:10233835,drieLevensvragen:10239348,waarLigtWat:10239339,geven:10239342,stayingForGood:10239088};
+// Welkom na aanmelden voor de nieuwsbrief (/welkom/, zie _bron/welkom.mjs en _bron/site.js).
+// direct: de site verstuurt het nieuwsbriefformulier zelf en gaat door naar /welkom/ (in Kit staat het formulier op Auto-confirm).
+// form: eigen Kit-formulier voor de antwoorden, zonder mail. De getallen daaronder zijn de Kit-tags per antwoord.
+export const WELKOM={direct:true,form:10349943,
+ keuze:{stoppen:27519835,kinderen:27519836,huis:27519837,nalaten:27519838,open:27519839},
+ drempel:{richting:27519840,rust:27519841,ritme:27519842,ruimte:27519843},
+ samen:{alleen:27519844,partner:27519845,familie:27519846},
+ // boek: tag interesse:boek, voor wie om een seintje vraagt als het boek er is
+ boek:27519847};
 export function maak(ctx){
 const NAV={nl:[['home','Home'],['over','Over'],['essays','Essays'],['resources','Resources'],['levensplanning','Levensplanning']],
  en:[['en','Home'],['en-about','About'],['en-essays','Essays'],['en-resources','Resources'],['en-life-planning','Life planning']]};

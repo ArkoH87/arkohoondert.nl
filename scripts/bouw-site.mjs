@@ -14,7 +14,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, rmSync
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { maak, KIT } from '../_bron/paginas.mjs';
+import { maak, KIT, WELKOM } from '../_bron/paginas.mjs';
 import { DOWNLOADS } from '../_bron/downloads.mjs';
 import { DOOR } from '../_bron/doorverwijzingen.mjs';
 import { LOSSE } from '../_bron/losse.mjs';
@@ -342,7 +342,7 @@ function nieuwsbriefPagina() {
 // ---------- losse pagina's (bevestigen, bedankt, downloads na bevestiging) ----------
 function lossePagina(l) {
   const html = kopHtml({ lang: l.lang, titel: l.titel, beschrijving: l.beschrijving || l.titel, pad: l.pad, robots: 'noindex, follow' })
-    + romp(l.lang, `<section class="sec"><div class="kol stapel-l">${l.h}</div></section>`, { kaal: true }) + staart();
+    + romp(l.lang, `<section class="sec"><div class="${l.breed ? 'breed' : 'kol stapel-l'}">${l.h}</div></section>`, { kaal: true }) + staart();
   schrijf(l.pad + 'index.html', html);
 }
 
@@ -373,7 +373,9 @@ function bouw() {
     if (existsSync(map)) for (const f of readdirSync(map)) if (f === 'index.html') rmSync(join(map, f));
   }
   writeFileSync(join(ROOT, 'stijl.css'), readFileSync(join(ROOT, '_bron', 'stijl.css'), 'utf8'));
-  writeFileSync(join(ROOT, 'site.js'), readFileSync(join(ROOT, '_bron', 'site.js'), 'utf8'));
+  // {{WELKOM_DIRECT}} en {{KIT_NIEUWS}}: of de site het nieuwsbriefformulier zelf verstuurt en doorgaat naar /welkom/ (zie WELKOM in _bron/paginas.mjs)
+  writeFileSync(join(ROOT, 'site.js'), readFileSync(join(ROOT, '_bron', 'site.js'), 'utf8')
+    .replace('{{WELKOM_DIRECT}}', String(WELKOM.direct === true)).replace('{{KIT_NIEUWS}}', String(KIT.nieuws)));
   for (const k of GEBOUWD) bouwVast(k);
   edities.forEach(essayPagina);
   for (const d of DOWNLOADS) downloadPagina(d);
