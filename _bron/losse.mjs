@@ -2,7 +2,7 @@
 // De adressen blijven gelijk, omdat ze in Kit en in de mails staan.
 import { WELKOMPAGINA } from './welkom.mjs';
 const BOOK = 'https://calendar.app.google/uK1NGzYM1U4datPM6';
-const wekelijks = 'Dezelfde link staat in je mail, zodat je hem later terugvindt. Je krijgt voortaan ook mijn wekelijkse essay. Afmelden kan onder elke mail, met één klik.';
+const wekelijks = 'Dezelfde link staat in je mail, zodat je hem later terugvindt. Heb je het vakje aangevinkt, dan krijg je voortaan ook elke zaterdag mijn essay. Afmelden kan onder elke mail, met één klik.';
 const dl = (pad, titel, kop, intro, pdf, knop, vraag, ga = ['Plan een gratis kennismaking', BOOK]) => ({
   lang: 'nl', pad, titel: `${titel} · Arko Hoondert`, h: `
  <p class="lab">Gelukt</p>
@@ -29,10 +29,10 @@ export const LOSSE = [
   { lang: 'nl', pad: '/gratis/check-je-inbox/', titel: 'Kijk in je inbox · Arko Hoondert', h: `
  <p class="lab">Bijna klaar</p>
  <h1>Kijk in je inbox.</h1>
- <p class="intro">Ik heb je een mail gestuurd met één knop. Klik erop, dan opent je download meteen.</p>
+ <p class="intro">Ik heb je een mail gestuurd met één knop. Klik erop, dan krijg je meteen wat je hebt aangevraagd.</p>
  <ol class="stappen">
   <li><div><b>Open de mail van Arko Hoondert.</b> Het afzenderadres is arko@arkohoondert.nl. De mail komt meestal binnen een minuut.</div></li>
-  <li><div><b>Klik op de knop.</b> Daarmee bevestig je dat het adres van jou is. Daarna opent je download.</div></li>
+  <li><div><b>Klik op de knop.</b> Daarmee bevestig je dat het adres van jou is. Daarna opent je download, start je cursus of komt je verslag.</div></li>
   <li><div><b>Geen mail gezien?</b> Kijk in je map met ongewenste mail of bij Promoties. Zet het adres dan bij je contacten, dan vind je de volgende mails gewoon terug.</div></li>
  </ol>
  <p class="klein">Nog steeds niets na tien minuten? Stuur een mail naar <a href="mailto:arko@arkohoondert.nl">arko@arkohoondert.nl</a>, dan stuur ik het je zelf.</p>` },
@@ -40,10 +40,53 @@ export const LOSSE = [
     'Neem er een rustige avond voor. Begin met het cijfer dat je je leven nu geeft en beantwoord de vragen in volgorde. Heb je een partner? Vul het dan allebei apart in.',
     '/gratis/de-drie-levensvragen/de-drie-levensvragen-arko-hoondert.pdf', 'Open het werkblad (pdf, 7 pagina’s)',
     'Wil je er samen naar kijken? Stuur je antwoorden mee als je een kennismaking plant.'),
-  dl('/gratis/waar-ligt-wat/download/', 'Waar ligt wat', 'Hier is je checklist.',
-    'Je hoeft hem niet in één avond af te maken. Begin met het eerste onderdeel: wie moet iemand bellen als jou iets overkomt? En vertel daarna aan één persoon dat de lijst bestaat en waar hij ligt.',
-    '/gratis/waar-ligt-wat/waar-ligt-wat-checklist-arko-hoondert.pdf', 'Open de checklist (pdf, 6 pagina’s)',
+  // Als ik er niet meer ben heeft een eigen Kit-formulier (10349505) en een eigen downloadpagina.
+  dl('/gratis/als-ik-er-niet-meer-ben/download/', 'Als ik er niet meer ben', 'Hier is je overzicht.',
+    'Je hoeft het niet in één avond af te maken. Begin met de eerste rubriek: wie moet iemand bellen als jou iets overkomt? En vertel daarna aan één persoon dat het overzicht bestaat en waar het ligt.',
+    '/gratis/als-ik-er-niet-meer-ben/als-ik-er-niet-meer-ben-arko-hoondert.pdf', 'Open het overzicht (pdf, 8 pagina’s)',
     'Liever samen kijken wat er nog ontbreekt?'),
+  // Het oude adres van Waar ligt wat blijft, omdat het in Kit (formulier 10239339) en in oude mails staat. Het toont nu ook het nieuwe overzicht.
+  // De oude pdf (waar-ligt-wat-checklist-arko-hoondert.pdf) blijft staan voor links in oude mails.
+  dl('/gratis/waar-ligt-wat/download/', 'Als ik er niet meer ben', 'Hier is je overzicht.',
+    'Je hoeft het niet in één avond af te maken. Begin met de eerste rubriek: wie moet iemand bellen als jou iets overkomt? En vertel daarna aan één persoon dat het overzicht bestaat en waar het ligt.',
+    '/gratis/als-ik-er-niet-meer-ben/als-ik-er-niet-meer-ben-arko-hoondert.pdf', 'Open het overzicht (pdf, 8 pagina’s)',
+    'Liever samen kijken wat er nog ontbreekt?'),
+  dl('/gratis/wat-wil-ik-nalaten/download/', 'Wat wil ik nalaten?', 'Hier is je vragenlijst.',
+    'Neem er twintig minuten voor en begin bij vraag 1. Weet je een antwoord niet? Schrijf dat op. Dat is precies wat je de notaris gaat vragen.',
+    '/gratis/wat-wil-ik-nalaten/wat-wil-ik-nalaten-arko-hoondert.pdf', 'Open de vragenlijst (pdf, 6 pagina’s)',
+    'Wil je je keuzes eerst samen op een rij zetten?'),
+  dl('/gratis/je-kind-helpen/download/', 'Je kind helpen zonder jezelf tekort te doen', 'Hier is je leidraad.',
+    'Begin met de vijf vragen voor jezelf, en voor je partner als je die hebt. Het gesprek met je kind komt daarna. Een bedrag noem je pas aan het eind.',
+    '/gratis/je-kind-helpen/je-kind-helpen-arko-hoondert.pdf', 'Open de leidraad (pdf, 5 pagina’s)',
+    'Wil je eerst weten wat je zelf nodig hebt?'),
+  { lang: 'nl', pad: '/gratis/wanneer-kan-ik-stoppen/gestart/', titel: 'Je cursus is gestart · Arko Hoondert', h: `
+ <p class="lab">Gelukt</p>
+ <h1>Je doet mee.</h1>
+ <p class="intro">Je krijgt vijf lessen in tien dagen: maandag, woensdag, vrijdag, maandag en woensdag. Les 1 komt op de eerstvolgende maandag. Elke les kost je tien tot vijftien minuten.</p>
+ <p><a class="knop" href="/gratis/wanneer-kan-ik-stoppen/wanneer-kan-ik-stoppen-werkblad-arko-hoondert.pdf">Open het werkblad (pdf, 2 pagina’s)</a></p>
+ <p class="klein">Open of print het werkblad nu vast. Dezelfde link staat in je welkomstmail. Heb je een partner? Doe het dan samen: eerst ieder apart, daarna naast elkaar.</p>
+ <p class="klein">De cursus is uitleg en geen persoonlijk advies. Ik bereken geen stopdatum voor je.</p>` },
+  // De cursusmails linken hierheen: les 3 en 4 naar /gedaan/ (met ?les=3 of ?les=4), les 5 naar /klaar/.
+  // In Kit kan op die links een link trigger staan; de pagina's zelf leggen niets vast.
+  { lang: 'nl', pad: '/gratis/wanneer-kan-ik-stoppen/gedaan/', titel: 'Opdracht gedaan · Arko Hoondert', h: `
+ <p class="lab">Gedaan</p>
+ <h1>Dat staat.</h1>
+ <p class="intro">Je hebt de opdracht van deze les gedaan. Bewaar je werkblad, in de volgende les ga je ermee verder. Die les komt vanzelf in je inbox.</p>
+ <p><a class="pijl" href="/gratis/wanneer-kan-ik-stoppen/wanneer-kan-ik-stoppen-werkblad-arko-hoondert.pdf">Open het werkblad opnieuw (pdf) →</a></p>
+ <p class="klein">De cursus is uitleg en geen persoonlijk advies. Ik bereken geen stopdatum voor je.</p>` },
+  { lang: 'nl', pad: '/gratis/wanneer-kan-ik-stoppen/klaar/', titel: 'Je bent klaar · Arko Hoondert', h: `
+ <p class="lab">Afgerond</p>
+ <h1>Je bent klaar.</h1>
+ <p class="intro">Vijf lessen, één werkblad en drie open vragen. Die vragen zijn het belangrijkste wat je overhoudt. Bespreek ze met wie ze aangaan: je partner, je pensioenuitvoerder of de notaris.</p>
+ <p class="klein">De cursus is uitleg en geen persoonlijk advies. Ik bereken geen stopdatum voor je.</p>
+ <div class="blok stapel"><h2 style="font-size:26px">Wil je je open vragen samen doornemen?</h2><p><a class="pijl" href="${BOOK}">Plan een gratis kennismaking →</a></p></div>` },
+  { lang: 'nl', pad: '/gratis/4r-scan/verslag/', titel: 'Je verslag is onderweg · Arko Hoondert', h: `
+ <p class="lab">Gelukt</p>
+ <h1>Je verslag is onderweg.</h1>
+ <p class="intro">Je adres is bevestigd. Het verslag bij jouw poort komt zo in je inbox: wat je uitkomst betekent, drie vragen om verder te komen en één oefening van twintig minuten.</p>
+ <p><a class="pijl" href="/4r-scan/">Terug naar de 4R-scan →</a></p>
+ <p class="klein">Heb je het vakje aangevinkt, dan krijg je voortaan ook elke zaterdag mijn essay. Afmelden kan onder elke mail, met één klik.</p>
+ <div class="blok stapel"><h2 style="font-size:26px">Wil je je uitkomst samen doornemen?</h2><p><a class="pijl" href="${BOOK}">Plan een gratis kennismaking →</a></p></div>` },
   dl('/gratis/geven-met-belastingvoordeel/download/', 'Geven met belastingvoordeel', 'Hier is je gids.',
     'Begin bij hoofdstuk 1, In één oogopslag. Daar zie je in twee pagina’s welke route bij jou past. Daarna sla je het hoofdstuk open dat over jouw situatie gaat.',
     '/gratis/geven-met-belastingvoordeel/geven-met-belastingvoordeel-arko-hoondert.pdf', 'Open de gids (pdf, 15 pagina’s)',

@@ -416,6 +416,13 @@ footer .wet{max-width:640px;margin:22px auto 0;font-size:12px;line-height:1.6;co
  .doel{break-inside:avoid}
  a{text-decoration:none}
 }
+/* downloadpagina's: zin boven het formulier, extra blokken onder de lijst, formulier dat nog uit staat */
+.dlboven{font:400 15px/1.5 var(--ui);color:var(--body);margin:0 0 12px}
+.dlextra{margin-top:14px}
+.dlextra h3{font-size:22px;margin:0 0 6px}
+.dlextra p{margin:0}
+.mail .knop[disabled]{opacity:.45;cursor:not-allowed}
+.conceptregel{margin-top:10px}
 /* /welkom/: drie klikvragen na aanmelden voor de nieuwsbrief */
 .welkom{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(28px,6vw,72px);align-items:start;max-width:1000px;margin-inline:auto}
 .welkom [hidden]{display:none!important}
@@ -461,4 +468,3 @@ footer .wet{max-width:640px;margin:22px auto 0;font-size:12px;line-height:1.6;co
 .w-essays a:hover{text-decoration:underline}
 #w-klein{margin-top:22px}
 @media(max-width:760px){.welkom{grid-template-columns:1fr}.welkom-wie{margin-top:18px}}
-.conceptregel{margin-top:10px}

@@ -14,7 +14,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, rmSync
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { maak, KIT, WELKOM } from '../_bron/paginas.mjs';
+import { maak, KIT, TAG, WELKOM } from '../_bron/paginas.mjs';
 import { DOWNLOADS } from '../_bron/downloads.mjs';
 import { DOOR } from '../_bron/doorverwijzingen.mjs';
 import { LOSSE } from '../_bron/losse.mjs';
@@ -214,6 +214,7 @@ function essayLijst(lang) {
 }
 
 const BRONNEN = []; // voor de sitemap: [pad, alt]
+const CONCEPT = []; // pagina's waarvan het Kit-formulier nog niet bestaat
 function bouwVast(k) {
   const p = P[k];
   const lang = p.lang;
@@ -266,21 +267,28 @@ function essayPagina(e, i) {
 // ---------- downloadpagina's ----------
 function downloadPagina(d) {
   const nl = d.lang === 'nl';
-  const vink = `<label class="vink"><input type="checkbox" name="toestemming" required><span>${d.toestemming}</span></label>`;
-  const form = (id) => `<form class="mail dl" action="https://app.kit.com/forms/${d.form}/subscriptions" method="post"><label class="verborgen" for="${id}">${nl ? 'E-mailadres' : 'Email address'}</label><div class="veld"><input id="${id}" name="email_address" type="email" required placeholder="${nl ? 'E-mailadres' : 'Email address'}" autocomplete="email"><button class="knop" type="submit">${d.knop}</button></div>${vink}</form>`;
+  // Het vakje is vrijwillig en leeg. Aangevinkt stuurt het de tag toestemming:nieuwsbrief-arko mee naar Kit.
+  const vink = `<label class="vink"><input type="checkbox" name="tags[]" value="${TAG.nieuwsbrief}"><span>${d.toestemming}</span></label>`;
+  // Zonder Kit-formulier (form: 0) staat het formulier uit en is de pagina een concept: noindex en niet in de sitemap.
+  const uit = !d.form;
+  if (uit) CONCEPT.push(d.pad);
+  const boven = d.boven ? `<p class="dlboven">${d.boven}</p>` : '';
+  const form = (id) => `${boven}<form class="mail dl" ${uit ? 'data-concept' : `action="https://app.kit.com/forms/${d.form}/subscriptions" method="post"`}><label class="verborgen" for="${id}">${nl ? 'E-mailadres' : 'Email address'}</label><div class="veld"><input id="${id}" name="email_address" type="email" required placeholder="${nl ? 'E-mailadres' : 'Email address'}" autocomplete="email"><button class="knop" type="submit"${uit ? ' disabled' : ''}>${d.knop}</button></div>${vink}</form>${uit ? '<p class="klein conceptregel">Concept: dit formulier staat nog niet aan.</p>' : ''}`;
+  const lezers = d.lezers === false ? '' : `\n <p class="lijnen">${nl ? 'Lees mee met ruim 700 anderen' : 'Join 700+ readers'}</p>`;
+  const extra = (d.extra || []).map(([k, t]) => `<div class="dlextra"><h3>${k}</h3><p>${t}</p></div>`).join('\n  ');
   const inhoud = `
 <section class="sec dlsec"><div class="breed c stapel-l">
  <span class="pil">${d.pil}</span>
  <h1 class="dlkop">${d.kop}</h1>
- <p class="intro dlintro">${d.intro}</p>
- <p class="lijnen">${nl ? 'Lees mee met ruim 700 anderen' : 'Join 700+ readers'}</p>
+ <p class="intro dlintro">${d.intro}</p>${lezers}
  <div class="dlform">${form('m-dl')}<p class="klein">${d.klein}</p></div>
 </div></section>
 <section class="sec dlsec"><div class="breed dlgrid lijn">
  <div class="dlkaart"><img class="dlimg" src="/img/${d.img}" alt="${esc(d.imgAlt)}" width="600" height="800"></div>
  <div class="stapel-l">
-  <h2>${nl ? 'Wat erin staat' : 'What is inside'}</h2>
+  <h2>${d.inhoudKop || (nl ? 'Wat erin staat' : 'What is inside')}</h2>
   <ol class="inhoud">${d.inhoud.map((x) => `<li><span>${x}</span></li>`).join('')}</ol>
+  ${extra}
   ${d.noot ? `<p class="klein">${d.noot}</p>` : ''}
  </div>
 </div></section>
@@ -293,10 +301,10 @@ function downloadPagina(d) {
  <h2>${d.slotkop}</h2>
  <div class="dlform">${form('m-dl2')}</div>
 </div></section>`;
-  const html = kopHtml({ lang: d.lang, titel: d.titel, beschrijving: d.beschrijving, pad: d.pad, og: { src: `/img/og/${d.og}`, alt: d.imgAlt } })
+  const html = kopHtml({ lang: d.lang, titel: d.titel, beschrijving: d.beschrijving, pad: d.pad, og: { src: `/img/og/${d.og}`, alt: d.imgAlt }, robots: uit ? 'noindex, nofollow' : null })
     + romp(d.lang, inhoud, { kaal: true }) + staart();
   schrijf(d.pad + 'index.html', html);
-  BRONNEN.push([d.pad, null]);
+  if (!uit) BRONNEN.push([d.pad, null]);
 }
 
 // ---------- nieuwsbriefpagina (/nieuwsbrief/): één doel, aanmelden; drie vaste essays als voorproef ----------
@@ -357,7 +365,7 @@ function doorverwijzing(van, naar) {
 <meta name="robots" content="noindex">
 <link rel="canonical" href="${doel}">
 <meta http-equiv="refresh" content="0; url=${naar}">
-<script>location.replace(${JSON.stringify(naar)} + location.hash)</script>
+<script>(function(){var n=${JSON.stringify(naar)},i=n.indexOf('#');location.replace((i<0?n:n.slice(0,i))+location.search+(location.hash||(i<0?'':n.slice(i))))})()</script>
 </head>
 <body><p>Deze pagina is verhuisd naar <a href="${naar}">${doel}</a>.</p></body>
 </html>
@@ -382,10 +390,15 @@ function bouw() {
   nieuwsbriefPagina();
   for (const l of LOSSE) lossePagina(l);
   // De 4R-scan: eigen script in de pagina, opmaak en tekst in _bron/4r-scan.html
+  // {{KIT_SCAN}} = formulier voor het verslag (0 = bestaat nog niet, de knop staat dan uit), {{KAN}} = downloadpagina's die aan staan.
+  const scan = readFileSync(join(ROOT, '_bron', '4r-scan.html'), 'utf8')
+    .replaceAll('{{KIT_SCAN}}', String(KIT.scan || 0)).replaceAll('{{TAG_NIEUWSBRIEF}}', String(TAG.nieuwsbrief))
+    .replaceAll('{{TAG_POORT}}', JSON.stringify(TAG.poort)).replaceAll('{{KAN}}', JSON.stringify(DOWNLOADS.filter((d) => d.form).map((d) => d.pad)));
+  if (!KIT.scan) CONCEPT.push('/4r-scan/ (verslag per mail)');
   schrijf('/4r-scan/index.html', kopHtml({ lang: 'nl', titel: 'De 4R-scan: houden jouw keuzes stand? · Arko Hoondert',
-    beschrijving: 'In vijf minuten zie je welke van de vier poorten bij jou het eerst gaat wiebelen: richting, rust, ritme of ruimte. Gratis, je antwoorden blijven in je browser.',
+    beschrijving: 'In drie minuten zie je welke van de vier poorten bij jou het eerst gaat wiebelen: richting, rust, ritme of ruimte. Je antwoorden blijven in je browser.',
     pad: '/4r-scan/', og: { src: '/img/og/4r-scan.jpg', alt: 'De 4R-scan als doos op een houten tafel' } })
-    + S.kop('nl', 'resources') + `<main id="inhoud">${readFileSync(join(ROOT, '_bron', '4r-scan.html'), 'utf8')}</main>` + S.voet('nl') + staart());
+    + S.kop('nl', 'resources') + `<main id="inhoud">${scan}</main>` + S.voet('nl') + staart());
   BRONNEN.push(['/4r-scan/', null]);
   for (const [van, naar] of DOOR) doorverwijzing(van, naar);
   // oude edities: /waarvoor-doe-je-het/<slug>/ naar /essays/<slug>/, laatste naar de nieuwste
@@ -399,6 +412,7 @@ function bouw() {
     return `  <url><loc>${SITE}${pad}</loc><lastmod>${e ? e.datum : vandaag}</lastmod></url>`;
   });
   writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
+  if (CONCEPT.length) console.warn(`Let op, nog geen Kit-formulier (formulier staat uit, pagina niet in de sitemap):\n  ${CONCEPT.join('\n  ')}`);
   console.log(`Gebouwd: ${GEBOUWD.length} pagina's, ${edities.length} essays, ${DOWNLOADS.length} downloads, ${LOSSE.length} losse pagina's, ${DOOR.length + edities.length + 2} doorverwijzingen.`);
 }
 bouw();
