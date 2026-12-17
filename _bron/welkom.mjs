@@ -42,6 +42,9 @@ const script = `
     stappen.forEach(function (s) { el(s).hidden = s !== id; });
     el('w-klein').hidden = id === 'w-aanbod' || id === 'w-slot';
     el('w-intro').hidden = id === 'w-slot';
+    // drie balkjes: de vraag waar je bent en de vragen ervoor zijn vol; bij het aanbod en het slot alle drie
+    var n = Math.min(stappen.indexOf(id) + 1, 3);
+    [].forEach.call(el('w-balk').children, function (b, i) { b.className = i < n ? 'vol' : ''; });
     var kop = el(id).querySelector('h2'); if (kop) { kop.setAttribute('tabindex', '-1'); kop.focus({ preventScroll: true }); }
   }
   function stuur(form, tag) {
@@ -94,8 +97,10 @@ const script = `
     volgende[b.dataset.v]();
   });
   el('w-intro').hidden = false;
+  el('w-balk').hidden = false;
   if (!FORM) el('w-concept').hidden = false;
-  toon('w-keuze');
+  el('w-keuze').hidden = false; el('w-slot').hidden = true;
+  setTimeout(function () { toon('w-keuze'); }, 60);
 })();
 </script>`;
 
@@ -108,7 +113,8 @@ export const WELKOMPAGINA = {
   <p class="intro" id="w-intro" hidden>Ik wil schrijven over wat er bij jou speelt. Vertel me in <b>tien seconden</b> iets over jezelf.</p>
   <div class="welkom-wie"><img class="rond" src="/img/vierkant.webp" alt="Arko Hoondert" width="112" height="112"><img class="sig" src="/img/handtekening-polder.svg" alt="Handtekening van Arko" width="230" height="72"></div>
  </div>
- <div class="welkom-r blok" id="w-vak">${vraag(1, 'keuze', 'Welke keuze speelt er nu bij jou?', [
+ <div class="welkom-r blok" id="w-vak">
+  <div class="w-balk" id="w-balk" aria-hidden="true" hidden><span></span><span></span><span></span></div>${vraag(1, 'keuze', 'Welke keuze speelt er nu bij jou?', [
     optie('keuze', 'stoppen', 'Stoppen of minder werken'),
     optie('keuze', 'kinderen', 'De kinderen helpen'),
     optie('keuze', 'huis', 'Het huis: blijven, aflossen of verhuizen'),

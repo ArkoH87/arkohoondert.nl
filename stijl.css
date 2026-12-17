@@ -429,6 +429,12 @@ footer .wet{max-width:640px;margin:22px auto 0;font-size:12px;line-height:1.6;co
 .welkom-wie .rond{width:84px;height:84px}
 .welkom-wie .sig{width:170px;height:auto}
 .welkom-r h2{font-size:28px;line-height:1.2;margin:8px 0 18px}
+.w-balk{display:flex;gap:6px;margin-bottom:24px}
+.w-balk[hidden]{display:none}
+.w-balk span{flex:1;height:4px;border-radius:2px;background:var(--veld);overflow:hidden}
+.w-balk span::after{content:'';display:block;height:100%;width:0;background:var(--ink);transition:width .4s ease}
+.w-balk span.vol::after{width:100%}
+@media(prefers-reduced-motion:reduce){.w-balk span::after{transition:none}}
 .welkom-r h2:focus{outline:0}
 .w-stap>p+p,.w-stap>p+ul,.w-stap>ul+p{margin-top:14px}
 .w-opties{display:flex;flex-direction:column;gap:8px}
