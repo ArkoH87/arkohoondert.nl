@@ -608,6 +608,97 @@ P['en-life-planning']={lang:'en',t:'Life planning',h:`
  <p class="klein">Prefer to call? +31 6 51 73 97 14</p>
 </div></section>`};
 
+const SFG_REVIEW='https://calendar.google.com/calendar/appointments/schedules/AcZssZ3MV1caWTZ9Rs_e8_TUWTJDzMvWg3jgELHye0hytirR6TdlXX6zkXYYOjdZ_6DT2Lm2o4R8hCU5';
+const regel=(a,b)=>`<tr><th scope="row">${a}</th><td>${b}</td></tr>`;
+P['en-staying']={lang:'en',t:'Staying for good',hoort:'en-life-planning',h:`
+<section class="sec"><div class="kol stapel-l">
+ <div class="stapel"><p class="lab">For internationals in the Netherlands</p><h1>You came for a few years. Now you are here to stay.</h1><p class="intro">When temporary becomes permanent, your pension, your marriage, your will and your home deserve a second look.</p></div>
+ <p><a class="knop" href="#begin">Book a free introductory call</a></p>
+ <div class="cijfers"><span><b>€ 1,250</b>the review, one conversation</span><span><b>€ 4,500</b>the full plan, from</span><span><b>In English</b>fixed price, no commission</span></div>
+</div></section>
+<section class="sec"><div class="kol stapel-l">
+ <h2>The twenty-second version</h2>
+ <div class="tabel"><table class="sp-tabel"><tbody>
+  ${regel('You came','For a job, a partner or an adventure. For a few years.')}
+  ${regel('You stayed','Your children go to Dutch schools. You bought a bike, then a house.')}
+  ${regel('What is left','Your pension, your marriage, your will and your home were arranged for a stay, not for a life.')}
+  ${regel('What I do','I help you arrange them for a life here. In English, for a fixed price.')}
+ </tbody></table></div>
+</div></section>
+<section class="sec rblok"><div class="breed">
+ <div class="c stapel"><h2>Start with the free guide.</h2><p class="mute">Most people know after chapter 1 what they still need to arrange.</p></div>
+ <ul class="rkaarten een">
+  ${kaartje('Guide','Guide · 31 pages · free','Staying for good','Nine short chapters, a decision log, a letter of wishes and a list of who to ask for what.','Get the free guide','/en/guide/')}
+ </ul>
+</div></section>
+<section class="sec"><div class="kol stapel-l">
+ <div class="stapel"><p class="lab">What is in the plan</p><h2>Everything a life plan covers</h2><p>Every life plan I make answers four questions. They run through the guide too.</p></div>
+ <ol class="stappen">
+  <li><div><b>Reason. Where are you heading?</b> Your life goals first, in your own words. Then the numbers.</div></li>
+  <li><div><b>Resilience. Does it hold in all three lives?</b> A long life, a short life and a life that goes wrong, which includes illness and separation. Each one calculated, with what is still missing in your safety net.</div></li>
+  <li><div><b>Rhythm. Does it fit your month and your year?</b> A plan only works if it fits the life you already live, without willpower.</div></li>
+  <li><div><b>Room. What is enough?</b> Enough in an amount and a year. And what you no longer need to put off.</div></li>
+ </ol>
+</div></section>
+<section class="sec"><div class="kol stapel-l">
+ <div class="stapel"><h2>Plus six deep dives for internationals</h2><p>On top of that, we go deeper into six topics that only come up when you came from somewhere else. Most of it was arranged for a stay, not for a life.</p></div>
+ <div class="blok"><p>I plan from the Dutch side: Dutch rules, your Dutch pension, your life here. Where another country’s rules apply, I map what you have there and prepare your questions for an adviser who knows that country. I do not advise on foreign law or foreign tax.</p></div>
+ <ol class="stappen">
+  <li><div><b>Your AOW gap and your pensions.</b> Every year you did not live here is missing from your Dutch state pension. Together with what you built up at home, that sets what you will really have. We put it all in one overview.</div></li>
+  <li><div><b>Your marriage and your property.</b> Where and how you married can change what is yours, what is shared, and what happens if you separate. You find out which questions to put to a notary.</div></li>
+  <li><div><b>Your will and your children.</b> A will from home, a Dutch will, or both. And who looks after your children if you cannot.</div></li>
+  <li><div><b>If you cannot decide for yourself.</b> A lasting power of attorney for when illness or an accident takes the decisions out of your hands.</div></li>
+  <li><div><b>Rent, buy, or keep both doors open.</b> Buying ties you down. Renting keeps you free. What fits depends on how sure you are that you are staying.</div></li>
+  <li><div><b>If you leave after all.</b> What leaving would mean for your Dutch pension, your home and your plan, worked out before you need to know.</div></li>
+ </ol>
+</div></section>
+<section class="sec" id="prices"><div class="kol stapel-l">
+ <div class="stapel"><p class="lab">Work with me</p><h2>Two ways to start.</h2><p>Fixed prices, including VAT. Half at the start, half on delivery.</p></div>
+ <div class="tabel"><table><tbody>
+  <tr><td><b style="font-weight:500;color:var(--ink)">Staying for good review</b><br>One long conversation with you and your partner, prepared with a short questionnaire. Within a week you get a written overview: what to arrange, in which order, and with whom.<span class="ex">Up to two hours · six topics checked · overview within a week · one round of questions by email afterwards · who to ask: notary, tax adviser or pension fund</span></td><td class="n">€ 1,250<span class="ex">€ 1,033 excl. VAT</span></td></tr>
+  <tr><td><b style="font-weight:500;color:var(--ink)">Staying for good plan</b><br>Your whole Dutch life plan. Three futures calculated: a long life, a short life and a life that goes wrong. Your choices written down and ready for the notary.<span class="ex">Income, pensions and savings here and abroad in one overview · hold check after two weeks · self-employed from € 6,000 · a BV, or savings, pensions or a home in two or more countries: custom, with a fixed ceiling</span></td><td class="n">from € 4,500<span class="ex">€ 3,719 excl. VAT</span></td></tr>
+ </tbody></table></div>
+ <p><a class="knop" href="#begin">Book a free introductory call</a></p>
+ <p class="klein">Already know you want a review? <a href="${SFG_REVIEW}">Book it straight away</a>, at least ten days ahead, so there is time for the <a href="/en/staying-for-good/before-your-review/">questionnaire</a>. You pay when you book.</p>
+ <p>Before the review you fill in a short questionnaire about the six topics and gather a few papers: pension statements, your marriage or partnership papers, your will. That way the two hours go to choices, not to facts. The plan always includes this cross-border work, with the six deep dives. Afterwards you can keep me as your planner from € 135 a month.</p>
+</div></section>
+<section class="sec"><div class="kol stapel-l">
+ <div class="stapel"><p class="lab">The Staying for good plan</p><h2>What happens, step by step.</h2><p>A few conversations, planned together. The planning and the fixed price are in the engagement letter before you decide anything.</p></div>
+ <ol class="stappen">
+  <li><div><b>The introduction.</b> Twenty minutes, free, by video. You tell me what is going on. You hear the fixed price for your situation, and whether a plan is worth it for you.</div></li>
+  <li><div><b>The inventory.</b> With your partner, as long as it takes. First what you want your life here to look like. Then your income, savings, pensions and home, here and abroad, and what is already arranged in each country. In between you gather your papers: pension statements, your will, your marriage or partnership papers.</div></li>
+  <li><div><b>The decision conversation.</b> I show you where you stand in each of the three lives. Together we make the choices: what is enough, what can happen now, and what you still need to arrange.</div></li>
+  <li><div><b>Your plan on paper.</b> You decide and carry it out. Where you need a notary, tax adviser or licensed adviser, you know exactly what to ask them.</div></li>
+  <li><div><b>The hold check.</b> Two weeks after delivery we meet again. We check whether your choices still hold now the dust has settled. What does not hold, we adjust.</div></li>
+ </ol>
+</div></section>
+<section class="sec"><div class="kol stapel-l">
+ <h2>What you get: three documents</h2>
+ <div class="tabel"><table class="sp-tabel"><tbody>
+  ${regel('Your life map','One sheet. Where you stand in the three lives. Green is fine, orange needs attention, red is not arranged yet. With your next three steps.')}
+  ${regel('Your plan','One page. Your goal in one sentence, and the choices you made underneath it.')}
+  ${regel('Your reference document','Per choice the rule and the reason: your pensions, your marriage, your will, your home. For you, your family and your notary, so that later someone understands why you chose what you chose.')}
+ </tbody></table></div>
+ <p class="klein">The review is the short version: one conversation of up to two hours and a written overview of what to arrange first, without the calculations in three lives and without the reference document.</p>
+</div></section>
+<section class="sec" id="begin"><div class="kol c stapel-l">
+ <h2>One conversation, before you decide.</h2>
+ <p>Twenty minutes, free, by video, in English.</p>
+ <p><a class="knop" href="${BOOK}">Book a free introductory call</a></p>
+ <p class="klein">Prefer to call? +31 6 51 73 97 14</p>
+</div></section>`};
+P['en-staying-review']={lang:'en',t:'Before your review',hoort:'en-life-planning',robots:'noindex, nofollow',h:`
+<section class="sec"><div class="kol stapel-l">
+ <div class="stapel"><p class="lab">Staying for good · before your review</p><h1>Before your review</h1><p class="intro">Thank you for booking your review. To spend our two hours on choices rather than facts, I ask you to fill in a short questionnaire first. It takes about half an hour.</p></div>
+ <p><a class="knop" href="/en/staying-for-good/before-your-review/before-your-review-arko-hoondert.pdf">Download the questionnaire (PDF)</a></p>
+ <ol class="stappen">
+  <li><div><b>Fill it in.</b> Type your answers on your screen in Adobe Acrobat Reader, Preview on a Mac or your browser, and save the file. Or print it. Living together? Fill it in once, together.</div></li>
+  <li><div><b>Send it back.</b> Email the saved form to <a href="mailto:arko@arkohoondert.nl">arko@arkohoondert.nl</a> at least three working days before your review. That gives me time to prepare.</div></li>
+  <li><div><b>Have your papers at hand.</b> The last page lists the papers to have ready: pension statements, your marriage or partnership papers, your will. Bring them to the review or have them open on your screen. Please do not email them.</div></li>
+ </ol>
+ <p class="klein">Reviews are booked at least ten days ahead, so there is time for this. Not sure about a question? Leave it open or write “not sure”: finding out is part of the review. Need to change the date? Email me. I use your answers only to prepare your review; see my <a href="#privacy" lang="nl">privacy statement</a>.</p>
+</div></section>`};
+
 const FAQ_EN=[
  ['Which plan is right for me?','If you want the full picture, start with a Financial Life Plan. If one thing matters most, such as your will, a gift to charity or a big decision, one of the other options will suit you better. Not sure? We’ll work it out together in the introductory call.'],
  ['Can I bring my partner?','Yes, please do. You make many choices together, so I meet with both of you and you both receive all the documents.'],
