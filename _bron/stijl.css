@@ -432,6 +432,7 @@ footer .wet{max-width:640px;margin:22px auto 0;font-size:12px;line-height:1.6;co
 .welkom-r h2{font-size:28px;line-height:1.2;margin:8px 0 18px}
 .w-balk{display:flex;gap:6px;margin-bottom:24px}
 .w-balk[hidden]{display:none}
+.w-balk.kort{margin-right:40px}
 .w-balk span{flex:1;height:4px;border-radius:2px;background:var(--veld);overflow:hidden}
 .w-balk span::after{content:'';display:block;height:100%;width:0;background:var(--ink);transition:width .4s ease}
 .w-balk span.vol::after{width:100%}
@@ -445,6 +446,14 @@ footer .wet{max-width:640px;margin:22px auto 0;font-size:12px;line-height:1.6;co
 .w-over{margin-top:14px;padding:0;border:0;background:none;font:400 15px var(--ui);color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .w-knoppen{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:20px}
 .w-knoppen .w-over{margin-top:0}
+.welkom-r{position:relative}
+.w-sluit{position:absolute;top:calc(clamp(24px,4vw,40px) - 20px);right:calc(clamp(24px,4vw,40px) - 14px);width:44px;height:44px;border:0;border-radius:4px;background:none;font:400 28px/1 var(--ui);color:var(--muted);cursor:pointer}
+.w-sluit:hover{color:var(--ink)}
+.w-sluit:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+.w-boekstap{display:grid;grid-template-columns:130px minmax(0,1fr);gap:24px;align-items:start}
+.w-boekstap img{width:100%;height:auto;display:block}
+.w-boekstap p+p{margin-top:12px}
+@media(max-width:480px){.w-boekstap{grid-template-columns:96px minmax(0,1fr);gap:16px}}
 .w-boek{display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;align-items:start;margin:22px 0;padding:20px;background:var(--bg);border:1px solid var(--pale-rule);border-radius:4px}
 .w-boek img{width:100%;height:auto;display:block}
 .w-boek h3{font-size:22px;line-height:1.25;margin:6px 0 8px}

@@ -30,10 +30,9 @@ const script = `
   var AANBOD = {
     stoppen: { kop: 'Wanneer kan ik stoppen?', tekst: '{D} een korte cursus per mail. Vijf lessen in tien dagen, elk met één korte opdracht. Aan het eind heb je je eigen werkblad en je lijst open vragen. Het is uitleg en geen persoonlijk advies.', knop: 'Stuur mij de eerste les', form: KIT.stoppen },
     kinderen: { kop: 'Je kind helpen zonder jezelf tekort te doen', tekst: '{D} een gespreksleidraad. Acht vragen voordat je een bedrag noemt. Eerst voor jou en je partner, dan voor het gesprek met je kind.', knop: 'Stuur mij de gespreksleidraad', form: KIT.kinderen },
-    nalaten: { kop: 'Wat wil ik nalaten?', tekst: '{D} een vragenlijst. Tien vragen voor je naar de notaris gaat. In twintig minuten weet je wat je wilt, wat je nog niet weet en wat je gaat vragen.', knop: 'Stuur mij de vragenlijst', form: KIT.nalaten },
-    scan: { kop: 'De 4R-scan', tekst: '{D} de 4R-scan. Twaalf stellingen, drie minuten. Je ziet meteen waar je keuzes stevig staan en waar ze wiebelen.', knop: 'Doe de 4R-scan', href: '/4r-scan/' }
+    nalaten: { kop: 'Wat wil ik nalaten?', tekst: '{D} een vragenlijst. Tien vragen voor je naar de notaris gaat. In twintig minuten weet je wat je wilt, wat je nog niet weet en wat je gaat vragen.', knop: 'Stuur mij de vragenlijst', form: KIT.nalaten }
   };
-  var BIJ = { stoppen: 'stoppen', kinderen: 'kinderen', nalaten: 'nalaten', huis: 'scan', open: 'scan' };
+  var boekGezien = false;
   var gekozen = {};
   var el = function (id) { return document.getElementById(id); };
   var stappen = ['w-keuze', 'w-drempel', 'w-samen', 'w-aanbod', 'w-slot'];
@@ -44,6 +43,7 @@ const script = `
     // drie balkjes: de vraag waar je bent en de vragen ervoor zijn vol; bij het aanbod en het slot alle drie
     var n = Math.min(stappen.indexOf(id) + 1, 3);
     [].forEach.call(el('w-balk').children, function (b, i) { b.className = i < n ? 'vol' : ''; });
+    el('w-balk').className = 'w-balk' + (id === 'w-aanbod' ? ' kort' : ''); // ruimte voor het kruisje
     var kop = el(id).querySelector('h2'); if (kop) { kop.setAttribute('tabindex', '-1'); kop.focus({ preventScroll: true }); }
   }
   function stuur(form, tag) {
@@ -54,22 +54,32 @@ const script = `
     return fetch('https://app.kit.com/forms/' + form + '/subscriptions', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok; }).catch(function () { return false; });
   }
+  // Eén stap met een kruisje, vóór het dankscherm: het hulpmiddel dat bij vraag 1 past, en anders het boek.
   function aanbod() {
-    var a = AANBOD[BIJ[gekozen.keuze]];
-    if (!a) { slot(''); return; } // vraag 1 overgeslagen: direct naar het slot, daar staat het boek
+    var a = AANBOD[gekozen.keuze];
     var zin = ZIN[gekozen.drempel] || '';
-    var h = '<p class="lab">Voor jou</p><h2>' + a.kop + '</h2>' + (zin ? '<p>' + zin + '</p>' : '')
-      + '<p>' + a.tekst.replace('{D}', zin ? 'Daarom maakte ik' : 'Ik maakte') + '</p>'
-      + '<p class="w-knoppen">' + (a.href ? '<a class="knop" href="' + a.href + '">' + a.knop + '</a>' : '<button class="knop" type="button" id="w-ja">' + a.knop + '</button>')
-      + '<button class="w-over" type="button" id="w-nee">Nee, dank je</button></p><p class="klein" id="w-meld" role="status"></p>';
-    el('w-aanbod').innerHTML = h;
+    var sluit = '<button class="w-sluit" type="button" id="w-sluit" aria-label="Sluiten">×</button>';
+    var knoppen = function (tekst) { return '<p class="w-knoppen"><button class="knop" type="button" id="w-ja">' + tekst + '</button><button class="w-over" type="button" id="w-nee">Nee, dank je</button></p><p class="klein" id="w-meld" role="status"></p>'; };
+    if (a) {
+      el('w-aanbod').innerHTML = sluit + '<p class="lab">Voor jou</p><h2>' + a.kop + '</h2>' + (zin ? '<p>' + zin + '</p>' : '')
+        + '<p>' + a.tekst.replace('{D}', zin ? 'Daarom maakte ik' : 'Ik maakte') + '</p>' + knoppen(a.knop);
+    } else {
+      boekGezien = true;
+      el('w-aanbod').innerHTML = sluit + '<p class="lab">Het boek · verschijnt in 2027</p><h2>Keuzes die standhouden</h2>'
+        + '<div class="w-boekstap"><img src="/img/boek-nl.webp" alt="Het boek Keuzes die standhouden van Arko Hoondert, in een groene band" width="936" height="1240"><div>'
+        + (zin ? '<p>' + zin + '</p><p>Daarover gaat mijn boek. Waarom keuzes die op papier kloppen in het leven omvallen, en de vier poorten waar elke grote keuze doorheen moet.</p>'
+          : '<p>Mijn boek gaat over keuzes die op papier kloppen en in het leven toch omvallen. En over de vier poorten waar elke grote keuze doorheen moet.</p>')
+        + '</div></div>' + knoppen('Geef me een seintje');
+    }
     el('w-nee').addEventListener('click', function () { slot(''); });
+    el('w-sluit').addEventListener('click', function () { slot(''); });
     var ja = el('w-ja');
-    if (ja) ja.addEventListener('click', function () {
+    ja.addEventListener('click', function () {
       ja.disabled = true;
-      if (voorbeeld || !a.form) { slot(voorbeeld ? 'Voorbeeld: er is niets verstuurd.' : ''); return; }
-      stuur(a.form).then(function (ok) {
-        if (ok) slot('Onderweg. Kijk zo in je mail.');
+      var form = a ? a.form : FORM, tag = a ? 0 : TAG_BOEK, klaar = a ? 'Onderweg. Kijk zo in je mail.' : 'Genoteerd. Je hoort het als eerste.';
+      if (voorbeeld || !form || (!a && !tag)) { slot(voorbeeld ? 'Voorbeeld: er is niets verstuurd.' : ''); return; }
+      stuur(form, tag).then(function (ok) {
+        if (ok) slot(klaar);
         else { ja.disabled = false; el('w-meld').textContent = 'Het versturen lukte niet. Probeer het nog eens, of mail me op arko@arkohoondert.nl.'; }
       });
     });
@@ -78,6 +88,7 @@ const script = `
   function slot(regel) {
     el('w-slotkop').textContent = 'Dank je.';
     el('w-slotregel').textContent = regel; el('w-slotregel').hidden = !regel;
+    el('w-slotboek').hidden = boekGezien; // wie het boek net als stap zag, ziet het hier niet nog eens
     toon('w-slot');
   }
   // Vraag 2 en 3 gaan over "die keuze". Wie bij vraag 1 niets bepaalds koos of oversloeg, krijgt ze over een grote keuze in het algemeen.
@@ -143,12 +154,12 @@ export const WELKOMPAGINA = {
    <h2 id="w-slotkop">Zaterdag krijg je je eerste essay.</h2>
    <p id="w-slotregel" hidden></p>
    <p>De welkomstmail is onderweg. Daarna krijg je elke zaterdagochtend één essay.</p>
-   <div class="w-boek">
+   <div class="w-boek" id="w-slotboek">
     <img src="/img/boek-nl.webp" alt="Het boek Keuzes die standhouden van Arko Hoondert, in een groene band" width="936" height="1240" loading="lazy">
     <div>
      <p class="lab">Het boek · verschijnt in 2027</p>
      <h3>Keuzes die standhouden</h3>
-     <p>Ik schrijf het in het openbaar. Met het essay van zaterdag lees je mee terwijl het ontstaat.</p>
+     <p>Waarom keuzes die op papier kloppen in het leven omvallen. En de vier poorten waar elke grote keuze doorheen moet.</p>
      <p><button class="knop" type="button" id="w-boekknop" hidden>Geef me een seintje</button><a class="pijl" id="w-boeklink" href="/boek/">Lees over het boek →</a></p>
      <p class="klein" id="w-boekmeld" role="status"></p>
     </div>
@@ -159,6 +170,7 @@ export const WELKOMPAGINA = {
     <li><a href="/essays/aangeboden/">Aangeboden</a></li>
     <li><a href="/essays/minder-ballen/">Minder ballen</a></li>
    </ul>
+   <p><a class="pijl" href="/4r-scan/">Of doe de 4R-scan, drie minuten →</a></p>
    <p><a class="pijl" href="/">Terug naar home →</a></p>
   </section>
   <p class="klein" id="w-klein" hidden>Overslaan mag. Je antwoorden bewaar ik bij je inschrijving. Ik gebruik ze om te kiezen waarover ik schrijf en welk hulpmiddel ik je laat zien. <a href="/privacy/">Lees de privacyverklaring</a>.</p>
