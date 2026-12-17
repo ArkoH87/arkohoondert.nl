@@ -24,7 +24,7 @@ export const DOWNLOADS = [
     slotkop: 'Begin met een kwartier.',
   },
   {
-    // Vervangt Waar ligt wat (zelfde Kit-formulier; /resources/waar-ligt-wat/ verwijst hierheen door).
+    // Vervangt Waar ligt wat (eigen Kit-formulier; /resources/waar-ligt-wat/ verwijst hierheen door).
     lang: 'nl', pad: '/resources/als-ik-er-niet-meer-ben/', form: KIT.alsIkErNietMeerBen,
     titel: 'Als ik er niet meer ben, invuloverzicht · Arko Hoondert',
     beschrijving: 'Zet in één avond op papier waar alles ligt en wie wat moet weten. Een invuloverzicht van acht pagina’s, zonder wachtwoorden of pincodes.',

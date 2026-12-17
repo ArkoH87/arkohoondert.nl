@@ -2,9 +2,9 @@
 // Interne links staan als #sleutel; bouw-site.mjs maakt er echte adressen van.
 // Kit-formulieren. Een 0 betekent: het formulier bestaat nog niet in Kit. De pagina wordt dan wel gebouwd,
 // maar het formulier staat uit, de pagina krijgt noindex en staat niet in de sitemap (zie bouw-site.mjs).
-// alsIkErNietMeerBen gebruikt het bestaande formulier van Waar ligt wat.
+// waarLigtWat is het oude formulier (blijft in Kit staan voor wie de oude pagina nog open heeft); Als ik er niet meer ben heeft een eigen formulier.
 export const KIT={nieuws:10201840,wachtlijst:10233835,drieLevensvragen:10239348,waarLigtWat:10239339,geven:10239342,stayingForGood:10239088,
- alsIkErNietMeerBen:10239339,stoppen:0,nalaten:0,kindHelpen:0,scan:0};
+ alsIkErNietMeerBen:10349505,stoppen:10349475,nalaten:10349482,kindHelpen:10349486,scan:10349493};
 // Kit-tags die een formulier meestuurt (tags[]): het vrijwillige vakje voor de nieuwsbrief en de poort uit de 4R-scan.
 export const TAG={nieuwsbrief:25950077,poort:[26466285,26466286,26466287,26466288]};
 export function maak(ctx){

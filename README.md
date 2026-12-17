@@ -52,17 +52,18 @@ Formulieren posten rechtstreeks naar `https://app.kit.com/forms/<id>/subscriptio
 | Nieuwsbrief (Mijn boek, essays, About) | 10201840 |
 | Wachtlijst online cursus | 10233835 |
 | De drie levensvragen | 10239348 |
-| Als ik er niet meer ben (was Waar ligt wat, zelfde formulier) | 10239339 |
-| Wanneer kan ik stoppen? (e-mailcursus) | nog aanmaken, `KIT.stoppen` |
-| Wat wil ik nalaten? | nog aanmaken, `KIT.nalaten` |
-| Je kind helpen | nog aanmaken, `KIT.kindHelpen` |
-| 4R-scan, verslag per mail | nog aanmaken, `KIT.scan` |
+| Als ik er niet meer ben | 10349505 |
+| Waar ligt wat (oud, niet meer op de site) | 10239339 |
+| Wanneer kan ik stoppen? (e-mailcursus) | 10349475 |
+| Wat wil ik nalaten? | 10349482 |
+| Je kind helpen | 10349486 |
+| 4R-scan, verslag per mail | 10349493 |
 | Geven met belastingvoordeel | 10239342 |
 | Staying for good | 10239088 |
 
 De id's staan in `_bron/paginas.mjs` (`KIT`). Staat er een 0, dan bestaat het formulier nog niet in Kit: de pagina wordt gebouwd met een formulier dat uit staat, krijgt `noindex` en komt niet in de sitemap. De bouw meldt welke pagina's dat zijn.
 
-Het vakje voor de nieuwsbrief op de downloadpagina's is vrijwillig en staat leeg. Aangevinkt stuurt het de tag `toestemming:nieuwsbrief-arko` mee (`tags[]`, id in `TAG.nieuwsbrief`). De 4R-scan stuurt bij het verslag alleen het e-mailadres en de tag van de poort mee (`TAG.poort`), nooit de antwoorden. In Kit moet het segment van de nieuwsbrief dus op die tag draaien en niet op het formulier.
+Het vakje voor de nieuwsbrief op de downloadpagina's is vrijwillig en staat leeg. Aangevinkt stuurt het de tag `toestemming:nieuwsbrief-arko` mee (`tags[]`, id in `TAG.nieuwsbrief`). De 4R-scan stuurt bij het verslag alleen het e-mailadres en de tag van de poort mee (`TAG.poort`), nooit de antwoorden. In Kit moet het segment van de nieuwsbrief dus op die tag draaien en niet op het formulier. Getest op 17 december 2026 met een testinschrijving: Kit slaat beide tags op, ook zonder dat ze in de formulierbouwer staan.
 
 ## Juridisch
 
