@@ -327,7 +327,10 @@ P.boek={lang:'nl',t:'Mijn boek',hoort:'boek',h:`
  <div class="stapel">${mail('m-boek','Doe mee met 700+ lezers')}<p class="klein">Je krijgt elke zaterdag het essay, en je hoort als eerste wanneer het boek verschijnt. Afmelden kan altijd met één klik.</p></div>
 </div></section>`};
 
-P.voorwaarden={lang:'nl',t:'Voorwaarden',h:`
+
+// Printopmaak voor de pdf's van voorwaarden en privacy, zoals het sjabloon Voorwaarden Arko 2027: kalk, kop met naam en adres, voet met titel, versie en paginanummer.
+const pdfKop=(titel,versie)=>`<style media="print">@page{size:A4;margin:26mm 20mm 22mm;background:#F6F2EA;@top-left{content:"Arko Hoondert";font:400 15pt Spectral,Georgia,serif;color:#183026;vertical-align:bottom;padding-bottom:5mm;border-bottom:.4pt solid #DCD4C5}@top-right{content:"Tweede Helmersstraat 41-2, 1054 CC Amsterdam\\A arko@arkohoondert.nl · arkohoondert.nl\\A KvK 85352012";white-space:pre;text-align:right;font:400 7pt/1.45 'Instrument Sans',sans-serif;color:#4E6256;vertical-align:bottom;padding-bottom:5mm;border-bottom:.4pt solid #DCD4C5}@bottom-left{content:"${titel} · VERSIE ${versie}";font:400 6.5pt 'Instrument Sans',sans-serif;letter-spacing:.15em;color:#4E6256;vertical-align:top;padding-top:4mm;border-top:.4pt solid #DCD4C5}@bottom-right{content:counter(page) " / " counter(pages);font:400 6.5pt 'Instrument Sans',sans-serif;letter-spacing:.15em;color:#4E6256;vertical-align:top;padding-top:4mm;border-top:.4pt solid #DCD4C5}}html,body{background:#F6F2EA!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.jur>.lab:first-child,.jur .meta{display:none}</style>`;
+P.voorwaarden={lang:'nl',t:'Voorwaarden',h:`${pdfKop('ALGEMENE VOORWAARDEN','1.1 · 17 DECEMBER 2026')}
 <section class="sec"><div class="kol jur">
  <p class="lab">Juridisch</p>
  <h1>Algemene voorwaarden</h1>
@@ -339,7 +342,7 @@ P.voorwaarden={lang:'nl',t:'Voorwaarden',h:`
  <p><a class="terug" href="#voorwaarden" data-top="1">Naar boven ↑</a></p>
 </div></section>`};
 
-P.privacy={lang:'nl',t:'Privacy',h:`
+P.privacy={lang:'nl',t:'Privacy',h:`${pdfKop('PRIVACYVERKLARING','1.2 · 17 DECEMBER 2026')}
 <section class="sec"><div class="kol jur">
  <p class="lab">Juridisch</p>
  <h1>Privacyverklaring</h1>
