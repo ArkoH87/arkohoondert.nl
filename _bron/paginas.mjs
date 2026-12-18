@@ -105,7 +105,7 @@ const P={};
 P.home={lang:'nl',t:'Home',bare:true,h:`
 <main class="thuis"><div class="kol stapel-l">
  <div class="kopfoto"><img class="rond" src="/img/vierkant.webp" alt="Arko Hoondert" width="112" height="112"><span class="nav">${taal('nl','home')}</span></div>
- <div class="hallo"><h1>Hoi, ik ben Arko Hoondert.</h1> <p class="lead">Ik ben financieel levensplanner, speelde rugby voor Nederland en ben dol op spelletjes. Ik woon in de Helmersbuurt in Amsterdam en heb een huisje op het Zeeuwse platteland.</p></div>
+ <div class="hallo"><h1>Hoi, ik ben Arko Hoondert.</h1> <p class="lead">Ik ben financieel levensplanner, speelde rugby voor Nederland en ben dol op spelletjes. Ik woon in de Helmersbuurt in Amsterdam en bouw een huisje op het Zeeuwse platteland.</p></div>
  ${nav('nl','home',1)}
 </div></main>`};
 
@@ -132,7 +132,7 @@ P.over={lang:'nl',t:'Over',h:`
  <p>Ik ging op reis van Vancouver naar Buenos Aires, en daarna ging ik de fondsenwerving in. Eerst voor Stichting KiKa, toen met mijn eigen adviesbureau PeerWorks, dat ik in 2014 oprichtte en waaruit ik in 2017 werd uitgekocht. Daarna groeide ik door tot in het managementteam van KWF. Van buiten klopte alles: een appartement in Amsterdam, een goed salaris, ereklasse rugby.</p>
  <p>In 2021 stopte ik met fondsenwerving als hoofdberoep. Ik had carrière gemaakt in een rol die me was aangeboden, maar die mij niet diende. Ik wilde dichter bij mensen werken en hen helpen keuzes te maken die standhouden.</p>
  <p>In 2025 ging ik terug naar Zeeland om voor mijn oma te zorgen. Toen kwam de vraag terug die ik jaren had weggeduwd: waarvoor doe je het? Ik schoolde me om tot financieel levensplanner.</p>
- <p>Vandaag help ik mensen hun leven plannen, meestal samen met hun partner. Ik schrijf mijn boek, ik maak de online cursus Jouw Financieel Levensplan en ik help twee dagen per week Het Zeeuwse Landschap. Ik woon in de Helmersbuurt in Amsterdam en heb een huisje op het Zeeuwse platteland. Mijn inkomen is niet beter dan vroeger. Mijn leven wel.</p>
+ <p>Vandaag help ik mensen hun leven plannen, meestal samen met hun partner. Ik schrijf mijn boek, ik maak de online cursus Jouw Financieel Levensplan en ik help twee dagen per week Het Zeeuwse Landschap. Ik woon in de Helmersbuurt in Amsterdam en bouw een huisje op het Zeeuwse platteland. Mijn inkomen is niet beter dan vroeger. Mijn leven wel.</p>
  </div>
  <div class="fotos">
   <figure class="pola"><img src="/img/coach-tovaal.webp" alt="Arko coacht zijn team in overhemd en stropdas" style="object-position:52% 40%"><figcaption>Coach bij Tovaal.</figcaption></figure>
@@ -519,7 +519,7 @@ P.sponsoring={lang:'nl',t:'Sponsoring (nog niet in menu)',h:`
 P.en={lang:'en',t:'Home (English)',bare:true,h:`
 <main class="thuis"><div class="kol stapel-l">
  <div class="kopfoto"><img class="rond" src="/img/vierkant.webp" alt="Arko Hoondert" width="112" height="112"><span class="nav">${taal('en','en')}</span></div>
- <div class="hallo"><h1>Hi, I'm Arko Hoondert.</h1> <p class="lead">I'm a financial life planner, played rugby for the Netherlands and love board games. I live in the Helmersbuurt in Amsterdam and have a cottage in the Zeeland countryside.</p></div>
+ <div class="hallo"><h1>Hi, I'm Arko Hoondert.</h1> <p class="lead">I'm a financial life planner, played rugby for the Netherlands and love board games. I live in the Helmersbuurt in Amsterdam and am building a cottage in the Zeeland countryside.</p></div>
  ${nav('en','en',1)}
 </div></main>`};
 
@@ -543,7 +543,7 @@ P['en-about']={lang:'en',t:'About',h:`
  <h2>The 2-minute version</h2>
  <div class="essay">
  <p>From 2005 to 2011 I played for the Dutch national rugby team. I had plenty of talent but no plan. Then I spent ten years in fundraising: first at KiKa, a children’s cancer charity, then at my own consultancy, and finally on the management team of KWF, the Dutch Cancer Society. In 2021 I left. I wanted to work more closely with people and help them make choices that last.</p>
- <p>Today I help people plan their lives, usually couples. I’m writing a book, and I help out Het Zeeuwse Landschap, a nature conservation charity in Zeeland, two days a week. I have been in a relationship with an expat since 2015, so I have seen up close what it takes to build a life in a country that isn’t your own. I live in the Helmersbuurt in Amsterdam and have a cottage in the Zeeland countryside.</p>
+ <p>Today I help people plan their lives, usually couples. I’m writing a book, and I help out Het Zeeuwse Landschap, a nature conservation charity in Zeeland, two days a week. I have been in a relationship with an expat since 2015, so I have seen up close what it takes to build a life in a country that isn’t your own. I live in the Helmersbuurt in Amsterdam and am building a cottage in the Zeeland countryside.</p>
  </div>
  <div class="fotos">
   <figure class="pola"><img src="/img/coach-tovaal.webp" alt="Arko coaching his team in a shirt and tie" style="object-position:52% 40%"><figcaption>Coaching at Tovaal.</figcaption></figure>
