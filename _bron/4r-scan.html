@@ -18,6 +18,9 @@
 .scan-poorten { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 8px 0 36px; }
 .scan-poorten div { border-top: 3px solid var(--polder); padding-top: 10px; font-size: 16px; line-height: 1.4; }
 .scan-poorten b { display: block; color: var(--polder); font-size: 18px; }
+.scan-krijgt { border-top: 1px solid var(--lijn); border-bottom: 1px solid var(--lijn); padding: 22px 0; margin: 0 0 22px; }
+.scan-krijgt ul { margin: 0 0 14px; padding-left: 22px; }
+.scan-krijgt li { margin: 0 0 6px; }
 .scan-lijst { list-style: none; margin: 0; padding: 0; counter-reset: st; }
 .scan-lijst li { counter-increment: st; border-top: 1px solid var(--lijn); padding: 18px 0; }
 .scan-lijst li:last-child { border-bottom: 1px solid var(--lijn); }
@@ -65,37 +68,48 @@
   <div class="wrap smal">
     <div class="scan-held">
     <div class="kop">
-      <p class="kicker">De 4R-scan</p>
-      <h1 id="h-scan">Houden jouw keuzes stand?</h1>
-      <p class="rust">In drie minuten zie je welke van de vier poorten bij jou het eerst gaat wiebelen als het leven beweegt. Met de eerstvolgende stap, direct te doen.</p>
+      <p class="kicker">De 4R-scan · gratis · drie minuten</p>
+      <h1 id="h-scan">Waar begin je, vóór een grote keuze?</h1>
+      <p class="rust">Stoppen met werken, de kinderen helpen, het huis verkopen of juist blijven. Een keuze die op papier klopt, kan in het leven toch omvallen. Ik kijk daarom naar vier dingen. Met twaalf stellingen zie je welke van de vier bij jou als eerste aandacht vraagt.</p>
     </div>
     <img src="/img/r-4r-scan.webp" alt="De 4R-scan als doos op een houten tafel" width="600" height="800">
     </div>
+    <p class="kicker" style="margin:0 0 12px">De vier poorten waar elke grote keuze doorheen moet</p>
     <div class="scan-poorten" aria-label="De vier poorten">
-      <div><b>Richting</b>Waar leef je voor, en dient deze keuze dat?</div>
+      <div><b>Richting</b>Weet je waarvoor je het doet?</div>
       <div><b>Rust</b>Houdt het stand als het tegenzit?</div>
       <div><b>Ritme</b>Past het in wat je elke maand volhoudt?</div>
-      <div><b>Ruimte</b>Wat is genoeg, en wat mag er nu al?</div>
+      <div><b>Ruimte</b>Weet je wat genoeg is, en wat nu al mag?</div>
+    </div>
+    <div class="scan-krijgt">
+      <p class="kicker" style="margin:0 0 10px">Wat je krijgt</p>
+      <ul>
+        <li>Je stand op vier punten: wat staat, wat wiebelt en wat knelt.</li>
+        <li>Het ene punt waar je begint, met één stap die je deze week kunt doen.</li>
+        <li>Als je wilt een kort verslag per mail, met drie vragen en een oefening van twintig minuten.</li>
+      </ul>
+      <p class="klein" style="margin:0">Je vult geen bedragen in. Het is geen rekensom en geen advies.</p>
     </div>
     <p class="klein">Je ziet je uitkomst altijd, ook als je niets achterlaat. Vraag je het verslag aan, dan bewaar ik alleen je e-mailadres en de poort waar je begint. Je antwoorden blijven in je browser.</p>
 
     <form id="scan" novalidate style="margin-top:28px">
       <div class="scan-voortgang" aria-live="polite"><span id="scan-teller">0 van 13 beantwoord</span><div class="balk-in"><i id="scan-balk"></i></div></div>
-      <h2 style="font-size:22px;margin:24px 0 6px">Twaalf stellingen</h2>
-      <p class="klein" style="margin:0 0 12px">Kies wat het meest klopt. Twijfel je, kies dan deels.</p>
-      <ol class="scan-lijst" id="scan-lijst"></ol>
-      <h2 style="font-size:22px;margin:40px 0 6px">Nog één vraag</h2>
+      <h2 style="font-size:22px;margin:24px 0 6px">Eerst één vraag</h2>
       <fieldset style="border:0;padding:0;margin:0">
-        <legend style="font-size:18px;color:var(--polder-800)">Wat zou jou op dit moment het meeste opleveren?</legend>
+        <legend style="font-size:18px;color:var(--polder-800)">Welke keuze speelt er bij jou?</legend>
         <div class="scan-kies">
-          <label><input type="radio" name="wens" value="stoppen">Weten wanneer ik kan stoppen, of minder kan gaan werken.</label>
-          <label><input type="radio" name="wens" value="genoeg">Weten wat genoeg is, in een bedrag en een jaartal.</label>
-          <label><input type="radio" name="wens" value="kinderen">Mijn kinderen of naasten kunnen helpen zonder mezelf tekort te doen.</label>
-          <label><input type="radio" name="wens" value="geregeld">Weten dat het geregeld is als er iets met mij gebeurt.</label>
-          <label><input type="radio" name="wens" value="partner">Rust in het gesprek hierover met mijn partner.</label>
-          <label><input type="radio" name="wens" value="besluit">Duidelijkheid bij een groot besluit dat financieel zwaar weegt.</label>
+          <label><input type="radio" name="wens" value="stoppen">Stoppen met werken, of minder gaan werken.</label>
+          <label><input type="radio" name="wens" value="kinderen">Mijn kinderen of naasten helpen zonder mezelf tekort te doen.</label>
+          <label><input type="radio" name="wens" value="besluit">Een groot besluit dat financieel zwaar weegt, zoals het huis.</label>
+          <label><input type="radio" name="wens" value="geregeld">Regelen wat er gebeurt als er iets met mij gebeurt.</label>
+          <label><input type="radio" name="wens" value="genoeg">Bepalen wat genoeg is, in een bedrag en een jaartal.</label>
+          <label><input type="radio" name="wens" value="partner">Het hierover eens worden met mijn partner.</label>
+          <label><input type="radio" name="wens" value="open">Nog niets bepaalds. Ik wil weten hoe ik ervoor sta.</label>
         </div>
       </fieldset>
+      <h2 style="font-size:22px;margin:40px 0 6px">Twaalf stellingen</h2>
+      <p class="klein" style="margin:0 0 12px">Kies wat het meest klopt. Twijfel je, kies dan deels.</p>
+      <ol class="scan-lijst" id="scan-lijst"></ol>
       <p id="scan-melding" class="klein" role="alert" style="margin:20px 0 0;color:var(--polder)"></p>
       <p style="margin-top:20px"><button class="knop vol" type="submit">Toon mijn uitkomst</button></p>
     </form>
@@ -103,7 +117,7 @@
     <div id="scan-tussen" class="scan-tussen" hidden tabindex="-1" aria-labelledby="h-tussen">
       <p class="kicker">Bijna klaar</p>
       <h2 id="h-tussen" style="font-size:clamp(28px,4vw,40px);line-height:1.1;margin:12px 0 0">Je uitkomst staat klaar</h2>
-      <p style="margin:14px 0 0">Je ziet zo bij welke poort je begint en wat je eerste stap is. Wil je er ook mee aan de slag? Dan stuur ik je het verslag bij jouw poort: wat je uitkomst betekent, drie vragen om verder te komen en één oefening van twintig minuten.</p>
+      <p style="margin:14px 0 0">Je ziet zo waar je begint en wat je eerste stap is. Wil je er ook mee aan de slag? Dan stuur ik je het verslag bij jouw poort: wat je uitkomst betekent, drie vragen om verder te komen en één oefening van twintig minuten.</p>
       <form class="aanmeld" id="scan-verslag" novalidate style="margin-top:20px">
         <label for="mail-4r">Je e-mailadres</label>
         <div class="rij"><input id="mail-4r" name="email_address" type="email" autocomplete="email" placeholder="naam@voorbeeld.nl"></div>
@@ -121,7 +135,8 @@
     <div id="scan-uitkomst" class="scan-uitkomst" hidden tabindex="-1" aria-labelledby="h-uit">
       <p class="kicker">Jouw uitkomst</p>
       <p id="scan-verstuurd" class="klein" aria-live="polite" style="margin:8px 0 0" hidden></p>
-      <h2 id="h-uit" style="font-size:clamp(28px,4vw,40px);line-height:1.1;margin:12px 0 0"></h2>
+      <p id="scan-keuze" style="margin:12px 0 0"></p>
+      <h2 id="h-uit" style="font-size:clamp(28px,4vw,40px);line-height:1.1;margin:10px 0 0"></h2>
       <div class="scan-meters" id="scan-meters"></div>
       <p style="font-weight:600;color:var(--polder);margin:0">Je eerstvolgende stap</p>
       <div class="scan-stap"><p id="scan-stap"></p></div>
@@ -145,10 +160,10 @@
 <script>
 (function () {
   var P = [
-    { naam: 'Richting', vraag: 'waar leef je voor, en dient deze keuze dat?', stap: 'Zet een uur in je agenda en beantwoord drie vragen. Hoe zou je leven eruitzien als geld geen beperking was? Wat zou je doen als je nog vijf jaar had? Wat zou je missen als je nog één dag had? Wat overblijft, zet je in vier zinnen: zo wil ik leven, dit moet mijn geld daarvoor doen, dit mag het kosten, dit is de eerste stap.' },
+    { naam: 'Richting', vraag: 'weet je waarvoor je het doet?', stap: 'Zet een uur in je agenda en beantwoord drie vragen. Hoe zou je leven eruitzien als geld geen beperking was? Wat zou je doen als je nog vijf jaar had? Wat zou je missen als je nog één dag had? Wat overblijft, zet je in vier zinnen: zo wil ik leven, dit moet mijn geld daarvoor doen, dit mag het kosten, dit is de eerste stap.' },
     { naam: 'Rust', vraag: 'houdt het stand als het tegenzit?', stap: 'Leg je belangrijkste keuze langs de drie levens: lang, kort en rot. Per leven drie vragen: wat verandert er, wat vangt dat nu op, en wat weet ik niet? De derde vraag is het werk.' },
     { naam: 'Ritme', vraag: 'past het in wat je elke maand volhoudt?', stap: 'Zet één automatische overboeking aan op de dag na je salaris of opname, en plan een vast half uur per week voor je geldzaken. Klein bedrag, vaste tijd.' },
-    { naam: 'Ruimte', vraag: 'wat is genoeg, en wat mag er nu al?', stap: 'Schrijf op wat genoeg is, in een bedrag en een jaartal. Kies daarna één ding dat nu al mag, en zet er een datum bij.' }
+    { naam: 'Ruimte', vraag: 'weet je wat genoeg is, en wat nu al mag?', stap: 'Schrijf op wat genoeg is, in een bedrag en een jaartal. Kies daarna één ding dat nu al mag, en zet er een datum bij.' }
   ];
   // Twaalf stellingen met de poort (0 tot 3), drie per poort. Getoond in gemengde volgorde.
   // Vervallen sinds de proef van januari 2027 (één per poort): het bedrag dat genoeg is (richting),
@@ -208,7 +223,18 @@
     for (var k = 1; k < 4; k++) if (score[k] < score[laagst]) laagst = k;
     var totaal = score[0] + score[1] + score[2] + score[3];
     var p = P[laagst];
-    document.getElementById('h-uit').textContent = 'Je begint bij ' + p.naam + ': ' + p.vraag;
+    // De keuze uit de eerste vraag komt terug boven de uitkomst. De meting zelf verandert er niet door.
+    var KEUZE = {
+      stoppen: 'Je denkt na over stoppen of minder werken.',
+      kinderen: 'Je denkt na over het helpen van je kinderen of naasten.',
+      besluit: 'Je staat voor een groot besluit dat financieel zwaar weegt.',
+      geregeld: 'Je wilt regelen wat er gebeurt als er iets met jou gebeurt.',
+      genoeg: 'Je wilt bepalen wat genoeg is.',
+      partner: 'Je wilt het hierover eens worden met je partner.'
+    };
+    var gekozen = KEUZE[waarde('wens')];
+    document.getElementById('scan-keuze').textContent = (gekozen ? gekozen + ' Van de vier dingen die daarvoor moeten kloppen' : 'Van de vier dingen die voor een grote keuze moeten kloppen') + ', vraagt dit bij jou als eerste aandacht:';
+    document.getElementById('h-uit').textContent = p.naam + ': ' + p.vraag;
     document.getElementById('scan-meters').innerHTML = P.map(function (q, i) {
       return '<div class="scan-meter' + (i === laagst ? ' laagst' : '') + '"><b>' + q.naam + '</b><div class="m" role="img" aria-label="' + q.naam + ': ' + score[i] + ' van ' + MAX + '"><i style="width:' + (score[i] / MAX * 100) + '%"></i></div><span>' + score[i] + ' van ' + MAX + ' · ' + stand(score[i]) + '</span></div>';
     }).join('');
