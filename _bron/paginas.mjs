@@ -96,7 +96,7 @@ const P={};
 P.home={lang:'nl',t:'Home',bare:true,h:`
 <main class="thuis"><div class="kol stapel-l">
  <div class="kopfoto"><img class="rond" src="/img/vierkant.webp" alt="Arko Hoondert" width="112" height="112"><span class="nav">${taal('nl','home')}</span></div>
- <div class="hallo"><h1>Hoi, ik ben Arko Hoondert.</h1> <p class="lead">Ik ben financieel levensplanner, speelde rugby voor Nederland en ben dol op spelletjes. Ik woon in de Helmersbuurt in Amsterdam en heb een huisje op het Zeeuwse platteland.</p></div>
+ <div class="hallo"><h1>Hoi, ik ben Arko Hoondert.</h1> <p class="lead">Ik ben financieel levensplanner, speelde rugby voor Nederland en ben dol op spelletjes. Ik woon in de Helmersbuurt in Amsterdam en bouw een huisje op het Zeeuwse platteland.</p></div>
  ${nav('nl','home',1)}
 </div></main>`};
 
@@ -510,7 +510,7 @@ P.sponsoring={lang:'nl',t:'Sponsoring (nog niet in menu)',h:`
 P.en={lang:'en',t:'Home (English)',bare:true,h:`
 <main class="thuis"><div class="kol stapel-l">
  <div class="kopfoto"><img class="rond" src="/img/vierkant.webp" alt="Arko Hoondert" width="112" height="112"><span class="nav">${taal('en','en')}</span></div>
- <div class="hallo"><h1>Hi, I'm Arko Hoondert.</h1> <p class="lead">I'm a financial life planner, played rugby for the Netherlands and love board games. I live in the Helmersbuurt in Amsterdam and have a cottage in the Zeeland countryside.</p></div>
+ <div class="hallo"><h1>Hi, I'm Arko Hoondert.</h1> <p class="lead">I'm a financial life planner, played rugby for the Netherlands and love board games. I live in the Helmersbuurt in Amsterdam and am building a cottage in the Zeeland countryside.</p></div>
  ${nav('en','en',1)}
 </div></main>`};
 
