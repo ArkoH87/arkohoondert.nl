@@ -7,6 +7,12 @@ export const KIT={nieuws:10201840,wachtlijst:10233835,drieLevensvragen:10239348,
  alsIkErNietMeerBen:10349505,stoppen:10349475,nalaten:10349482,kindHelpen:10349486,scan:10349493};
 // Kit-tags die een formulier meestuurt (tags[]): het vrijwillige vakje voor de nieuwsbrief en de poort uit de 4R-scan.
 export const TAG={nieuwsbrief:25950077,poort:[26466285,26466286,26466287,26466288]};
+// Verslag op maat (18 dec 2026): de scan stuurt ook het onderwerp (de eerste vraag) en één pijnpunt mee:
+// de stelling in de startpoort met het laagste antwoord. De volgorde van pijn volgt de stellingen in _bron/4r-scan.html.
+// SCAN_OP_MAAT=false: alleen met ?proef=1 achter het adres (voor de proef van Arko). true: voor iedereen.
+export const SCAN_OP_MAAT=false;
+export const TAG_SCAN={onderwerp:{stoppen:27548619,kinderen:27548620,besluit:27548621,geregeld:27548622,genoeg:27548623,partner:27548624,open:27548625},
+  pijn:[27548626,27548627,27548628,27548629,27548630,27548631,27548632,27548633,27548634,27548635,27548636,27548637]};
 // Besluit Arko, 18 december 2026: drie gratis hulpmiddelen testen in plaats van zes (Als ik er niet meer ben,
 // Wanneer kan ik stoppen? en de 4R-scan). De andere zijn geparkeerd, niet verwijderd.
 // GEPARKEERD = niet op /resources/, noindex en niet in de sitemap, niet als aanbod in het welkom of na de scan.

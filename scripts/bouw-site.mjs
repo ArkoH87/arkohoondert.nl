@@ -14,7 +14,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, rmSync
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { maak, KIT, TAG, WELKOM, GEPARKEERD } from '../_bron/paginas.mjs';
+import { maak, KIT, TAG, TAG_SCAN, SCAN_OP_MAAT, WELKOM, GEPARKEERD } from '../_bron/paginas.mjs';
 // Geparkeerd hulpmiddel (zie GEPARKEERD in _bron/paginas.mjs): de pagina blijft werken, maar krijgt noindex en staat niet in de sitemap.
 const geparkeerd = (d) => GEPARKEERD.some((k) => KIT[k] && d.form === KIT[k]);
 import { DOWNLOADS } from '../_bron/downloads.mjs';
@@ -395,7 +395,7 @@ function bouw() {
   // {{KIT_SCAN}} = formulier voor het verslag (0 = bestaat nog niet, de knop staat dan uit), {{KAN}} = downloadpagina's die aan staan.
   const scan = readFileSync(join(ROOT, '_bron', '4r-scan.html'), 'utf8')
     .replaceAll('{{KIT_SCAN}}', String(KIT.scan || 0)).replaceAll('{{TAG_NIEUWSBRIEF}}', String(TAG.nieuwsbrief))
-    .replaceAll('{{TAG_POORT}}', JSON.stringify(TAG.poort)).replaceAll('{{KAN}}', JSON.stringify(DOWNLOADS.filter((d) => d.form && !geparkeerd(d)).map((d) => d.pad)));
+    .replaceAll('{{TAG_POORT}}', JSON.stringify(TAG.poort)).replaceAll('{{TAG_SCAN}}', JSON.stringify(TAG_SCAN)).replaceAll('{{SCAN_OP_MAAT}}', String(SCAN_OP_MAAT === true)).replaceAll('{{KAN}}', JSON.stringify(DOWNLOADS.filter((d) => d.form && !geparkeerd(d)).map((d) => d.pad)));
   if (!KIT.scan) CONCEPT.push('/4r-scan/ (verslag per mail)');
   schrijf('/4r-scan/index.html', kopHtml({ lang: 'nl', titel: 'De 4R-scan: waar begin je, vóór een grote keuze? · Arko Hoondert',
     beschrijving: 'Twaalf stellingen, drie minuten. Je ziet welk van vier dingen bij jou als eerste aandacht vraagt voor een grote keuze, en wat je deze week kunt doen. Je vult geen bedragen in.',
