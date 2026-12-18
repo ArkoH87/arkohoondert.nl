@@ -226,7 +226,7 @@ export const WELKOMPAGINA = {
     <li><a href="/essays/aangeboden/">Aangeboden</a></li>
     <li><a href="/essays/minder-ballen/">Minder ballen</a></li>
    </ul>
-   <p><a class="pijl" href="/4r-scan/">Of doe de 4R-scan, vijf minuten →</a></p>
+   <p><a class="pijl" href="/4r-scan/">Of doe de 4R-scan: in drie minuten zie je waar je begint →</a></p>
    <p><a class="pijl" href="/">Terug naar home →</a></p>
   </section>
   <p class="klein" id="w-klein" hidden>Overslaan mag. Je antwoorden bewaar ik bij je inschrijving. Ik gebruik ze om te kiezen waarover ik schrijf en welk hulpmiddel ik je laat zien. <a href="/privacy/">Lees de privacyverklaring</a>.</p>

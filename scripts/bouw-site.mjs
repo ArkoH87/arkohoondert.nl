@@ -397,8 +397,8 @@ function bouw() {
     .replaceAll('{{KIT_SCAN}}', String(KIT.scan || 0)).replaceAll('{{TAG_NIEUWSBRIEF}}', String(TAG.nieuwsbrief))
     .replaceAll('{{TAG_POORT}}', JSON.stringify(TAG.poort)).replaceAll('{{KAN}}', JSON.stringify(DOWNLOADS.filter((d) => d.form && !geparkeerd(d)).map((d) => d.pad)));
   if (!KIT.scan) CONCEPT.push('/4r-scan/ (verslag per mail)');
-  schrijf('/4r-scan/index.html', kopHtml({ lang: 'nl', titel: 'De 4R-scan: houden jouw keuzes stand? · Arko Hoondert',
-    beschrijving: 'In drie minuten zie je welke van de vier poorten bij jou het eerst gaat wiebelen: richting, rust, ritme of ruimte. Je antwoorden blijven in je browser.',
+  schrijf('/4r-scan/index.html', kopHtml({ lang: 'nl', titel: 'De 4R-scan: waar begin je, vóór een grote keuze? · Arko Hoondert',
+    beschrijving: 'Twaalf stellingen, drie minuten. Je ziet welk van vier dingen bij jou als eerste aandacht vraagt voor een grote keuze, en wat je deze week kunt doen. Je vult geen bedragen in.',
     pad: '/4r-scan/', og: { src: '/img/og/4r-scan.jpg', alt: 'De 4R-scan als doos op een houten tafel' } })
     + S.kop('nl', 'resources') + `<main id="inhoud">${scan}</main>` + S.voet('nl') + staart());
   BRONNEN.push(['/4r-scan/', null]);
