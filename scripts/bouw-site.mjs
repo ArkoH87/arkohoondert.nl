@@ -5,7 +5,7 @@
 //   _bron/paginas.mjs          teksten en opmaak van alle pagina's (uit het klikbare voorbeeld)
 //   _bron/stijl.css            opmaak, wordt /stijl.css
 //   _bron/site.js              keuzehulp en zoeken in essays, wordt /site.js
-//   _bron/essays.json          onderwerp en Engelse titel per essay
+//   _bron/essays.json          onderwerp (een van de zes) en Engelse titel per essay
 //   _bron/downloads.mjs        de downloadpagina's van resources
 //   _bron/doorverwijzingen.mjs oude adressen en waar ze nu naartoe gaan
 //   waarvoor-doe-je-het/_edities/*.md   de essays (bron uit Kit, zie haal-uit-kit.mjs)
@@ -85,6 +85,9 @@ const ESSAYS = edities.map((e) => {
 
 const S = maak({ ESSAYS });
 const { P } = S;
+// Onderwerp van een essay (essays.json) naar het adresdeel van de filter, bv. Genoeg -> genoeg.
+const ONDERWERP_ID = (o) => (S.ONDERWERP[o] ? S.ONDERWERP[o].id : '');
+const zonderOnderwerp = ESSAYS.filter((e) => !ONDERWERP_ID(e[3])).map((e) => e[4]);
 
 // ---------- adressen ----------
 const PAD = {
@@ -211,7 +214,7 @@ function essayLijst(lang) {
   return ESSAYS.map(([t, d, o, r, slug, te, oe]) => {
     const link = en ? `<a href="${S.GT(slug)}" target="_blank" rel="noopener">${esc(te)}</a>` : `<a href="/essays/${slug}/">${esc(t)}</a>`;
     const zoek = (en ? `${te} ${oe}` : `${t} ${o}`).toLowerCase();
-    return `<li data-o="${esc(r)}" data-z="${esc(zoek)}"><h3>${link}</h3><time datetime="${d}">${en ? datumEN(d) : datumNL(d)}</time><p>${esc(en ? oe : o)}</p></li>`;
+    return `<li data-o="${ONDERWERP_ID(r)}" data-z="${esc(zoek)}"><h3>${link}</h3><time datetime="${d}">${en ? datumEN(d) : datumNL(d)}</time><p>${esc(en ? oe : o)}</p></li>`;
   }).join('\n');
 }
 
@@ -239,6 +242,10 @@ function bouwVast(k) {
 }
 
 // ---------- essaypagina's ----------
+function onderwerpLink(slug) {
+  const o = (META[slug] || {}).onderwerp; const id = ONDERWERP_ID(o);
+  return id ? ` · <a href="/essays/?onderwerp=${id}">${esc(o)}</a>` : '';
+}
 function essayPagina(e, i) {
   const vorige = edities[i + 1], volgende = edities[i - 1];
   const dek = (META[e.slug] && META[e.slug].dek) || e.ondertitel || e.beschrijving || '';
@@ -246,7 +253,7 @@ function essayPagina(e, i) {
   const inhoud = `
 <article class="sec"><div class="kol">
  <a class="terug" href="/essays/">← Alle essays</a>
- <div class="c stapel" style="margin-top:40px"><h1>${esc(e.titel)}</h1>${dek ? `<p class="dek">${esc(dek)}</p>` : ''}<p class="meta">#${e.nummer} · <time datetime="${e.datum}">${datumNL(e.datum)}</time> · ${leestijd(e.body)} minuten lezen</p></div>
+ <div class="c stapel" style="margin-top:40px"><h1>${esc(e.titel)}</h1>${dek ? `<p class="dek">${esc(dek)}</p>` : ''}<p class="meta">#${e.nummer} · <time datetime="${e.datum}">${datumNL(e.datum)}</time> · ${leestijd(e.body)} minuten lezen${onderwerpLink(e.slug)}</p></div>
  <hr class="kort">
  <div class="essay">
  ${markdownNaarHtml(e.body)}
@@ -414,6 +421,7 @@ function bouw() {
     return `  <url><loc>${SITE}${pad}</loc><lastmod>${e ? e.datum : vandaag}</lastmod></url>`;
   });
   writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
+  if (zonderOnderwerp.length) console.warn(`Let op, essay zonder onderwerp (zet het in _bron/essays.json; staat nu alleen onder Alle onderwerpen):\n  ${zonderOnderwerp.join('\n  ')}`);
   if (CONCEPT.length) console.warn(`Let op, nog geen Kit-formulier (formulier staat uit, pagina niet in de sitemap):\n  ${CONCEPT.join('\n  ')}`);
   console.log(`Gebouwd: ${GEBOUWD.length} pagina's, ${edities.length} essays, ${DOWNLOADS.length} downloads, ${LOSSE.length} losse pagina's, ${DOOR.length + edities.length + 2} doorverwijzingen.`);
 }

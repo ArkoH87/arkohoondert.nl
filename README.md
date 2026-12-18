@@ -17,7 +17,7 @@ Het script leest de bronnen in `_bron/` en de essays in `waarvoor-doe-je-het/_ed
 | `_bron/paginas.mjs` | Teksten en opmaak van alle vaste pagina's (NL en EN), menu, voet, formulieren, FAQ, voorwaarden en privacy |
 | `_bron/stijl.css` | Opmaak, inclusief printopmaak voor de pdf's van voorwaarden en privacy |
 | `_bron/site.js` | Zoeken en bladeren in essays, prijshulp op Levensplanning |
-| `_bron/essays.json` | Per essay: onderwerp (Richting, Rust, Ritme, Ruimte), korte omschrijving en Engelse titel |
+| `_bron/essays.json` | Per essay: onderwerp (een van de zes: Waarvoor, Zekerheid, Gewoonte, Genoeg, Samen, Uitstel), korte omschrijving en Engelse titel |
 | `_bron/downloads.mjs` | De gratis downloads onder /resources/ en /en/guide/ |
 | `_bron/losse.mjs` | Pagina's waar Kit naartoe stuurt (bedankt, bevestigd, check je inbox, downloadpagina's) |
 | `_bron/doorverwijzingen.mjs` | Oude adressen die doorsturen naar de nieuwe |
@@ -38,6 +38,21 @@ Het script leest de bronnen in `_bron/` en de essays in `waarvoor-doe-je-het/_ed
 | `/voorwaarden/`, `/privacy/` | |
 
 Oude adressen (`/werkwijze/`, `/levensplan/`, `/hetgesprek/`, `/kennismaken/`, `/zeeland/`, `/nieuwsbrief/`, `/gratis/...`, `/waarvoor-doe-je-het/...`) sturen door naar de nieuwe. Korte adressen voor posts (`/als-ik-er-niet-meer-ben/`, `/wanneer-kan-ik-stoppen/`, `/wat-wil-ik-nalaten/`, `/je-kind-helpen/`, `/de-drie-levensvragen/`) sturen door naar de pagina onder `/resources/`; het zoekdeel van het adres (utm) gaat mee.
+
+## Onderwerpen van de essays
+
+Elk essay heeft één onderwerp (besluit Arko, 18 december 2026). De zes woorden, hun spanning en de Engelse vertaling staan in `ONDERWERP` in `_bron/paginas.mjs`; het onderwerp per essay staat in `_bron/essays.json`.
+
+| Onderwerp | Spanning | Onder het model | Adres |
+| --- | --- | --- | --- |
+| Waarvoor | druk zijn of weten waarvoor | Richting | `/essays/?onderwerp=waarvoor` |
+| Zekerheid | veilig of vrij | Rust | `/essays/?onderwerp=zekerheid` |
+| Gewoonte | willen of doen | Ritme | `/essays/?onderwerp=gewoonte` |
+| Genoeg | meer of genoeg | Ruimte | `/essays/?onderwerp=genoeg` |
+| Samen | ik of wij | Regie | `/essays/?onderwerp=samen` |
+| Uitstel | nu of later | dwars door alle vier | `/essays/?onderwerp=uitstel` |
+
+De keuzelijst op `/essays/` en `/en/essays/` filtert, toont de spanning eronder en zet het onderwerp in het adres, zodat je naar één onderwerp kunt linken. Op elke essaypagina staat het onderwerp als link onder de titel. Een nieuw essay zonder onderwerp staat alleen onder Alle onderwerpen; de bouw meldt het. Stoppen of minderen is bewust geen onderwerp: die vraag staat in titels, ondertitels en zoektekst.
 
 ## Essays uit Kit
 

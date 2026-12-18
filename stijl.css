@@ -118,6 +118,7 @@ form.rij-in{display:block;margin-top:26px}
 form.rij-in .veld{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
 form.rij-in input{flex:1 1 240px}
 .zoekrij{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:56px;margin-top:56px}
+.spanning{margin-top:14px;min-height:1.5em;font:italic 400 17px/1.5 var(--rd);color:var(--muted);text-align:right}
 .zoekrij .lab{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 select.zoek{width:100%;height:56px;padding:0 28px 0 8px;border:0;border-bottom:1px solid var(--rule);border-radius:0;font:400 19px var(--ui);color:var(--ink);appearance:none;-webkit-appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23171714' stroke-width='1.3'/%3E%3C/svg%3E") no-repeat right 4px center;cursor:pointer}
 .lijst h3{font-size:clamp(22px,2.4vw,26px);line-height:1.3;font-weight:400}
@@ -126,7 +127,7 @@ select.zoek{width:100%;height:56px;padding:0 28px 0 8px;border:0;border-bottom:1
 .bladen a{color:var(--ink)}
 .vertaal{max-width:560px;margin-top:10px}
 #lijst{margin-top:44px}
-@media(max-width:600px){.zoekrij{grid-template-columns:1fr;gap:8px}.lijst li{grid-template-columns:1fr}.lijst time{grid-column:1;grid-row:auto}}
+@media(max-width:600px){.zoekrij{grid-template-columns:1fr;gap:8px}.spanning{text-align:left}.lijst li{grid-template-columns:1fr}.lijst time{grid-column:1;grid-row:auto}}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
 .filters button{font:400 13px var(--ui);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:transparent;border:1px solid var(--rule);border-radius:30px;padding:8px 14px;min-height:40px;cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
