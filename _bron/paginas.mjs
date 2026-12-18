@@ -50,7 +50,15 @@ const mail=(id,knop,lang='nl',form=KIT.nieuws)=>`<form class="mail" action="http
 const vrij=lang=>`<p class="klein">${lang=='nl'?'Gratis. Afmelden kan altijd.':'Free. Unsubscribe any time.'}</p>`;
 
 const ESSAYS=ctx.ESSAYS;
-const ONDERWERP={Richting:'Reason',Rust:'Resilience',Ritme:'Rhythm',Ruimte:'Room'};
+// Zes onderwerpen voor de essays (besluit Arko 18 dec 2026). Per onderwerp: adres, Engels woord, de spanning in NL en EN, de R eronder.
+const ONDERWERP={
+ Waarvoor:{id:'waarvoor',en:'Purpose',nl_s:'Druk zijn of weten waarvoor.',en_s:'Being busy, or knowing what for.',r:'Richting'},
+ Zekerheid:{id:'zekerheid',en:'Security',nl_s:'Veilig of vrij.',en_s:'Safe, or free.',r:'Rust'},
+ Gewoonte:{id:'gewoonte',en:'Habit',nl_s:'Willen of doen.',en_s:'Wanting, or doing.',r:'Ritme'},
+ Genoeg:{id:'genoeg',en:'Enough',nl_s:'Meer of genoeg.',en_s:'More, or enough.',r:'Ruimte'},
+ Samen:{id:'samen',en:'Together',nl_s:'Ik of wij.',en_s:'Me, or us.',r:'Regie'},
+ Uitstel:{id:'uitstel',en:'Delay',nl_s:'Nu of later.',en_s:'Now, or later.',r:''},
+};
 const GT=slug=>`https://arkohoondert-nl.translate.goog/essays/${slug}/?_x_tr_sl=nl&_x_tr_tl=en&_x_tr_hl=en`;
 const MONTH=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const VERTAAL=`<p class="klein vertaal">The newsletter arrives in Dutch. Most email apps can translate it for you. In Gmail, click Translate at the top of the email. In Outlook, choose Translate message. On an iPhone or Mac, select the text and tap Translate.</p>`;
@@ -63,8 +71,9 @@ const lijstkop=lang=>{const nl=lang=='nl';return `<div class="essaykop stapel">
  </div>
  <div class="zoekrij" role="search">
   <div><label class="lab" for="zoek">${nl?'Zoek in de essays':'Search essays'}</label><input class="zoek" id="zoek" type="search" placeholder="${nl?'Zoek in de essays':'Search essays'}"></div>
-  <div><label class="lab" for="onderwerp">${nl?'Kies een onderwerp':'Filter by topic'}</label><select class="zoek" id="onderwerp"><option value="">${nl?'Alle onderwerpen':'All topics'}</option>${Object.keys(ONDERWERP).map(o=>`<option value="${o}">${nl?o:ONDERWERP[o]}</option>`).join('')}</select></div>
+  <div><label class="lab" for="onderwerp">${nl?'Kies een onderwerp':'Filter by topic'}</label><select class="zoek" id="onderwerp"><option value="">${nl?'Alle onderwerpen':'All topics'}</option>${Object.entries(ONDERWERP).map(([o,v])=>`<option value="${v.id}" data-s="${nl?v.nl_s:v.en_s}">${nl?o:v.en}</option>`).join('')}</select></div>
  </div>
+ <p class="spanning" id="spanning" aria-live="polite"></p>
  <ul class="lijst" id="lijst" data-lang="${lang}"></ul>
  <nav class="bladen" id="bladen" aria-label="${nl?'Pagina’s met essays':'Essay archive pages'}"></nav>
  <p><a class="terug" href="#${nl?'home':'en'}">← Home</a></p>`};

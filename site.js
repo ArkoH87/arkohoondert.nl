@@ -19,9 +19,18 @@
       b.innerHTML = n < 2 ? '' : `${blad > 0 ? `<a href="#lijst" data-b="${blad - 1}">${en ? '← Newer essays' : '← Nieuwere essays'}</a>` : '<span></span>'}<span>${en ? `Page ${blad + 1} of ${n}` : `Pagina ${blad + 1} van ${n}`}</span>${blad < n - 1 ? `<a href="#lijst" data-b="${blad + 1}">${en ? 'Older essays →' : 'Oudere essays →'}</a>` : '<span></span>'}`;
     };
     document.getElementById('zoek').addEventListener('input', (e) => { q = e.target.value; blad = 0; teken(); });
-    document.getElementById('onderwerp').addEventListener('change', (e) => { r = e.target.value; blad = 0; teken(); });
+    // Onderwerp kiezen: lijst filteren, de spanning eronder tonen en het adres bijwerken (?onderwerp=genoeg), zodat je ernaar kunt linken.
+    const kies = document.getElementById('onderwerp'), sp = document.getElementById('spanning');
+    const zet = (waarde, adres) => {
+      const opt = [...kies.options].find((o) => o.value === waarde) || kies.options[0];
+      kies.value = opt.value; r = opt.value; blad = 0;
+      if (sp) sp.textContent = opt.dataset.s || '';
+      if (adres) { const u = new URL(location.href); if (r) u.searchParams.set('onderwerp', r); else u.searchParams.delete('onderwerp'); history.replaceState(null, '', u); }
+      teken();
+    };
+    kies.addEventListener('change', (e) => zet(e.target.value, true));
+    zet(new URLSearchParams(location.search).get('onderwerp') || '', false);
     b.addEventListener('click', (e) => { const a = e.target.closest('a[data-b]'); if (!a) return; e.preventDefault(); blad = +a.dataset.b; teken(); l.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-    teken();
   }
 
   function hulp() {
