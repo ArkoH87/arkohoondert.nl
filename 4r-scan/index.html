@@ -122,7 +122,7 @@
       </ul>
       <p class="klein" style="margin:0">Je vult geen bedragen in. Het is geen rekensom en geen advies.</p>
     </div>
-    <p class="klein">Je ziet je uitkomst altijd, ook als je niets achterlaat. Vraag je het verslag aan, dan bewaar ik alleen je e-mailadres en de poort waar je begint. Je antwoorden blijven in je browser.</p>
+    <p class="klein" id="scan-belofte">Je ziet je uitkomst altijd, ook als je niets achterlaat. Vraag je het verslag aan, dan bewaar ik alleen je e-mailadres en de poort waar je begint. Je antwoorden blijven in je browser.</p>
 
     <form id="scan" novalidate style="margin-top:28px">
       <div class="scan-voortgang" aria-live="polite"><span id="scan-teller">0 van 13 beantwoord</span><div class="balk-in"><i id="scan-balk"></i></div></div>
@@ -153,7 +153,7 @@
       <form class="aanmeld" id="scan-verslag" novalidate style="margin-top:20px">
         <label for="mail-4r">Je e-mailadres</label>
         <div class="rij"><input id="mail-4r" name="email_address" type="email" autocomplete="email" placeholder="naam@voorbeeld.nl"></div>
-        <p class="hulp" style="margin:10px 0 0">Ik stuur het verslag naar dit adres. Ik stuur alleen mee bij welke poort je begint. Je antwoorden zelf blijven in je browser.</p>
+        <p class="hulp" id="scan-meesturen" style="margin:10px 0 0">Ik stuur het verslag naar dit adres. Ik stuur alleen mee bij welke poort je begint. Je antwoorden zelf blijven in je browser.</p>
         <label class="vinkje"><input type="checkbox" id="scan-nb">Ja, stuur me ook elke zaterdag Keuzes die standhouden, mijn wekelijkse essay. Afmelden kan onder elke mail, met één klik.</label>
         <p id="scan-verslag-melding" class="klein" role="alert" style="margin:12px 0 0;color:var(--polder)"></p>
         <div class="scan-ctas" style="margin-top:16px">
@@ -218,6 +218,13 @@
   var VOLGORDE = [3, 0, 9, 6, 1, 7, 10, 4, 2, 11, 8, 5];
   // Ingevuld door bouw-site.mjs: het Kit-formulier voor het verslag (0 = bestaat nog niet), de tags en de pagina's die aan staan.
   var KIT_SCAN = 10349493, TAG_NIEUWSBRIEF = 25950077, TAG_POORT = [26466285,26466286,26466287,26466288], KAN = ["/resources/de-drie-levensvragen/","/resources/als-ik-er-niet-meer-ben/","/resources/wanneer-kan-ik-stoppen/","/resources/geven-met-belastingvoordeel/","/en/guide/"];
+  // Verslag op maat: het onderwerp (de eerste vraag) en één pijnpunt gaan mee naar Kit, zodat het verslag daarop inspeelt.
+  // Staat de schakelaar uit, dan werkt dit alleen met ?proef=1 achter het adres. De tekst op de pagina zegt altijd wat er werkelijk meegaat.
+  var TAG_SCAN = {"onderwerp":{"stoppen":27548619,"kinderen":27548620,"besluit":27548621,"geregeld":27548622,"genoeg":27548623,"partner":27548624,"open":27548625},"pijn":[27548626,27548627,27548628,27548629,27548630,27548631,27548632,27548633,27548634,27548635,27548636,27548637]}, OP_MAAT = false || /[?&]proef=1(&|$)/.test(location.search);
+  if (OP_MAAT) {
+    document.getElementById('scan-belofte').textContent = 'Je ziet je uitkomst altijd, ook als je niets achterlaat. Vraag je het verslag aan, dan bewaar ik je e-mailadres, de keuze die bij je speelt, de poort waar je begint en de ene stelling waar je het laagst op antwoordde. Zo kan ik je verslag op jou afstemmen. Je andere antwoorden blijven in je browser.';
+    document.getElementById('scan-meesturen').textContent = 'Ik stuur het verslag naar dit adres. Ik stuur mee welke keuze bij je speelt, bij welke poort je begint en op welke ene stelling je het laagst antwoordde. Je andere antwoorden blijven in je browser.';
+  }
   var lijst = document.getElementById('scan-lijst');
   VOLGORDE.forEach(function (i) {
     var li = document.createElement('li');
@@ -238,7 +245,7 @@
   }
   form.addEventListener('change', teller);
   function stand(p) { return p >= 5 ? 'staat' : (p >= 3 ? 'wiebelt' : 'knelt'); }
-  var tekst = '', laagst = 0;
+  var tekst = '', laagst = 0, pijn = -1;
   var tussen = document.getElementById('scan-tussen'), uit = document.getElementById('scan-uitkomst');
   function toon(blok) { blok.hidden = false; blok.scrollIntoView({ behavior: 'smooth', block: 'start' }); blok.focus({ preventScroll: true }); }
 
@@ -253,6 +260,10 @@
     for (var j = 0; j < N; j++) score[S[j][0]] += Number(waarde('s' + j));
     laagst = 0;
     for (var k = 1; k < 4; k++) if (score[k] < score[laagst]) laagst = k;
+    // Het pijnpunt: de stelling in de startpoort met het laagste antwoord. Nee gaat voor deels, bij gelijk de eerste. Drie keer ja: geen pijnpunt.
+    pijn = -1;
+    var laagsteAntwoord = 2;
+    for (var m = 0; m < N; m++) if (S[m][0] === laagst && Number(waarde('s' + m)) < laagsteAntwoord) { laagsteAntwoord = Number(waarde('s' + m)); pijn = m; }
     var totaal = score[0] + score[1] + score[2] + score[3];
     var p = P[laagst];
     // De keuze uit de eerste vraag komt terug boven de uitkomst. De meting zelf verandert er niet door.
@@ -309,10 +320,16 @@
     if (!adres.value || !adres.checkValidity()) { meld.textContent = 'Vul een geldig e-mailadres in, of kies voor alleen de uitkomst.'; adres.focus(); return; }
     meld.textContent = '';
     stuur.disabled = true;
-    // Naar Kit gaan alleen het adres, de poort waar je begint en, als het vakje is aangevinkt, de toestemming voor de nieuwsbrief.
+    // Naar Kit gaan het adres, de poort waar je begint en, als het vakje is aangevinkt, de toestemming voor de nieuwsbrief.
+    // Met het verslag op maat ook het onderwerp en het ene pijnpunt. Alles in één verzending.
     var data = new FormData();
     data.append('email_address', adres.value);
     data.append('tags[]', TAG_POORT[laagst]);
+    if (OP_MAAT) {
+      var onderwerp = TAG_SCAN.onderwerp[waarde('wens')];
+      if (onderwerp) data.append('tags[]', onderwerp);
+      if (pijn > -1) data.append('tags[]', TAG_SCAN.pijn[pijn]);
+    }
     if (document.getElementById('scan-nb').checked) data.append('tags[]', TAG_NIEUWSBRIEF);
     var mislukt = 'Het versturen lukte niet. Je uitkomst staat hieronder. Wil je het verslag toch? Mail me op arko@arkohoondert.nl.';
     fetch('https://app.kit.com/forms/' + KIT_SCAN + '/subscriptions', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
