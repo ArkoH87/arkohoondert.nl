@@ -341,7 +341,7 @@ function nieuwsbriefPagina() {
 </div></section>
 <section class="sec dlsec"><div class="breed lijn"><div class="dlbio">
  <img class="foto" src="/img/vierkant.webp" alt="Arko Hoondert" width="88" height="88" loading="lazy">
- <p>Hoi, ik ben Arko. In 2021 gaf ik mijn droombaan op om opnieuw te beginnen, als financieel levensplanner. In Keuzes die standhouden deel ik elke zaterdag één verhaal over een grote keuze, met één vraag om die week zelf mee verder te gaan. Uit deze essays ontstaat mijn boek. Eén essay, elke zaterdag, in vijf minuten gelezen.</p>
+ <p>Hoi, ik ben Arko. In 2021 gaf ik mijn droombaan op om opnieuw te beginnen, als financieel levensplanner. In Keuzes die standhouden deel ik elke zaterdag één verhaal over een grote keuze, met één vraag om die week zelf mee verder te gaan. Eén essay, elke zaterdag, in vijf minuten gelezen.</p>
  <img class="sig" src="/img/handtekening-polder.svg" alt="Handtekening van Arko Hoondert" width="230" height="72" loading="lazy">
 </div></div></section>
 <section class="sec dlsec"><div class="breed c stapel-l lijn">

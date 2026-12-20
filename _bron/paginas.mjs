@@ -369,7 +369,7 @@ P.boek={lang:'nl',t:'Mijn boek',hoort:'boek',h:`
  <img class="boekfoto" src="/img/boek-nl.webp" alt="Het boek Keuzes die standhouden van Arko Hoondert, in een groene band" width="936" height="1240">
  <div class="stapel"><h1>Keuzes die standhouden</h1><p class="dek">Waarom keuzes die op papier kloppen in het leven omvallen. En de vier poorten waar elke grote keuze doorheen moet.</p></div>
  <p style="text-align:left">Ik schrijf dit boek voor wie voor een grote keuze staat. Stoppen met werken. De kinderen helpen. Het huis aflossen of verkopen. Samen verder of niet. De meeste financiële gesprekken beginnen bij wat je hebt. Dit boek begint bij waar je voor leeft. Het verschijnt in 2027.</p>
- <p style="text-align:left">Tot die tijd schrijf ik het in het openbaar. Elke zaterdag verschijnt er een essay in mijn nieuwsbrief, die dezelfde naam draagt. Zo lees je mee terwijl het boek ontstaat.</p>
+ <p style="text-align:left">Tot die tijd verschijnt er elke zaterdag een essay in mijn nieuwsbrief, die dezelfde naam draagt. Het boek is geen bundel van die essays. Ze gaan wel over dezelfde vraag: wat maakt dat een keuze standhoudt?</p>
  <div class="stapel">${mail('m-boek','Sluit je aan bij ruim 700 lezers')}<p class="klein">Je krijgt elke zaterdag het essay, en je hoort als eerste wanneer het boek verschijnt. Afmelden kan altijd met één klik.</p></div>
 </div></section>`};
 
@@ -761,7 +761,7 @@ P['en-my-book']={lang:'en',t:'My book',h:`
 <section class="sec"><div class="kol c stapel-l">
  <img class="boekfoto" src="/img/boek-en.webp" alt="The book Keuzes die standhouden (Choices that last) by Arko Hoondert, with a green cover" width="936" height="1240">
  <div class="stapel"><h1>Keuzes die standhouden</h1><p class="dek">Why choices that make sense on paper often fail in real life, and the four tests every big choice has to pass. In Dutch, out in 2027.</p></div>
- <p style="text-align:left">Until then, I’m writing it in public. Every Saturday I send an essay in my newsletter, which has the same name, so you can read along as the book takes shape.</p>
+ <p style="text-align:left">Until then, every Saturday I send an essay in my newsletter, which has the same name. The book is not a collection of those essays. They do share the same question: what makes a choice hold?</p>
  <div class="stapel">${mail('m-en-boek','Join 700+ readers','en')}<p class="klein">One essay every Saturday, in Dutch for now, and you’ll be the first to hear when the book is out. You can unsubscribe at any time.</p></div>
 </div></section>`};
 
