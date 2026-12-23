@@ -19,6 +19,9 @@ export const DOOR = [
   ['/gratis/geven-met-belastingvoordeel/', '/resources/geven-met-belastingvoordeel/'],
   ['/gratis/keuzes-die-standhouden/', '/boek/'],
   ['/gratis/lang-kort-rot-apart/', '/resources/'],
+  ['/gratis/lang-kort-rot/', '/resources/'],
+  // het werkblad heette tot december 2026 lang, kort, rot en apart; de oude pdf-link geeft dezelfde nieuwe pdf
+  ['/gratis/lang-kort-rot-apart/download/', '/gratis/lang-kort-rot/download/'],
   ['/gratis/4r-werkblad/download/', '/gratis/de-drie-levensvragen/download/'],
   ['/en/introduction/', '/en/contact/'],
 ];

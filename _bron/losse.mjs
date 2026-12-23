@@ -95,9 +95,9 @@ export const LOSSE = [
     'Hoofdstuk 1 eindigt met een vraag: welke keuze ligt er bij jou op tafel? Schrijf die op voordat je begint. Dan lees je de vier poorten met je eigen keuze in je achterhoofd.',
     '/gratis/keuzes-die-standhouden/keuzes-die-standhouden-voorproefje-arko-hoondert.pdf', 'Lees het voorproefje (pdf, 24 pagina’s)',
     'Sta je voor een grote keuze? In drie minuten zie je waar je begint.', ['Doe de 4R-scan', '/4r-scan/']),
-  dl('/gratis/lang-kort-rot-apart/download/', 'Werkblad lang, kort, rot', 'Hier is je werkblad.',
+  dl('/gratis/lang-kort-rot/download/', 'Werkblad lang, kort, rot', 'Hier is je werkblad.',
     'Kies één concrete keuze, geen thema. Vul daarna per leven de vakjes in. Doe je het samen? Vul het eerst ieder voor zich in en leg de bladen dan naast elkaar.',
-    '/gratis/lang-kort-rot-apart/lang-kort-rot-apart-werkblad-arko-hoondert.pdf', 'Open het werkblad (pdf, 3 pagina’s)',
+    '/gratis/lang-kort-rot/lang-kort-rot-werkblad-arko-hoondert.pdf', 'Open het werkblad (pdf, 3 pagina’s)',
     'Sta je voor een grote keuze? In drie minuten zie je waar je begint.', ['Doe de 4R-scan', '/4r-scan/']),
   { lang: 'en', pad: '/en/guide/check-your-inbox/', titel: 'Check your inbox · Arko Hoondert', h: `
  <p class="lab">Staying for good · One more step</p>
