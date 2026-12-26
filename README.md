@@ -76,6 +76,8 @@ Formulieren posten rechtstreeks naar `https://app.kit.com/forms/<id>/subscriptio
 | Geven met belastingvoordeel | 10239342 |
 | Staying for good | 10239088 |
 
+Bij Als ik er niet meer ben, Wanneer kan ik stoppen? en de 4R-scan staan twee knoppen (besluit Arko, 26 december 2026): met nieuwsbrief of alleen het hulpmiddel. Alleen de eerste knop stuurt de tag `toestemming:nieuwsbrief-arko` mee. Laat de tweede knop altijd staan, anders is de toestemming niet vrij. De andere downloads hebben een leeg vakje.
+
 De id's staan in `_bron/paginas.mjs` (`KIT`). Staat er een 0, dan bestaat het formulier nog niet in Kit: de pagina wordt gebouwd met een formulier dat uit staat, krijgt `noindex` en komt niet in de sitemap. De bouw meldt welke pagina's dat zijn.
 
 Het vakje voor de nieuwsbrief op de downloadpagina's is vrijwillig en staat leeg. Aangevinkt stuurt het de tag `toestemming:nieuwsbrief-arko` mee (`tags[]`, id in `TAG.nieuwsbrief`). De 4R-scan stuurt bij het verslag alleen het e-mailadres en de tag van de poort mee (`TAG.poort`), nooit de antwoorden. In Kit moet het segment van de nieuwsbrief dus op die tag draaien en niet op het formulier. Getest op 17 december 2026 met een testinschrijving: Kit slaat beide tags op, ook zonder dat ze in de formulierbouwer staan.
