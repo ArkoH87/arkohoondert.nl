@@ -217,10 +217,10 @@ export const WELKOMPAGINA = {
  <div class="welkom-r blok" id="w-vak">
   <div class="w-balk" id="w-balk" aria-hidden="true" hidden><span></span><span></span><span></span></div>${vraag(1, 'keuze', 'Welke keuze speelt er nu bij jou?', [
     optie('keuze', 'stoppen', 'Stoppen of minder werken'),
-    optie('keuze', 'kinderen', 'De kinderen helpen'),
     optie('keuze', 'huis', 'Het huis: blijven, aflossen of verhuizen'),
-    optie('keuze', 'nalaten', 'Wat ik nalaat'),
+    optie('keuze', 'kinderen', 'De kinderen helpen'),
     optie('keuze', 'geregeld', 'Goed regelen voor als mij iets overkomt'),
+    optie('keuze', 'nalaten', 'Wat ik nalaat'),
     optie('keuze', 'alles', 'Alles goed geregeld: mijn leven en mijn geld in één plan'),
     optie('keuze', 'open', 'Iets anders, of nog niets bepaalds')])}${vraag(2, 'drempel', 'Wat maakt die keuze lastig?', [
     optie('drempel', 'richting', 'Ik weet niet goed wat ik wil'),
