@@ -19,6 +19,7 @@ Het script leest de bronnen in `_bron/` en de essays in `waarvoor-doe-je-het/_ed
 | `_bron/site.js` | Zoeken en bladeren in essays, prijshulp op Levensplanning |
 | `_bron/essays.json` | Per essay: onderwerp (een van de zes: Waarvoor, Zekerheid, Gewoonte, Genoeg, Samen, Uitstel), korte omschrijving en Engelse titel |
 | `_bron/downloads.mjs` | De gratis downloads onder /resources/ en /en/guide/ |
+| `_bron/welkom.mjs`, `_bron/wachtlijst.mjs` | De drie klikvragen na aanmelden: `/welkom/` voor de nieuwsbrief, `/cursus/bedankt/` voor de wachtlijst (staat uit zolang `WACHTLIJST.direct` in `_bron/paginas.mjs` false is; `?voorbeeld` toont de vragen zonder iets te versturen) |
 | `_bron/losse.mjs` | Pagina's waar Kit naartoe stuurt (bedankt, bevestigd, check je inbox, downloadpagina's) |
 | `_bron/doorverwijzingen.mjs` | Oude adressen die doorsturen naar de nieuwe |
 | `_bron/4r-scan.html` | De 4R-scan |

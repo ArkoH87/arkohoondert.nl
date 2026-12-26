@@ -102,24 +102,30 @@
 // Nieuwsbrief zonder bevestigingsklik: de site verstuurt het formulier zelf en gaat door naar /welkom/ met de drie vragen.
 // Staat uit zolang WELKOM.direct in _bron/paginas.mjs false is; dan gaat het formulier gewoon naar Kit, zoals altijd.
 // Het adres blijft in dit tabblad (sessionStorage) en komt niet in een webadres. Lukt het versturen niet, dan gaat het formulier alsnog gewoon naar Kit.
+// De wachtlijst van de cursus werkt net zo, met een eigen bedankpagina en een eigen schakelaar (WACHTLIJST.direct).
 (function () {
-  var DIRECT = '{{WELKOM_DIRECT}}' === 'true', NIEUWS = '{{KIT_NIEUWS}}';
-  if (!DIRECT || document.documentElement.lang !== 'nl' || !window.fetch) return;
+  var ROUTES = [
+    { aan: '{{WELKOM_DIRECT}}' === 'true', form: '{{KIT_NIEUWS}}', sleutel: 'ah-welkom', naar: '/welkom/' },
+    { aan: '{{WACHTLIJST_DIRECT}}' === 'true', form: '{{KIT_WACHTLIJST}}', sleutel: 'ah-wachtlijst', naar: '/cursus/bedankt/' }
+  ];
+  if (document.documentElement.lang !== 'nl' || !window.fetch) return;
   document.addEventListener('submit', function (e) {
     var f = e.target;
-    if (!f.matches || !f.matches('form.mail') || (f.getAttribute('action') || '').indexOf('/forms/' + NIEUWS + '/') < 0) return;
+    if (!f.matches || !f.matches('form.mail')) return;
+    var route = ROUTES.filter(function (r) { return r.aan && (f.getAttribute('action') || '').indexOf('/forms/' + r.form + '/') >= 0; })[0];
+    if (!route) return;
     var adres = f.querySelector('input[name="email_address"]'); if (!adres || !adres.value) return;
     e.preventDefault();
     var knop = f.querySelector('button[type="submit"]'); if (knop) knop.disabled = true;
     // Het adres gaat ook mee als Kit eerst zijn controle toont: Kit stuurt daarna zelf door naar /welkom/, en daar horen de drie vragen te staan.
-    var onthoud = function () { try { sessionStorage.setItem('ah-welkom', adres.value); sessionStorage.setItem('ah-welkom-t', String(Date.now())); } catch (x) {} };
+    var onthoud = function () { try { sessionStorage.setItem(route.sleutel, adres.value); sessionStorage.setItem(route.sleutel + '-t', String(Date.now())); } catch (x) {} };
     var gewoon = function () { if (knop) knop.disabled = false; onthoud(); f.submit(); };
     fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json().catch(function () { return {}; }) : { status: 'failed' }; })
       .then(function (j) {
         if (j.status !== 'success') { gewoon(); return; } // ook als Kit eerst een controle wil tonen: dan loopt het via Kit zelf
         onthoud();
-        location.href = '/welkom/';
+        location.href = route.naar;
       })
       .catch(gewoon);
   });

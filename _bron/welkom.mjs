@@ -17,6 +17,21 @@ const vraag = (n, id, kop, opties) => `
    <p><button class="w-over" type="button" data-over="${id}">Sla deze vraag over</button></p>
   </section>`;
 
+// De drie vragen, ook gebruikt op /cursus/bedankt/ (zie _bron/wachtlijst.mjs): dezelfde antwoorden, dus dezelfde tags in Kit.
+export const VRAGEN = `${vraag(1, 'keuze', 'Welke keuze speelt er nu bij jou?', [
+    optie('keuze', 'stoppen', 'Stoppen of minder werken'),
+    optie('keuze', 'kinderen', 'De kinderen helpen'),
+    optie('keuze', 'huis', 'Het huis: blijven, aflossen of verhuizen'),
+    optie('keuze', 'nalaten', 'Wat ik nalaat'),
+    optie('keuze', 'open', 'Nog niets bepaalds')])}${vraag(2, 'drempel', 'Wat maakt die keuze lastig?', [
+    optie('drempel', 'richting', 'Ik weet niet goed wat ik wil'),
+    optie('drempel', 'rust', 'Ik ben bang dat het tegenzit'),
+    optie('drempel', 'ritme', 'Ik kom er niet aan toe'),
+    optie('drempel', 'ruimte', 'Ik weet niet wat genoeg is')])}${vraag(3, 'samen', 'Met wie maak je die keuze?', [
+    optie('samen', 'alleen', 'Alleen'),
+    optie('samen', 'partner', 'Samen met mijn partner'),
+    optie('samen', 'familie', 'Met mijn kinderen of mijn ouders')])}`;
+
 const script = `
 <script>
 (function () {
@@ -210,19 +225,7 @@ export const WELKOMPAGINA = {
   <div class="welkom-wie"><img class="rond" src="/img/vierkant.webp" alt="Arko Hoondert" width="112" height="112"><img class="sig" src="/img/handtekening-polder.svg" alt="Handtekening van Arko" width="230" height="72"></div>
  </div>
  <div class="welkom-r blok" id="w-vak">
-  <div class="w-balk" id="w-balk" aria-hidden="true" hidden><span></span><span></span><span></span></div>${vraag(1, 'keuze', 'Welke keuze speelt er nu bij jou?', [
-    optie('keuze', 'stoppen', 'Stoppen of minder werken'),
-    optie('keuze', 'kinderen', 'De kinderen helpen'),
-    optie('keuze', 'huis', 'Het huis: blijven, aflossen of verhuizen'),
-    optie('keuze', 'nalaten', 'Wat ik nalaat'),
-    optie('keuze', 'open', 'Nog niets bepaalds')])}${vraag(2, 'drempel', 'Wat maakt die keuze lastig?', [
-    optie('drempel', 'richting', 'Ik weet niet goed wat ik wil'),
-    optie('drempel', 'rust', 'Ik ben bang dat het tegenzit'),
-    optie('drempel', 'ritme', 'Ik kom er niet aan toe'),
-    optie('drempel', 'ruimte', 'Ik weet niet wat genoeg is')])}${vraag(3, 'samen', 'Met wie maak je die keuze?', [
-    optie('samen', 'alleen', 'Alleen'),
-    optie('samen', 'partner', 'Samen met mijn partner'),
-    optie('samen', 'familie', 'Met mijn kinderen of mijn ouders')])}
+  <div class="w-balk" id="w-balk" aria-hidden="true" hidden><span></span><span></span><span></span></div>${VRAGEN}
   <section class="w-stap" id="w-aanbod" hidden></section>
   <section class="w-stap" id="w-slot">
    <h2 id="w-slotkop">Zaterdag krijg je je eerste essay.</h2>

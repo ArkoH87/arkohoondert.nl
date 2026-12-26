@@ -30,6 +30,11 @@ export const WELKOM={direct:true,form:10349943,
  samen:{alleen:27519844,partner:27519845,familie:27519846},
  // boek: tag interesse:boek, voor wie om een seintje vraagt als het boek er is
  boek:27519847};
+// Bedankpagina van de wachtlijst (/cursus/bedankt/, zie _bron/wachtlijst.mjs): dezelfde drie vragen en tags als het welkom.
+// direct: de site verstuurt het wachtlijstformulier zelf en gaat door naar /cursus/bedankt/. Pas op true zetten als in Kit
+// Auto-confirm aan staat op het wachtlijstformulier, de nieuwe mail erin staat en de privacyverklaring de wachtlijst noemt.
+// Zolang het false is, gaat het formulier naar Kit zoals altijd en komt niemand op de bedankpagina.
+export const WACHTLIJST={direct:false,form:WELKOM.form};
 export function maak(ctx){
 const NAV={nl:[['home','Home'],['over','Over'],['essays','Essays'],['resources','Resources'],['levensplanning','Levensplanning']],
  en:[['en','Home'],['en-about','About'],['en-essays','Essays'],['en-resources','Resources'],['en-life-planning','Life planning']]};

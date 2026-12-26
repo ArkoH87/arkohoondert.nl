@@ -1,6 +1,7 @@
 // Pagina's waar Kit naartoe stuurt (bevestigen, bedankt, de download na bevestiging).
 // De adressen blijven gelijk, omdat ze in Kit en in de mails staan.
 import { WELKOMPAGINA } from './welkom.mjs';
+import { WACHTLIJSTPAGINA } from './wachtlijst.mjs';
 const BOOK = 'https://calendar.app.google/uK1NGzYM1U4datPM6';
 const wekelijks = 'Dezelfde link staat in je mail, zodat je hem later terugvindt. Heb je ook voor mijn nieuwsbrief gekozen, dan krijg je die elke zaterdag. Afmelden kan onder elke mail, met één klik.';
 const dl = (pad, titel, kop, intro, pdf, knop, vraag, ga = ['Plan een gratis kennismaking', BOOK]) => ({
@@ -14,6 +15,7 @@ const dl = (pad, titel, kop, intro, pdf, knop, vraag, ga = ['Plan een gratis ken
 });
 export const LOSSE = [
   WELKOMPAGINA,
+  WACHTLIJSTPAGINA,
   { lang: 'nl', pad: '/bedankt/', titel: 'Kijk in je mail · Arko Hoondert', h: `
  <p class="lab">Bijna klaar</p>
  <h1>Kijk in je mail.</h1>
