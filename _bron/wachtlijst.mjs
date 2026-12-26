@@ -67,7 +67,7 @@ const script = `
   }
   // Vraag 2 en 3 gaan over "die keuze". Wie bij vraag 1 niets bepaalds koos of oversloeg, krijgt ze over een grote keuze in het algemeen.
   function vervolg() {
-    var los = !gekozen.keuze || gekozen.keuze === 'open', regel = gekozen.keuze === 'geregeld';
+    var los = !gekozen.keuze || gekozen.keuze === 'open', regel = gekozen.keuze === 'geregeld' || gekozen.keuze === 'alles';
     el('w-drempel').querySelector('h2').textContent = los ? 'Wat maakt een grote keuze voor jou lastig?' : regel ? 'Wat maakt dat lastig?' : 'Wat maakt die keuze lastig?';
     el('w-samen').querySelector('h2').textContent = los ? 'Met wie maak je zo’n keuze?' : regel ? 'Met wie regel je dat?' : 'Met wie maak je die keuze?';
     toon('w-drempel');
