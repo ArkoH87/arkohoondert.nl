@@ -119,7 +119,7 @@ const PERSOON = {
 const PRAKTIJK = {
   '@type': ['ProfessionalService', 'FinancialService'], '@id': `${SITE}/#praktijk`, name: 'Arko Hoondert',
   description: 'Financiële levensplanning: een plan voor de komende tien tot twintig jaar, eerst hoe je wilt leven en daarna wat dat betekent voor je geld. Zonder producten en zonder provisie.',
-  url: `${SITE}/`, telephone: '+31651739714', email: 'arko@arkohoondert.nl', image: `${SITE}/arko-hoondert-og-portret.jpg`,
+  url: `${SITE}/`, telephone: '+31651739714', email: 'info@arkohoondert.nl', image: `${SITE}/arko-hoondert-og-portret.jpg`,
   address: { '@type': 'PostalAddress', streetAddress: 'Tweede Helmersstraat 41-2', postalCode: '1054 CC', addressLocality: 'Amsterdam', addressCountry: 'NL' },
   areaServed: [{ '@type': 'Country', name: 'Nederland' }], founder: { '@id': `${SITE}/#arko` },
   priceRange: '€€', vatID: 'NL004086452B40', identifier: 'KvK 85352012', availableLanguage: ['nl', 'en'],

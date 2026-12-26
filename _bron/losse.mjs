@@ -35,7 +35,7 @@ export const LOSSE = [
   <li><div><b>Klik op de knop.</b> Daarmee bevestig je dat het adres van jou is. Daarna opent je download, start je cursus of komt je verslag.</div></li>
   <li><div><b>Geen mail gezien?</b> Kijk in je map met ongewenste mail of bij Promoties. Zet het adres dan bij je contacten, dan vind je de volgende mails gewoon terug.</div></li>
  </ol>
- <p class="klein">Nog steeds niets na tien minuten? Stuur een mail naar <a href="mailto:arko@arkohoondert.nl">arko@arkohoondert.nl</a>, dan stuur ik het je zelf.</p>` },
+ <p class="klein">Nog steeds niets na tien minuten? Stuur een mail naar <a href="mailto:info@arkohoondert.nl">info@arkohoondert.nl</a>, dan stuur ik het je zelf.</p>` },
   dl('/gratis/de-drie-levensvragen/download/', 'De drie levensvragen', 'Hier zijn je drie levensvragen.',
     'Neem er een rustige avond voor. Begin met het cijfer dat je je leven nu geeft en beantwoord de vragen in volgorde. Heb je een partner? Vul het dan allebei apart in.',
     '/gratis/de-drie-levensvragen/de-drie-levensvragen-arko-hoondert.pdf', 'Open het werkblad (pdf, 7 pagina’s)',
@@ -103,7 +103,7 @@ export const LOSSE = [
  <p class="lab">Staying for good · One more step</p>
  <h1>Check your inbox.</h1>
  <p class="intro">I have sent you an email from arko@arkohoondert.nl. Click the button in it to confirm your email address. Both guides open straight away.</p>
- <p class="klein">Nothing there after a few minutes? Look in your spam or promotions folder. Still nothing? Email me at <a href="mailto:arko@arkohoondert.nl">arko@arkohoondert.nl</a> and I will send you the guide myself.</p>` },
+ <p class="klein">Nothing there after a few minutes? Look in your spam or promotions folder. Still nothing? Email me at <a href="mailto:info@arkohoondert.nl">info@arkohoondert.nl</a> and I will send you the guide myself.</p>` },
   { lang: 'en', pad: '/en/guide/download/', titel: 'Your guides · Arko Hoondert', h: `
  <p class="lab">Staying for good · Edition 2027.1</p>
  <h1>Thank you. Here are your guides.</h1>

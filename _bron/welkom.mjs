@@ -109,7 +109,7 @@ const script = `
     el('w-boekknop').hidden = !kan; el('w-boeklink').hidden = kan || boekKlaar;
   }
   function meld(p, r, mail, vooraf) {
-    if (!r.url) { p.textContent = 'Het versturen lukte niet. Probeer het nog eens' + (mail ? ', of mail me op arko@arkohoondert.nl.' : '.'); return; }
+    if (!r.url) { p.textContent = 'Het versturen lukte niet. Probeer het nog eens' + (mail ? ', of mail me op info@arkohoondert.nl.' : '.'); return; }
     p.textContent = (vooraf || '') + 'Kit, het programma waarmee ik mail, wil eerst zeker weten dat je geen robot bent. ';
     var l = document.createElement('a'); l.href = r.url; l.target = '_blank'; l.rel = 'noopener'; l.textContent = 'Bevestig dat hier';
     p.appendChild(l); p.appendChild(document.createTextNode('. Daarna is het geregeld.'));
