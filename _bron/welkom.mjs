@@ -21,7 +21,7 @@ const script = `
 <script>
 (function () {
   var FORM = ${WELKOM.form}, TAG_BOEK = ${WELKOM.boek}, TAGS = ${JSON.stringify({ keuze: WELKOM.keuze, drempel: WELKOM.drempel, samen: WELKOM.samen })};
-  var KIT = ${JSON.stringify({ stoppen: aan('stoppen'), kinderen: aan('kindHelpen'), nalaten: aan('nalaten') })};
+  var KIT = ${JSON.stringify({ stoppen: aan('stoppen'), kinderen: aan('kindHelpen'), nalaten: aan('nalaten'), geregeld: aan('alsIkErNietMeerBen') })};
   var voorbeeld = /[?&]voorbeeld/.test(location.search);
   var adres = ''; try { adres = sessionStorage.getItem('ah-welkom') || ''; } catch (e) {}
   // Het adres telt een half uur: lang genoeg voor de controle van Kit, te kort om later nog iets te versturen voor wie die niet afmaakte.
@@ -36,7 +36,8 @@ const script = `
   var AANBOD = {
     stoppen: { kop: 'Wanneer kan ik stoppen?', tekst: '{D} een korte cursus per mail. Vijf lessen in tien dagen, elk met één korte opdracht. Aan het eind heb je je eigen werkblad en je lijst open vragen. Het is uitleg en geen persoonlijk advies.', knop: 'Stuur mij de eerste les', form: KIT.stoppen },
     kinderen: { kop: 'Je kind helpen zonder jezelf tekort te doen', tekst: '{D} een gespreksleidraad. Acht vragen voordat je een bedrag noemt. Eerst voor jou en je partner, dan voor het gesprek met je kind.', knop: 'Stuur mij de gespreksleidraad', form: KIT.kinderen },
-    nalaten: { kop: 'Wat wil ik nalaten?', tekst: '{D} een vragenlijst. Tien vragen voor je naar de notaris gaat. In twintig minuten weet je wat je wilt, wat je nog niet weet en wat je gaat vragen.', knop: 'Stuur mij de vragenlijst', form: KIT.nalaten }
+    nalaten: { kop: 'Wat wil ik nalaten?', tekst: '{D} een vragenlijst. Tien vragen voor je naar de notaris gaat. In twintig minuten weet je wat je wilt, wat je nog niet weet en wat je gaat vragen.', knop: 'Stuur mij de vragenlijst', form: KIT.nalaten },
+    geregeld: { kop: 'Als ik er niet meer ben', tekst: '{D} een invuloverzicht. In één avond zet je op papier waar alles ligt en wie wat moet weten. Zonder wachtwoorden of pincodes.', knop: 'Stuur mij het overzicht', form: KIT.geregeld }
   };
   var boekGezien = false;
   var gekozen = {};
@@ -155,11 +156,11 @@ const script = `
     boekknop();
     toon('w-slot');
   }
-  // Vraag 2 en 3 gaan over "die keuze". Wie bij vraag 1 niets bepaalds koos of oversloeg, krijgt ze over een grote keuze in het algemeen.
+  // Vraag 2 en 3 gaan over "die keuze". Wie bij vraag 1 niets bepaalds koos, iets anders bedoelde of oversloeg, krijgt ze over een grote keuze in het algemeen.
   function vervolg() {
-    var los = !gekozen.keuze || gekozen.keuze === 'open';
-    el('w-drempel').querySelector('h2').textContent = los ? 'Wat maakt een grote keuze voor jou lastig?' : 'Wat maakt die keuze lastig?';
-    el('w-samen').querySelector('h2').textContent = los ? 'Met wie maak je zo’n keuze?' : 'Met wie maak je die keuze?';
+    var los = !gekozen.keuze || gekozen.keuze === 'open', regel = gekozen.keuze === 'geregeld';
+    el('w-drempel').querySelector('h2').textContent = los ? 'Wat maakt een grote keuze voor jou lastig?' : regel ? 'Wat maakt dat lastig?' : 'Wat maakt die keuze lastig?';
+    el('w-samen').querySelector('h2').textContent = los ? 'Met wie maak je zo’n keuze?' : regel ? 'Met wie regel je dat?' : 'Met wie maak je die keuze?';
     toon('w-drempel');
   }
   var volgende = { keuze: vervolg, drempel: function () { toon('w-samen'); }, samen: aanbod };
@@ -215,7 +216,8 @@ export const WELKOMPAGINA = {
     optie('keuze', 'kinderen', 'De kinderen helpen'),
     optie('keuze', 'huis', 'Het huis: blijven, aflossen of verhuizen'),
     optie('keuze', 'nalaten', 'Wat ik nalaat'),
-    optie('keuze', 'open', 'Nog niets bepaalds')])}${vraag(2, 'drempel', 'Wat maakt die keuze lastig?', [
+    optie('keuze', 'geregeld', 'Goed regelen voor als mij iets overkomt'),
+    optie('keuze', 'open', 'Iets anders, of nog niets bepaalds')])}${vraag(2, 'drempel', 'Wat maakt die keuze lastig?', [
     optie('drempel', 'richting', 'Ik weet niet goed wat ik wil'),
     optie('drempel', 'rust', 'Ik ben bang dat het tegenzit'),
     optie('drempel', 'ritme', 'Ik kom er niet aan toe'),
