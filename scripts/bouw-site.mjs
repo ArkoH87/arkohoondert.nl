@@ -283,7 +283,7 @@ function downloadPagina(d) {
   if (uit) CONCEPT.push(d.pad);
   const boven = d.boven ? `<p class="dlboven">${d.boven}</p>` : '';
   // Met d.keuze staan er twee knoppen in plaats van het vakje; alleen de eerste stuurt de toestemmingstag mee (naam en waarde van een knop gaan alleen mee als erop is geklikt).
-  const knoppen = d.keuze && `<p class="dlbrief">${d.keuze.uitleg}</p><div class="dlkeuze"><button class="knop" type="submit" name="tags[]" value="${TAG.nieuwsbrief}"${uit ? ' disabled' : ''}>${d.keuze.beide}</button><button class="knop rand" type="submit"${uit ? ' disabled' : ''}>${d.keuze.alleen}</button></div>`;
+  const knoppen = d.keuze && `<div class="dlkeuze"><button class="knop" type="submit" name="tags[]" value="${TAG.nieuwsbrief}"${uit ? ' disabled' : ''}>${d.keuze.beide}</button><button class="knop rand" type="submit"${uit ? ' disabled' : ''}>${d.keuze.alleen}</button></div>`;
   const form = (id) => `${boven}<form class="mail dl" ${uit ? 'data-concept' : `action="https://app.kit.com/forms/${d.form}/subscriptions" method="post"`}><label class="verborgen" for="${id}">${nl ? 'E-mailadres' : 'Email address'}</label><div class="veld"><input id="${id}" name="email_address" type="email" required placeholder="${nl ? 'E-mailadres' : 'Email address'}" autocomplete="email">${d.keuze ? '' : `<button class="knop" type="submit"${uit ? ' disabled' : ''}>${d.knop}</button>`}</div>${d.keuze ? knoppen : vink}</form>${uit ? '<p class="klein conceptregel">Concept: dit formulier staat nog niet aan.</p>' : ''}`;
   const lezers = d.lezers === false ? '' : `\n <p class="lijnen">${nl ? 'Lees mee met ruim 700 anderen' : 'Join 700+ readers'}</p>`;
   const extra = (d.extra || []).map(([k, t]) => `<div class="dlextra"><h3>${k}</h3><p>${t}</p></div>`).join('\n  ');
@@ -310,7 +310,7 @@ function downloadPagina(d) {
 </div></div></section>
 <section class="sec dlsec"><div class="breed c stapel-l lijn">
  <h2>${d.slotkop}</h2>
- <div class="dlform">${form('m-dl2')}</div>
+ <div class="dlform">${form('m-dl2')}${d.keuze ? `<p class="klein">${d.klein}</p>` : ''}</div>
 </div></section>`;
   const html = kopHtml({ lang: d.lang, titel: d.titel, beschrijving: d.beschrijving, pad: d.pad, og: { src: `/img/og/${d.og}`, alt: d.imgAlt }, robots: uit ? 'noindex, nofollow' : geparkeerd(d) ? 'noindex, follow' : null })
     + romp(d.lang, inhoud, { kaal: true }) + staart();
