@@ -84,7 +84,7 @@ Het vakje voor de nieuwsbrief op de downloadpagina's is vrijwillig en staat leeg
 
 ## Juridisch
 
-- Algemene voorwaarden versie 1.1 en privacyverklaring versie 1.3 staan als pagina en als pdf (`algemene-voorwaarden-arko-hoondert.pdf`, `privacyverklaring-arko-hoondert.pdf`). De vorige versies blijven bereikbaar met `-v1.0.pdf`, `-v1.1.pdf` en `-v1.2.pdf`.
+- Algemene voorwaarden versie 1.1 en privacyverklaring versie 1.4 staan als pagina en als pdf (`algemene-voorwaarden-arko-hoondert.pdf`, `privacyverklaring-arko-hoondert.pdf`). De vorige versies blijven bereikbaar met `-v1.0.pdf`, `-v1.1.pdf`, `-v1.2.pdf` en `-v1.3.pdf`.
 - Nieuwe pdf maken: bouw de site, open `/voorwaarden/` of `/privacy/` lokaal en print naar pdf (headless Chrome met `--print-to-pdf --no-pdf-header-footer`).
 
 ## Meten en vindbaarheid
