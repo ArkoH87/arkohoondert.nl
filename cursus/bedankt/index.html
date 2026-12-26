@@ -44,7 +44,7 @@
   <section class="w-stap" id="w-keuze" hidden>
    <p class="lab">Vraag 1 van 3</p>
    <h2>Welke keuze speelt er nu bij jou?</h2>
-   <div class="w-opties"><button type="button" data-v="keuze" data-a="stoppen">Stoppen of minder werken</button><button type="button" data-v="keuze" data-a="kinderen">De kinderen helpen</button><button type="button" data-v="keuze" data-a="huis">Het huis: blijven, aflossen of verhuizen</button><button type="button" data-v="keuze" data-a="nalaten">Wat ik nalaat</button><button type="button" data-v="keuze" data-a="open">Nog niets bepaalds</button></div>
+   <div class="w-opties"><button type="button" data-v="keuze" data-a="stoppen">Stoppen of minder werken</button><button type="button" data-v="keuze" data-a="kinderen">De kinderen helpen</button><button type="button" data-v="keuze" data-a="huis">Het huis: blijven, aflossen of verhuizen</button><button type="button" data-v="keuze" data-a="nalaten">Wat ik nalaat</button><button type="button" data-v="keuze" data-a="geregeld">Goed regelen voor als mij iets overkomt</button><button type="button" data-v="keuze" data-a="open">Iets anders, of nog niets bepaalds</button></div>
    <p><button class="w-over" type="button" data-over="keuze">Sla deze vraag over</button></p>
   </section>
   <section class="w-stap" id="w-drempel" hidden>
@@ -71,7 +71,7 @@
 </div>
 <script>
 (function () {
-  var FORM = 10349943, TAGS = {"keuze":{"stoppen":27519835,"kinderen":27519836,"huis":27519837,"nalaten":27519838,"open":27519839},"drempel":{"richting":27519840,"rust":27519841,"ritme":27519842,"ruimte":27519843},"samen":{"alleen":27519844,"partner":27519845,"familie":27519846}};
+  var FORM = 10349943, TAGS = {"keuze":{"stoppen":27519835,"kinderen":27519836,"huis":27519837,"nalaten":27519838,"geregeld":27891924,"open":27519839},"drempel":{"richting":27519840,"rust":27519841,"ritme":27519842,"ruimte":27519843},"samen":{"alleen":27519844,"partner":27519845,"familie":27519846}};
   var voorbeeld = /[?&]voorbeeld/.test(location.search);
   var adres = ''; try { adres = sessionStorage.getItem('ah-wachtlijst') || ''; } catch (e) {}
   // Het adres telt een half uur, net als op /welkom/.
@@ -130,9 +130,9 @@
   }
   // Vraag 2 en 3 gaan over "die keuze". Wie bij vraag 1 niets bepaalds koos of oversloeg, krijgt ze over een grote keuze in het algemeen.
   function vervolg() {
-    var los = !gekozen.keuze || gekozen.keuze === 'open';
-    el('w-drempel').querySelector('h2').textContent = los ? 'Wat maakt een grote keuze voor jou lastig?' : 'Wat maakt die keuze lastig?';
-    el('w-samen').querySelector('h2').textContent = los ? 'Met wie maak je zo’n keuze?' : 'Met wie maak je die keuze?';
+    var los = !gekozen.keuze || gekozen.keuze === 'open', regel = gekozen.keuze === 'geregeld';
+    el('w-drempel').querySelector('h2').textContent = los ? 'Wat maakt een grote keuze voor jou lastig?' : regel ? 'Wat maakt dat lastig?' : 'Wat maakt die keuze lastig?';
+    el('w-samen').querySelector('h2').textContent = los ? 'Met wie maak je zo’n keuze?' : regel ? 'Met wie regel je dat?' : 'Met wie maak je die keuze?';
     toon('w-drempel');
   }
   var volgende = { keuze: vervolg, drempel: function () { toon('w-samen'); }, samen: function () { stuur(false); toon('w-slot'); } };
