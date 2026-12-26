@@ -5,9 +5,8 @@ import { KIT } from './paginas.mjs';
 const vakjeNL = 'Ja, stuur me ook elke zaterdag Keuzes die standhouden, mijn wekelijkse essay. Afmelden kan onder elke mail, met één klik.';
 // Twee knoppen in plaats van een vakje (de drie hulpmiddelen in de test): de eerste knop is hulpmiddel plus nieuwsbrief, de tweede alleen het hulpmiddel.
 // De keuze blijft vrij omdat het hulpmiddel ook zonder nieuwsbrief te krijgen is (AVG art. 7 lid 4). Laat de tweede knop daarom altijd staan.
-const briefNL = (wat) => `Met de eerste knop krijg je ${wat} én elke zaterdag mijn nieuwsbrief Keuzes die standhouden: een kort essay over een grote keuze. Soms schrijf ik daarin ook over mijn boek of mijn werk. Afmelden kan onder elke mail, met één klik.`;
-const kleinKeuzeNL = (wat) => `Je bevestigt eerst je e-mailadres. Met de tweede knop gebruik ik je adres alleen om ${wat} te sturen. ${privacyNL}`;
 const privacyNL = 'Lees de <a href="/privacy/">privacyverklaring</a>.';
+const kleinKeuzeNL = `Keuzes die standhouden is mijn nieuwsbrief: elke zaterdag een kort essay, soms ook over mijn boek of werk. Afmelden kan altijd. Je bevestigt eerst je e-mailadres. ${privacyNL}`;
 const kleinNL = (wat) => `Je bevestigt eerst je e-mailadres. Zonder vinkje gebruik ik je adres alleen om ${wat} te sturen. ${privacyNL}`;
 const bioNL = 'Ik ben Arko Hoondert, financieel levensplanner in Amsterdam en Zeeland. Ik help mensen grote levenskeuzes te maken die standhouden, ook financieel.';
 const bioMagneet = 'Ik ben Arko Hoondert, financieel levensplanner in Amsterdam. Ik help mensen bij grote levenskeuzes: wanneer kan ik stoppen, wat laat ik na, en waar doe ik het voor.';
@@ -34,8 +33,8 @@ export const DOWNLOADS = [
     pil: 'Invuloverzicht · 8 pagina’s', kop: 'Als ik er niet meer ben',
     intro: 'Zet in één avond op papier waar alles ligt en wie wat moet weten. Dan hoeven je naasten niet te zoeken, op het moment dat er al genoeg is.',
     boven: 'Ik stuur het overzicht naar dit adres.',
-    keuze: { beide: 'Stuur het overzicht en de nieuwsbrief', alleen: 'Alleen het overzicht', uitleg: briefNL('het overzicht') },
-    klein: kleinKeuzeNL('het overzicht'), lezers: false,
+    keuze: { beide: 'Stuur het overzicht en de nieuwsbrief', alleen: 'Alleen het overzicht' },
+    klein: kleinKeuzeNL, lezers: false,
     img: 'r-als-ik-er-niet-meer-ben.webp', imgAlt: 'Het invuloverzicht Als ik er niet meer ben als map met tabbladen', og: 'als-ik-er-niet-meer-ben.jpg',
     inhoudKop: 'Wat je krijgt',
     inhoud: ['Tien rubrieken, van “eerst bellen” tot je digitale zaken. Per regel schrijf je op waar iets ligt of wie het weet.', 'Eén pagina voor het gesprek: aan wie je het vertelt en hoe je begint.', 'Eén vaste dag per jaar om het na te lopen.'],
@@ -50,8 +49,8 @@ export const DOWNLOADS = [
     pil: 'E-mailcursus · 5 lessen in 10 dagen', kop: 'Wanneer kan ik stoppen?',
     intro: 'In vijf korte lessen zet je zelf op een rij wat je wilt met je tijd, wat er later binnenkomt en wat je nodig hebt. Je eindigt met één werkblad en je lijst open vragen.',
     boven: 'Je ontvangt vijf lessen per e-mail. In de laatste les vertel ik hoe je verder kunt, zelf of met mij.',
-    keuze: { beide: 'Start de cursus en stuur de nieuwsbrief', alleen: 'Alleen de cursus', uitleg: briefNL('de cursus') },
-    klein: kleinKeuzeNL('de lessen'), lezers: false,
+    keuze: { beide: 'Start de cursus en stuur de nieuwsbrief', alleen: 'Alleen de cursus' },
+    klein: kleinKeuzeNL, lezers: false,
     img: 'r-wanneer-kan-ik-stoppen.webp', imgAlt: 'De e-mailcursus Wanneer kan ik stoppen? als schrift', og: 'wanneer-kan-ik-stoppen.jpg',
     inhoudKop: 'Wat je krijgt',
     inhoud: ['Vijf lessen per e-mail, elk tien tot vijftien minuten.', 'Eén werkblad van twee pagina’s dat je per les verder invult.', 'Het werkblad De drie levensvragen, bij les 1.'],

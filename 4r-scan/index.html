@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://arkohoondert.nl/img/og/4r-scan.jpg">
 <link rel="preload" href="/fonts/spectral-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stijl.css?v=b77fe103">
+<link rel="stylesheet" href="/stijl.css?v=1fc0ec38">
 <script>document.documentElement.className='js'</script>
 <script src="/site.js?v=f6292d0d" defer></script>
 </head>
@@ -153,15 +153,13 @@
       <form class="aanmeld" id="scan-verslag" novalidate style="margin-top:20px">
         <label for="mail-4r">Je e-mailadres</label>
         <div class="rij"><input id="mail-4r" name="email_address" type="email" autocomplete="email" placeholder="naam@voorbeeld.nl"></div>
-        <p class="hulp" id="scan-meesturen" style="margin:10px 0 0">Ik stuur het verslag naar dit adres. Ik stuur alleen mee bij welke poort je begint. Je antwoorden zelf blijven in je browser.</p>
-        <p class="hulp" style="margin:10px 0 0">Met de eerste knop krijg je het verslag én elke zaterdag mijn nieuwsbrief Keuzes die standhouden: een kort essay over een grote keuze. Soms schrijf ik daarin ook over mijn boek of mijn werk. Afmelden kan onder elke mail, met één klik.</p>
         <p id="scan-verslag-melding" class="klein" role="alert" style="margin:12px 0 0;color:var(--polder)"></p>
         <div class="scan-ctas" style="margin-top:16px">
           <button class="knop vol" type="submit" id="scan-stuur" value="brief">Stuur het verslag en de nieuwsbrief</button>
           <button class="sla-over" type="submit" id="scan-stuur-alleen">Alleen het verslag</button>
           <button class="sla-over" type="button" id="scan-sla-over">Nee dank je, toon alleen mijn uitkomst</button>
         </div>
-        <p class="hulp">Je ziet je uitkomst direct, bij elke knop. Voor het verslag bevestig je eerst je e-mailadres. Met Alleen het verslag gebruik ik je adres alleen daarvoor. Lees de <a href="/privacy/">privacyverklaring</a>.</p>
+        <p class="hulp">Keuzes die standhouden is mijn nieuwsbrief: elke zaterdag een kort essay, soms ook over mijn boek of werk. Afmelden kan altijd. Voor het verslag bevestig je eerst je e-mailadres. <span id="scan-meesturen">Ik bewaar alleen je adres en de poort waar je begint.</span> Lees de <a href="/privacy/">privacyverklaring</a>.</p>
       </form>
     </div>
 
@@ -224,7 +222,7 @@
   var TAG_SCAN = {"onderwerp":{"stoppen":27548619,"kinderen":27548620,"besluit":27548621,"geregeld":27548622,"genoeg":27548623,"partner":27548624,"open":27548625},"pijn":[27548626,27548627,27548628,27548629,27548630,27548631,27548632,27548633,27548634,27548635,27548636,27548637]}, OP_MAAT = false || /[?&]proef=1(&|$)/.test(location.search);
   if (OP_MAAT) {
     document.getElementById('scan-belofte').textContent = 'Je ziet je uitkomst altijd, ook als je niets achterlaat. Vraag je het verslag aan, dan bewaar ik je e-mailadres, de keuze die bij je speelt, de poort waar je begint en de ene stelling waar je het laagst op antwoordde. Zo kan ik je verslag op jou afstemmen. Je andere antwoorden blijven in je browser.';
-    document.getElementById('scan-meesturen').textContent = 'Ik stuur het verslag naar dit adres. Ik stuur mee welke keuze bij je speelt, bij welke poort je begint en op welke ene stelling je het laagst antwoordde. Je andere antwoorden blijven in je browser.';
+    document.getElementById('scan-meesturen').textContent = 'Ik bewaar je adres, je keuze, de poort waar je begint en de ene stelling waar je het laagst op antwoordde.';
   }
   var lijst = document.getElementById('scan-lijst');
   VOLGORDE.forEach(function (i) {
