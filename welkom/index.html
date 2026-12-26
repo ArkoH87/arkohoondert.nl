@@ -27,7 +27,7 @@
 <link rel="preload" href="/fonts/spectral-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/stijl.css?v=1fc0ec38">
 <script>document.documentElement.className='js'</script>
-<script src="/site.js?v=22c69062" defer></script>
+<script src="/site.js?v=33a7ddd3" defer></script>
 </head>
 <body>
 <a class="sr" href="#inhoud">Naar de inhoud</a>
@@ -179,7 +179,7 @@
     el('w-boekknop').hidden = !kan; el('w-boeklink').hidden = kan || boekKlaar;
   }
   function meld(p, r, mail, vooraf) {
-    if (!r.url) { p.textContent = 'Het versturen lukte niet. Probeer het nog eens' + (mail ? ', of mail me op arko@arkohoondert.nl.' : '.'); return; }
+    if (!r.url) { p.textContent = 'Het versturen lukte niet. Probeer het nog eens' + (mail ? ', of mail me op info@arkohoondert.nl.' : '.'); return; }
     p.textContent = (vooraf || '') + 'Kit, het programma waarmee ik mail, wil eerst zeker weten dat je geen robot bent. ';
     var l = document.createElement('a'); l.href = r.url; l.target = '_blank'; l.rel = 'noopener'; l.textContent = 'Bevestig dat hier';
     p.appendChild(l); p.appendChild(document.createTextNode('. Daarna is het geregeld.'));

@@ -300,7 +300,7 @@
       if (pijn > -1) data.append('tags[]', TAG_SCAN.pijn[pijn]);
     }
     if (metBrief) data.append('tags[]', TAG_NIEUWSBRIEF);
-    var mislukt = 'Het versturen lukte niet. Je uitkomst staat hieronder. Wil je het verslag toch? Mail me op arko@arkohoondert.nl.';
+    var mislukt = 'Het versturen lukte niet. Je uitkomst staat hieronder. Wil je het verslag toch? Mail me op info@arkohoondert.nl.';
     fetch('https://app.kit.com/forms/' + KIT_SCAN + '/subscriptions', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json().catch(function () { return {}; }) : { status: 'failed' }; })
       .then(function (j) { uitkomst(j.status === 'failed' ? mislukt : 'Kijk in je mail en bevestig je adres. Daarna stuur ik je het verslag bij ' + P[laagst].naam + '.'); })

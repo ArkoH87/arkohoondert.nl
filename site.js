@@ -106,7 +106,7 @@
 (function () {
   var ROUTES = [
     { aan: 'true' === 'true', form: '10201840', sleutel: 'ah-welkom', naar: '/welkom/' },
-    { aan: 'false' === 'true', form: '10233835', sleutel: 'ah-wachtlijst', naar: '/cursus/bedankt/' }
+    { aan: 'true' === 'true', form: '10233835', sleutel: 'ah-wachtlijst', naar: '/cursus/bedankt/' }
   ];
   if (document.documentElement.lang !== 'nl' || !window.fetch) return;
   document.addEventListener('submit', function (e) {

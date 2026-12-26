@@ -19,7 +19,7 @@ Het script leest de bronnen in `_bron/` en de essays in `waarvoor-doe-je-het/_ed
 | `_bron/site.js` | Zoeken en bladeren in essays, prijshulp op Levensplanning |
 | `_bron/essays.json` | Per essay: onderwerp (een van de zes: Waarvoor, Zekerheid, Gewoonte, Genoeg, Samen, Uitstel), korte omschrijving en Engelse titel |
 | `_bron/downloads.mjs` | De gratis downloads onder /resources/ en /en/guide/ |
-| `_bron/welkom.mjs`, `_bron/wachtlijst.mjs` | De drie klikvragen na aanmelden: `/welkom/` voor de nieuwsbrief, `/cursus/bedankt/` voor de wachtlijst (staat uit zolang `WACHTLIJST.direct` in `_bron/paginas.mjs` false is; `?voorbeeld` toont de vragen zonder iets te versturen) |
+| `_bron/welkom.mjs`, `_bron/wachtlijst.mjs` | De drie klikvragen na aanmelden: `/welkom/` voor de nieuwsbrief, `/cursus/bedankt/` voor de wachtlijst (uit te zetten met `WACHTLIJST.direct` in `_bron/paginas.mjs`; `?voorbeeld` toont de vragen zonder iets te versturen) |
 | `_bron/losse.mjs` | Pagina's waar Kit naartoe stuurt (bedankt, bevestigd, check je inbox, downloadpagina's) |
 | `_bron/doorverwijzingen.mjs` | Oude adressen die doorsturen naar de nieuwe |
 | `_bron/4r-scan.html` | De 4R-scan |
@@ -85,7 +85,7 @@ Het vakje voor de nieuwsbrief op de downloadpagina's is vrijwillig en staat leeg
 
 ## Juridisch
 
-- Algemene voorwaarden versie 1.1 en privacyverklaring versie 1.3 staan als pagina en als pdf (`algemene-voorwaarden-arko-hoondert.pdf`, `privacyverklaring-arko-hoondert.pdf`). De vorige versies blijven bereikbaar met `-v1.0.pdf`, `-v1.1.pdf` en `-v1.2.pdf`.
+- Algemene voorwaarden versie 1.2 en privacyverklaring versie 1.5 staan als pagina en als pdf (`algemene-voorwaarden-arko-hoondert.pdf`, `privacyverklaring-arko-hoondert.pdf`). De vorige versies blijven bereikbaar met `-v1.0.pdf`, `-v1.1.pdf`, `-v1.2.pdf`, `-v1.3.pdf` en `-v1.4.pdf`.
 - Nieuwe pdf maken: bouw de site, open `/voorwaarden/` of `/privacy/` lokaal en print naar pdf (headless Chrome met `--print-to-pdf --no-pdf-header-footer`).
 
 ## Meten en vindbaarheid

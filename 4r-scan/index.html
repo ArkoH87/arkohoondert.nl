@@ -26,7 +26,7 @@
 <link rel="preload" href="/fonts/spectral-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/stijl.css?v=1fc0ec38">
 <script>document.documentElement.className='js'</script>
-<script src="/site.js?v=22c69062" defer></script>
+<script src="/site.js?v=33a7ddd3" defer></script>
 </head>
 <body>
 <a class="sr" href="#inhoud">Naar de inhoud</a>
@@ -332,7 +332,7 @@
       if (pijn > -1) data.append('tags[]', TAG_SCAN.pijn[pijn]);
     }
     if (metBrief) data.append('tags[]', TAG_NIEUWSBRIEF);
-    var mislukt = 'Het versturen lukte niet. Je uitkomst staat hieronder. Wil je het verslag toch? Mail me op arko@arkohoondert.nl.';
+    var mislukt = 'Het versturen lukte niet. Je uitkomst staat hieronder. Wil je het verslag toch? Mail me op info@arkohoondert.nl.';
     fetch('https://app.kit.com/forms/' + KIT_SCAN + '/subscriptions', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json().catch(function () { return {}; }) : { status: 'failed' }; })
       .then(function (j) { uitkomst(j.status === 'failed' ? mislukt : 'Kijk in je mail en bevestig je adres. Daarna stuur ik je het verslag bij ' + P[laagst].naam + '.'); })
