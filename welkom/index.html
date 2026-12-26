@@ -63,6 +63,7 @@
   <section class="w-stap" id="w-slot">
    <h2 id="w-slotkop">Zaterdag krijg je je eerste essay.</h2>
    <p id="w-slotregel" hidden></p>
+   <p class="klein" id="w-slotmeld" role="status" hidden></p>
    <p>De welkomstmail is onderweg. Daarna krijg je elke zaterdagochtend één essay.</p>
    <div class="w-boek" id="w-slotboek">
     <img src="/img/boek-nl.webp" alt="Het boek Keuzes die standhouden van Arko Hoondert, in een groene band" width="936" height="1240" loading="lazy">
@@ -122,8 +123,9 @@
     var kop = el(id).querySelector('h2'); if (kop) { kop.setAttribute('tabindex', '-1'); kop.focus({ preventScroll: true }); }
   }
   // Kit houdt een bezoeker tegen die kort na elkaar een paar keer iets verstuurt (controle "ben je geen robot").
-  // Daarom gaan de antwoorden niet per klik weg, maar in één verzending: samen met het aanbod, of bij het weggaan.
-  var verstuurd = false, boekKlaar = false;
+  // Daarom gaan de antwoorden niet per klik weg, maar samen: met het aanbod, bij "Nee, dank je" of bij het weggaan.
+  // Eén keer mag het tussendoor: wie halverwege naar een andere app gaat, komt misschien niet terug.
+  var weg = {}, pogingen = 0, tussendoor = false, controle = false, boekKlaar = false;
   function kitUrl(form) { return 'https://app.kit.com/forms/' + form + '/subscriptions'; }
   function pakket(tags) {
     var data = new FormData();
@@ -131,38 +133,51 @@
     tags.forEach(function (t) { if (t) data.append('tags[]', t); });
     return data;
   }
-  // De antwoorden die nog niet weg zijn, plus wat er nu bij komt. Wie dit aanroept, verstuurt ze ook.
-  function metAntwoorden(extra) {
-    var t = [];
-    if (!verstuurd) ['keuze', 'drempel', 'samen'].forEach(function (v) { var id = (TAGS[v] || {})[gekozen[v]]; if (id) t.push(id); });
-    verstuurd = true;
-    return t.concat(extra || []);
+  // De antwoorden die nog niet weg zijn. Wie dit aanroept, verstuurt ze ook; terug() zet ze weer klaar als dat niet lukte.
+  function antwoorden() {
+    var nu = ['keuze', 'drempel', 'samen'].filter(function (v) { return !weg[v] && (TAGS[v] || {})[gekozen[v]]; });
+    nu.forEach(function (v) { weg[v] = true; });
+    return { tags: nu.map(function (v) { return TAGS[v][gekozen[v]]; }), terug: function () { nu.forEach(function (v) { weg[v] = false; }); } };
   }
   // Geeft { ok, url }: url is de controlepagina van Kit als Kit eerst wil weten dat het geen robot is.
   function stuur(form, tags) {
     if (voorbeeld || !form || !adres) return Promise.resolve({ ok: false });
-    return fetch(kitUrl(form), { method: 'POST', body: pakket(tags), headers: { Accept: 'application/json' } })
+    pogingen++;
+    // keepalive: de verzending loopt door als de pagina intussen sluit
+    return fetch(kitUrl(form), { method: 'POST', body: pakket(tags), keepalive: true, headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : {}; })
       .then(function (j) { return { ok: j.status === 'success', url: j.status === 'quarantined' && String(j.url || '').indexOf('https://app.kit.com/') === 0 ? j.url : '' }; })
       .catch(function () { return { ok: false }; });
   }
-  // Zonder wachten op antwoord: voor wie het aanbod afslaat of de pagina verlaat.
-  function stuurRest() {
-    if (voorbeeld || !FORM || !adres || verstuurd) return;
-    var t = metAntwoorden(); boekknop();
-    if (!t.length) return;
-    var d = pakket(t), ok = false;
-    try { ok = navigator.sendBeacon && navigator.sendBeacon(kitUrl(FORM), d); } catch (e) {}
-    if (!ok) fetch(kitUrl(FORM), { method: 'POST', body: d, keepalive: true }).catch(function () {});
+  // De antwoorden zonder aanbod. Wil Kit eerst zijn controle, dan staat dat in het slot; tussendoor niet, dan gaan ze later opnieuw mee.
+  function stuurRest(halverwege) {
+    if (voorbeeld || !FORM || !adres) return;
+    var p = antwoorden(); if (!p.tags.length) return;
+    if (halverwege) tussendoor = true;
+    stuur(FORM, p.tags).then(function (r) {
+      if (r.ok) return;
+      if (halverwege || !r.url) { p.terug(); return; }
+      controle = true; boekknop();
+      el('w-slotmeld').hidden = false;
+      meld(el('w-slotmeld'), r, false, 'Je antwoorden zijn nog niet bewaard. ');
+    });
   }
-  // Het boek in het slot is één klik zolang er nog niets is verstuurd; daarna een gewone link naar de boekpagina.
+  // De pagina sluit: geen tijd om op antwoord te wachten.
+  function stuurWeg() {
+    if (voorbeeld || !FORM || !adres) return;
+    var p = antwoorden(); if (!p.tags.length) return;
+    var ok = false;
+    try { ok = navigator.sendBeacon && navigator.sendBeacon(kitUrl(FORM), pakket(p.tags)); } catch (e) {}
+    if (ok) { pogingen++; boekknop(); } else stuur(FORM, p.tags);
+  }
+  // Het boek in het slot is één klik zolang er hooguit één keer iets is verstuurd; daarna een gewone link naar de boekpagina.
   function boekknop() {
-    var kan = !verstuurd && !boekKlaar;
+    var kan = pogingen < 2 && !controle && !boekKlaar;
     el('w-boekknop').hidden = !kan; el('w-boeklink').hidden = kan || boekKlaar;
   }
-  function meld(p, r, mail) {
+  function meld(p, r, mail, vooraf) {
     if (!r.url) { p.textContent = 'Het versturen lukte niet. Probeer het nog eens' + (mail ? ', of mail me op arko@arkohoondert.nl.' : '.'); return; }
-    p.textContent = 'Kit, het programma waarmee ik mail, wil eerst zeker weten dat je geen robot bent. ';
+    p.textContent = (vooraf || '') + 'Kit, het programma waarmee ik mail, wil eerst zeker weten dat je geen robot bent. ';
     var l = document.createElement('a'); l.href = r.url; l.target = '_blank'; l.rel = 'noopener'; l.textContent = 'Bevestig dat hier';
     p.appendChild(l); p.appendChild(document.createTextNode('. Daarna is het geregeld.'));
   }
@@ -184,9 +199,8 @@
           : '<p>Mijn boek gaat over keuzes die op papier kloppen en in het leven toch omvallen. En over de vier poorten waar elke grote keuze doorheen moet.</p>')
         + '</div></div>' + knoppen('Geef me een seintje');
     }
-    // Was het boek het aanbod, dan valt er in het slot niets meer te klikken en kunnen de antwoorden meteen weg.
-    // Was het een hulpmiddel, dan wachten ze: het boek in het slot kan nog mee in dezelfde verzending.
-    var nee = function () { if (!a) stuurRest(); slot(''); };
+    // Meteen versturen, zolang de lezer er nog is: dan is de controle van Kit in het slot te tonen.
+    var nee = function () { stuurRest(); slot(''); };
     el('w-nee').addEventListener('click', nee);
     el('w-sluit').addEventListener('click', nee);
     var ja = el('w-ja');
@@ -194,12 +208,12 @@
       ja.disabled = true;
       var form = a ? a.form : FORM, klaar = a ? 'Onderweg. Kijk zo in je mail.' : 'Genoteerd. Je hoort het als eerste.';
       if (voorbeeld || !form || (!a && !TAG_BOEK)) { slot(voorbeeld ? 'Voorbeeld: er is niets verstuurd.' : ''); return; }
-      var was = verstuurd;
-      stuur(form, metAntwoorden(a ? [] : [TAG_BOEK])).then(function (r) {
-        if (r.ok) { slot(klaar); return; }
+      var p = antwoorden();
+      stuur(form, p.tags.concat(a ? [] : [TAG_BOEK])).then(function (r) {
+        if (r.ok) { if (a) pogingen = 2; slot(klaar); return; } // na een hulpmiddel is het boek een link
         meld(el('w-meld'), r, true);
-        if (r.url) { el('w-nee').textContent = 'Verder'; return; } // de verzending wacht bij Kit op de controle
-        verstuurd = was; ja.disabled = false;
+        if (r.url) { controle = true; el('w-nee').textContent = 'Verder'; return; } // de verzending wacht bij Kit op de controle
+        p.terug(); ja.disabled = false;
       });
     });
     toon('w-aanbod');
@@ -223,7 +237,7 @@
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.over) { volgende[b.dataset.over](); return; }
     if (!b.dataset.v) return;
-    gekozen[b.dataset.v] = b.dataset.a; // gaat pas weg met het aanbod of bij het weggaan (zie stuurRest)
+    gekozen[b.dataset.v] = b.dataset.a; // gaat pas weg met het aanbod of bij het weggaan (zie stuurRest en stuurWeg)
     volgende[b.dataset.v]();
   });
   // Het boek in het slot: één klik, het adres is al bekend.
@@ -232,17 +246,22 @@
     var k = el('w-boekknop'), m = el('w-boekmeld');
     k.disabled = true;
     if (voorbeeld || !FORM || !TAG_BOEK) { k.hidden = true; m.textContent = voorbeeld ? 'Voorbeeld: er is niets verstuurd.' : 'Genoteerd. Je hoort het als eerste.'; return; }
-    var was = verstuurd;
-    stuur(FORM, metAntwoorden([TAG_BOEK])).then(function (r) {
+    var p = antwoorden();
+    stuur(FORM, p.tags.concat([TAG_BOEK])).then(function (r) {
       if (r.ok) { boekKlaar = true; boekknop(); m.textContent = 'Genoteerd. Je hoort het als eerste.'; return; }
       meld(m, r, false);
       if (r.url) { boekKlaar = true; boekknop(); return; }
-      verstuurd = was; k.disabled = false;
+      p.terug(); k.disabled = false;
     });
   });
   // Wie weggaat zonder het aanbod te beantwoorden, of het slot laat staan: de antwoorden gaan alsnog mee.
-  window.addEventListener('pagehide', stuurRest);
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && !el('w-slot').hidden) stuurRest(); });
+  window.addEventListener('pagehide', stuurWeg);
+  // Op een telefoon sluit de pagina vaak zonder pagehide: naar een andere app en niet meer terug.
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    var inSlot = !el('w-slot').hidden;
+    if (inSlot || !tussendoor) stuurRest(!inSlot);
+  });
   el('w-intro').hidden = false;
   el('w-balk').hidden = false;
   if (!FORM) el('w-concept').hidden = false;
