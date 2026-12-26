@@ -2,7 +2,7 @@
 // De adressen blijven gelijk, omdat ze in Kit en in de mails staan.
 import { WELKOMPAGINA } from './welkom.mjs';
 const BOOK = 'https://calendar.app.google/uK1NGzYM1U4datPM6';
-const wekelijks = 'Dezelfde link staat in je mail, zodat je hem later terugvindt. Heb je het vakje aangevinkt, dan krijg je voortaan ook elke zaterdag mijn essay. Afmelden kan onder elke mail, met één klik.';
+const wekelijks = 'Dezelfde link staat in je mail, zodat je hem later terugvindt. Heb je ook voor mijn nieuwsbrief gekozen, dan krijg je die elke zaterdag. Afmelden kan onder elke mail, met één klik.';
 const dl = (pad, titel, kop, intro, pdf, knop, vraag, ga = ['Plan een gratis kennismaking', BOOK]) => ({
   lang: 'nl', pad, titel: `${titel} · Arko Hoondert`, h: `
  <p class="lab">Gelukt</p>
@@ -85,7 +85,7 @@ export const LOSSE = [
  <h1>Je verslag is onderweg.</h1>
  <p class="intro">Je adres is bevestigd. Het verslag bij jouw poort komt zo in je inbox: wat je uitkomst betekent, drie vragen om verder te komen en één oefening van twintig minuten.</p>
  <p><a class="pijl" href="/4r-scan/">Terug naar de 4R-scan →</a></p>
- <p class="klein">Heb je het vakje aangevinkt, dan krijg je voortaan ook elke zaterdag mijn essay. Afmelden kan onder elke mail, met één klik.</p>
+ <p class="klein">Heb je ook voor mijn nieuwsbrief gekozen, dan krijg je die elke zaterdag. Afmelden kan onder elke mail, met één klik.</p>
  <div class="blok stapel"><h2 style="font-size:26px">Wil je je uitkomst samen doornemen?</h2><p><a class="pijl" href="${BOOK}">Plan een gratis kennismaking →</a></p></div>` },
   dl('/gratis/geven-met-belastingvoordeel/download/', 'Geven met belastingvoordeel', 'Hier is je gids.',
     'Begin bij hoofdstuk 1, In één oogopslag. Daar zie je in twee pagina’s welke route bij jou past. Daarna sla je het hoofdstuk open dat over jouw situatie gaat.',
