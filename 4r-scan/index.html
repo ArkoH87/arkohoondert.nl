@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://arkohoondert.nl/img/og/4r-scan.jpg">
 <link rel="preload" href="/fonts/spectral-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/stijl.css?v=5d4cccda">
+<link rel="stylesheet" href="/stijl.css?v=b77fe103">
 <script>document.documentElement.className='js'</script>
 <script src="/site.js?v=f6292d0d" defer></script>
 </head>
@@ -154,13 +154,14 @@
         <label for="mail-4r">Je e-mailadres</label>
         <div class="rij"><input id="mail-4r" name="email_address" type="email" autocomplete="email" placeholder="naam@voorbeeld.nl"></div>
         <p class="hulp" id="scan-meesturen" style="margin:10px 0 0">Ik stuur het verslag naar dit adres. Ik stuur alleen mee bij welke poort je begint. Je antwoorden zelf blijven in je browser.</p>
-        <label class="vinkje"><input type="checkbox" id="scan-nb">Ja, stuur me ook elke zaterdag Keuzes die standhouden, mijn wekelijkse essay. Afmelden kan onder elke mail, met één klik.</label>
+        <p class="hulp" style="margin:10px 0 0">Met de eerste knop krijg je het verslag én elke zaterdag mijn nieuwsbrief Keuzes die standhouden: een kort essay over een grote keuze. Soms schrijf ik daarin ook over mijn boek of mijn werk. Afmelden kan onder elke mail, met één klik.</p>
         <p id="scan-verslag-melding" class="klein" role="alert" style="margin:12px 0 0;color:var(--polder)"></p>
         <div class="scan-ctas" style="margin-top:16px">
-          <button class="knop vol" type="submit" id="scan-stuur">Stuur het verslag en toon mijn uitkomst</button>
+          <button class="knop vol" type="submit" id="scan-stuur" value="brief">Stuur het verslag en de nieuwsbrief</button>
+          <button class="sla-over" type="submit" id="scan-stuur-alleen">Alleen het verslag</button>
           <button class="sla-over" type="button" id="scan-sla-over">Nee dank je, toon alleen mijn uitkomst</button>
         </div>
-        <p class="hulp">Je bevestigt eerst je e-mailadres, daarna komt het verslag. Lees de <a href="/privacy/">privacyverklaring</a>.</p>
+        <p class="hulp">Je ziet je uitkomst direct, bij elke knop. Voor het verslag bevestig je eerst je e-mailadres. Met Alleen het verslag gebruik ik je adres alleen daarvoor. Lees de <a href="/privacy/">privacyverklaring</a>.</p>
       </form>
     </div>
 
@@ -304,9 +305,9 @@
   });
 
   // Stap 2: het tussenscherm. De uitkomst is in beide gevallen gelijk.
-  var verslag = document.getElementById('scan-verslag'), stuur = document.getElementById('scan-stuur');
+  var verslag = document.getElementById('scan-verslag'), stuur = document.getElementById('scan-stuur'), stuurAlleen = document.getElementById('scan-stuur-alleen');
   var meld = document.getElementById('scan-verslag-melding'), verstuurd = document.getElementById('scan-verstuurd');
-  if (!KIT_SCAN) { stuur.disabled = true; meld.textContent = 'Concept: het verslag per mail staat nog niet aan.'; }
+  if (!KIT_SCAN) { stuur.disabled = stuurAlleen.disabled = true; meld.textContent = 'Concept: het verslag per mail staat nog niet aan.'; }
   function uitkomst(regel) {
     verstuurd.textContent = regel || ''; verstuurd.hidden = !regel;
     tussen.hidden = true;
@@ -319,8 +320,10 @@
     var adres = document.getElementById('mail-4r');
     if (!adres.value || !adres.checkValidity()) { meld.textContent = 'Vul een geldig e-mailadres in, of kies voor alleen de uitkomst.'; adres.focus(); return; }
     meld.textContent = '';
-    stuur.disabled = true;
-    // Naar Kit gaan het adres, de poort waar je begint en, als het vakje is aangevinkt, de toestemming voor de nieuwsbrief.
+    // Alleen de knop met de nieuwsbrief erin geeft toestemming. Is niet bekend welke knop het was, dan alleen het verslag.
+    var metBrief = !!e.submitter && e.submitter === stuur;
+    stuur.disabled = stuurAlleen.disabled = true;
+    // Naar Kit gaan het adres, de poort waar je begint en, met de eerste knop, de toestemming voor de nieuwsbrief.
     // Met het verslag op maat ook het onderwerp en het ene pijnpunt. Alles in één verzending.
     var data = new FormData();
     data.append('email_address', adres.value);
@@ -330,13 +333,13 @@
       if (onderwerp) data.append('tags[]', onderwerp);
       if (pijn > -1) data.append('tags[]', TAG_SCAN.pijn[pijn]);
     }
-    if (document.getElementById('scan-nb').checked) data.append('tags[]', TAG_NIEUWSBRIEF);
+    if (metBrief) data.append('tags[]', TAG_NIEUWSBRIEF);
     var mislukt = 'Het versturen lukte niet. Je uitkomst staat hieronder. Wil je het verslag toch? Mail me op arko@arkohoondert.nl.';
     fetch('https://app.kit.com/forms/' + KIT_SCAN + '/subscriptions', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
       .then(function (r) { return r.ok ? r.json().catch(function () { return {}; }) : { status: 'failed' }; })
       .then(function (j) { uitkomst(j.status === 'failed' ? mislukt : 'Kijk in je mail en bevestig je adres. Daarna stuur ik je het verslag bij ' + P[laagst].naam + '.'); })
       .catch(function () { uitkomst(mislukt); })
-      .then(function () { stuur.disabled = false; });
+      .then(function () { stuur.disabled = stuurAlleen.disabled = false; });
   });
   document.getElementById('scan-kopieer').addEventListener('click', function () {
     var meld = document.getElementById('scan-gekopieerd');
