@@ -25,7 +25,7 @@ export const NIET_IN_OVERZICHT=['drieLevensvragen',...GEPARKEERD];
 // direct: de site verstuurt het nieuwsbriefformulier zelf en gaat door naar /welkom/ (in Kit staat het formulier op Auto-confirm).
 // form: eigen Kit-formulier voor de antwoorden, zonder mail. De getallen daaronder zijn de Kit-tags per antwoord.
 export const WELKOM={direct:true,form:10349943,
- keuze:{stoppen:27519835,kinderen:27519836,huis:27519837,nalaten:27519838,geregeld:27891924,open:27519839},
+ keuze:{stoppen:27519835,kinderen:27519836,huis:27519837,nalaten:27519838,geregeld:27891924,alles:27892012,open:27519839},
  drempel:{richting:27519840,rust:27519841,ritme:27519842,ruimte:27519843},
  samen:{alleen:27519844,partner:27519845,familie:27519846},
  // boek: tag interesse:boek, voor wie om een seintje vraagt als het boek er is

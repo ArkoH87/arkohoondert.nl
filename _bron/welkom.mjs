@@ -37,7 +37,9 @@ const script = `
     stoppen: { kop: 'Wanneer kan ik stoppen?', tekst: '{D} een korte cursus per mail. Vijf lessen in tien dagen, elk met één korte opdracht. Aan het eind heb je je eigen werkblad en je lijst open vragen. Het is uitleg en geen persoonlijk advies.', knop: 'Stuur mij de eerste les', form: KIT.stoppen },
     kinderen: { kop: 'Je kind helpen zonder jezelf tekort te doen', tekst: '{D} een gespreksleidraad. Acht vragen voordat je een bedrag noemt. Eerst voor jou en je partner, dan voor het gesprek met je kind.', knop: 'Stuur mij de gespreksleidraad', form: KIT.kinderen },
     nalaten: { kop: 'Wat wil ik nalaten?', tekst: '{D} een vragenlijst. Tien vragen voor je naar de notaris gaat. In twintig minuten weet je wat je wilt, wat je nog niet weet en wat je gaat vragen.', knop: 'Stuur mij de vragenlijst', form: KIT.nalaten },
-    geregeld: { kop: 'Als ik er niet meer ben', tekst: '{D} een invuloverzicht. In één avond zet je op papier waar alles ligt en wie wat moet weten. Zonder wachtwoorden of pincodes.', knop: 'Stuur mij het overzicht', form: KIT.geregeld }
+    geregeld: { kop: 'Als ik er niet meer ben', tekst: '{D} een invuloverzicht. In één avond zet je op papier waar alles ligt en wie wat moet weten. Zonder wachtwoorden of pincodes.', knop: 'Stuur mij het overzicht', form: KIT.geregeld },
+    // geen hulpmiddel maar een link: er gaat geen mail uit, alleen de antwoorden
+    alles: { kop: 'Een levensplan dat standhoudt', tekst: 'Met een levensplan zetten we alles op een rij. Eerst hoe je wilt leven, daarna wat dat betekent voor je geld. En of het standhoudt als het leven anders loopt. De kennismaking duurt twintig minuten en is gratis.', knop: 'Bekijk hoe het werkt', link: '/levensplanning/' }
   };
   var boekGezien = false;
   var gekozen = {};
@@ -115,7 +117,7 @@ const script = `
   // Eén stap met een kruisje, vóór het dankscherm: het hulpmiddel dat bij vraag 1 past, en anders het boek.
   function aanbod() {
     var a = AANBOD[gekozen.keuze];
-    if (a && !a.form) a = null; // het hulpmiddel staat nog niet aan: dan het boek
+    if (a && !a.form && !a.link) a = null; // het hulpmiddel staat nog niet aan: dan het boek
     var zin = ZIN[gekozen.drempel] || '';
     var sluit = '<button class="w-sluit" type="button" id="w-sluit" aria-label="Sluiten">×</button>';
     var knoppen = function (tekst) { return '<p class="w-knoppen"><button class="knop" type="button" id="w-ja">' + tekst + '</button><button class="w-over" type="button" id="w-nee">Nee, dank je</button></p><p class="klein" id="w-meld" role="status"></p>'; };
@@ -136,6 +138,8 @@ const script = `
     el('w-sluit').addEventListener('click', nee);
     var ja = el('w-ja');
     ja.addEventListener('click', function () {
+      // Levensplanning opent in een nieuw tabblad; hier blijft het slot staan, ook voor de controle van Kit.
+      if (a && a.link) { window.open(a.link, '_blank', 'noopener'); nee(); return; }
       ja.disabled = true;
       var form = a ? a.form : FORM, klaar = a ? 'Onderweg. Kijk zo in je mail.' : 'Genoteerd. Je hoort het als eerste.';
       if (voorbeeld || !form || (!a && !TAG_BOEK)) { slot(voorbeeld ? 'Voorbeeld: er is niets verstuurd.' : ''); return; }
@@ -158,7 +162,7 @@ const script = `
   }
   // Vraag 2 en 3 gaan over "die keuze". Wie bij vraag 1 niets bepaalds koos, iets anders bedoelde of oversloeg, krijgt ze over een grote keuze in het algemeen.
   function vervolg() {
-    var los = !gekozen.keuze || gekozen.keuze === 'open', regel = gekozen.keuze === 'geregeld';
+    var los = !gekozen.keuze || gekozen.keuze === 'open', regel = gekozen.keuze === 'geregeld' || gekozen.keuze === 'alles';
     el('w-drempel').querySelector('h2').textContent = los ? 'Wat maakt een grote keuze voor jou lastig?' : regel ? 'Wat maakt dat lastig?' : 'Wat maakt die keuze lastig?';
     el('w-samen').querySelector('h2').textContent = los ? 'Met wie maak je zo’n keuze?' : regel ? 'Met wie regel je dat?' : 'Met wie maak je die keuze?';
     toon('w-drempel');
@@ -217,6 +221,7 @@ export const WELKOMPAGINA = {
     optie('keuze', 'huis', 'Het huis: blijven, aflossen of verhuizen'),
     optie('keuze', 'nalaten', 'Wat ik nalaat'),
     optie('keuze', 'geregeld', 'Goed regelen voor als mij iets overkomt'),
+    optie('keuze', 'alles', 'Alles goed geregeld: mijn leven en mijn geld in één plan'),
     optie('keuze', 'open', 'Iets anders, of nog niets bepaalds')])}${vraag(2, 'drempel', 'Wat maakt die keuze lastig?', [
     optie('drempel', 'richting', 'Ik weet niet goed wat ik wil'),
     optie('drempel', 'rust', 'Ik ben bang dat het tegenzit'),
@@ -250,7 +255,7 @@ export const WELKOMPAGINA = {
    <p><a class="pijl" href="/4r-scan/">Of doe de 4R-scan: in drie minuten zie je waar je begint →</a></p>
    <p><a class="pijl" href="/">Terug naar home →</a></p>
   </section>
-  <p class="klein" id="w-klein" hidden>Overslaan mag. Je antwoorden bewaar ik bij je inschrijving. Ik gebruik ze om te kiezen waarover ik schrijf en welk hulpmiddel ik je laat zien. <a href="/privacy/">Lees de privacyverklaring</a>.</p>
+  <p class="klein" id="w-klein" hidden>Overslaan mag. Je antwoorden bewaar ik bij je inschrijving. Ik gebruik ze om te kiezen waarover ik schrijf en wat ik je laat zien. <a href="/privacy/">Lees de privacyverklaring</a>.</p>
   <p class="klein conceptregel" id="w-concept" hidden>Concept: de antwoorden worden nog niet bewaard.</p>
  </div>
 </div>${script}` };
