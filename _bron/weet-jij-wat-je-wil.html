@@ -447,25 +447,36 @@
   }
 
   // Wanneer kijk je opnieuw: over een half jaar of een jaar. Dan een mail via Kit, of een herinnering in de eigen agenda.
-  // Voor de mail gaan alleen het adres en één tag naar Kit, via het formulier zonder mail (WELKOM.form). Geen antwoorden, geen nieuwsbrief.
-  var KIT_MAIL = 'https://app.kit.com/forms/{{KIT_ANTWOORDEN}}/subscriptions', TAG_MAIL = { 6: '{{TAG_HALFJAAR}}', 12: '{{TAG_JAAR}}' };
+  // Twee knoppen, net als bij de hulpmiddelen: met of zonder nieuwsbrief. Laat de tweede altijd staan, anders is de toestemming niet vrij.
+  // Zonder: adres en tag naar het formulier zonder mail (WELKOM.form). Met: alles in één keer naar het nieuwsbriefformulier. De antwoorden gaan nooit mee.
+  function kitUrl(form) { return 'https://app.kit.com/forms/' + form + '/subscriptions'; }
+  var TAG_MAIL = { 6: '{{TAG_HALFJAAR}}', 12: '{{TAG_JAAR}}' };
+  var lezerHer = function () {};
   function herinner() {
     var titel = 'Weet jij wat je wil? Lees je blad terug', tekst = 'Pak je blad erbij. Klopt je manifest nog? Doe de oefening daarna opnieuw: https://arkohoondert.nl/weet-jij-wat-je-wil/';
-    var m = el('p', 'klein'), zeg = el('p', 'klein'), mm = el('p', 'klein'), pillen = el('div', 'wj-pillen'), f = el('form', 'mail'), i = el('input'), l = el('label', 'verborgen', 'E-mailadres'), k = el('button', 'knop', 'Stuur mij een herinnering');
+    var m = el('p', 'klein'), zeg = el('p', 'klein'), mm = el('p', 'klein'), pillen = el('div', 'wj-pillen'), f = el('form', 'mail'), i = el('input'), l = el('label', 'verborgen', 'E-mailadres'), k = el('button', 'knop', 'Herinnering én nieuwsbrief'), k2 = el('button', 'knop rand', 'Alleen de herinnering'), uitleg = el('span'), met;
     [m, zeg, mm].forEach(function (x) { x.setAttribute('role', 'status'); });
     function kies(n) { D.over = n; D.datum = overMaanden(n); zeg.textContent = 'Dat is op ' + datum(D.datum) + '. De datum staat op je blad.'; var h = vak.querySelectorAll('.wj-blad h3'); if (h.length) h[h.length - 1].nextSibling.textContent = datum(D.datum); }
     [[6, 'Over een half jaar'], [12, 'Over een jaar']].forEach(function (o) { pillen.appendChild(el('label', 'wj-pil', [radio('over', o[0], D.over === o[0], function () { kies(o[0]); }), el('span', '', o[1])])); });
     kies(D.over);
-    i.type = 'email'; i.id = 'm-wj-her'; i.name = 'email_address'; i.required = true; i.placeholder = 'E-mailadres'; i.autocomplete = 'email'; l.htmlFor = i.id; k.type = 'submit';
+    i.type = 'email'; i.id = 'm-wj-her'; i.name = 'email_address'; i.required = true; i.placeholder = 'E-mailadres'; i.autocomplete = 'email'; l.htmlFor = i.id; k.type = k2.type = 'submit';
+    k.addEventListener('click', function () { met = true; }); k2.addEventListener('click', function () { met = false; });
     try { i.value = sessionStorage.getItem('ah-welkom') || ''; } catch (e) {}
-    f.action = KIT_MAIL; f.method = 'post'; [l, i, k].forEach(function (x) { f.appendChild(x); });
-    function klaar() { f.hidden = true; mm.textContent = 'Genoteerd. Rond ' + D.herinnerd + ' krijg je een mail van me.'; }
+    f.method = 'post'; [l, i, k, k2].forEach(function (x) { f.appendChild(x); });
+    // Wie de nieuwsbrief al krijgt, ziet alleen de knop voor de herinnering.
+    lezerHer = function () { k.hidden = !!D.leest; k2.textContent = D.leest ? 'Stuur mij een herinnering' : 'Alleen de herinnering'; uitleg.textContent = 'De herinnering is één mail, met een link naar de oefening.' + (D.leest ? '' : ' Mijn nieuwsbrief komt elke zaterdag en afmelden kan altijd.') + ' Je antwoorden gaan niet mee. Lees de '; };
+    lezerHer();
+    function klaar() {
+      f.hidden = true; mm.textContent = 'Genoteerd. Rond ' + D.herinnerd + ' krijg je een mail van me.' + (D.nieuw ? ' Zaterdag krijg je mijn nieuwsbrief. ' : '');
+      if (D.nieuw) { var a = el('a', '', 'Beantwoord drie korte vragen'); a.href = '/welkom/'; mm.appendChild(a); mm.appendChild(document.createTextNode(', dan weet ik waar je mee bezig bent.')); }
+    }
     f.addEventListener('submit', function (e) {
-      e.preventDefault(); k.disabled = true; mm.textContent = 'Een moment.';
-      var pak = new FormData(), dag = datum(D.datum); pak.append('email_address', i.value); pak.append('tags[]', TAG_MAIL[D.over]);
-      fetch(KIT_MAIL, { method: 'POST', body: pak, headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (j) {
-        k.disabled = false;
-        if (j.status === 'success') { D.herinnerd = dag; bewaar(); klaar(); return; }
+      e.preventDefault(); var brief = !D.leest && met === true; met = undefined; k.disabled = k2.disabled = true; mm.textContent = 'Een moment.';
+      var pak = new FormData(), dag = datum(D.datum); pak.append('email_address', i.value); pak.append('tags[]', TAG_MAIL[D.over]); if (brief) pak.append('tags[]', '{{TAG_WJ}}');
+      fetch(kitUrl(brief ? '{{KIT_NIEUWS}}' : '{{KIT_ANTWOORDEN}}'), { method: 'POST', body: pak, headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (j) {
+        k.disabled = k2.disabled = false;
+        if (brief) { try { sessionStorage.setItem('ah-welkom', i.value); sessionStorage.setItem('ah-welkom-t', String(Date.now())); } catch (e) {} }
+        if (j.status === 'success') { D.herinnerd = dag; if (brief) D.nieuw = D.leest = true; bewaar(); lezer(); klaar(); return; }
         // Kit wil soms eerst weten dat het geen robot is.
         if (j.status === 'quarantined' && String(j.url || '').indexOf('https://app.kit.com/') === 0) { var a = el('a', '', 'Bevestig dat je geen robot bent'); a.href = j.url; a.target = '_blank'; a.rel = 'noopener'; mm.textContent = 'Nog één stap: '; mm.appendChild(a); mm.appendChild(document.createTextNode('.')); return; }
         mm.textContent = 'Het versturen lukte niet. Probeer het nog eens, of zet hem in je agenda.';
@@ -483,7 +494,7 @@
       var d = dagen(); window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(titel) + '&dates=' + d[0] + '/' + d[1] + '&details=' + encodeURIComponent(tekst), '_blank', 'noopener');
     })]);
     var pv = el('a', '', 'privacyverklaring'); pv.href = '/privacy/';
-    return el('fieldset', 'wj-veld wj-her', [el('legend', 'wj-label', 'Wanneer kijk je opnieuw?'), pillen, zeg, f, mm, el('p', 'klein', ['Je krijgt één mail, met een link naar de oefening. Je antwoorden gaan niet mee. Dit is geen aanmelding voor mijn nieuwsbrief. Lees de ', pv, '.']), agenda, m]);
+    return el('fieldset', 'wj-veld wj-her', [el('legend', 'wj-label', 'Wanneer kijk je opnieuw?'), pillen, zeg, f, mm, el('p', 'klein', [uitleg, pv, '.']), agenda, m]);
   }
 
   // De vraag naar de nieuwsbrief staat onder de bewaarknoppen en houdt niets tegen. Aanmelden loopt via site.js naar /welkom/.
@@ -491,6 +502,7 @@
   function lezer() {
     nieuws.querySelector('h2').textContent = D.leest ? 'Mooi. Dan lees je zaterdag verder.' : 'Krijg je mijn nieuwsbrief al?';
     nieuws.querySelector('div').hidden = !!D.leest;
+    lezerHer();
   }
   nieuws.querySelector('#wj-heb').addEventListener('click', function () { D.leest = true; bewaar(); lezer(); nieuws.querySelector('h2').focus({ preventScroll: true }); });
 
