@@ -198,7 +198,7 @@ const kaartje=(soort,lab,titel,zin,ga,href)=>`<li><a class="rkaart" href="${href
 const KAARTEN=[
  ['alsIkErNietMeerBen',kaartje('Invuloverzicht','Je naasten','Als ik er niet meer ben','Zet in één avond op papier waar alles ligt en wie wat moet weten.','Vraag het overzicht aan','/resources/als-ik-er-niet-meer-ben/')],
  ['stoppen',kaartje('E-mailcursus','Je werk','Wanneer kan ik stoppen?','Vijf korte lessen: wat wil je met je tijd, wat komt er later binnen en wat heb je nodig?','Start de cursus','/resources/wanneer-kan-ik-stoppen/')],
- ['weetJijWatJeWil',kaartje('Oefening','Je leven','Weet jij wat je wil?','Tien vragen die met opzet te ver gaan. Daarna kies je wat voorgaat als twee goede dingen botsen. Je eindigt met een belofte aan jezelf en je naasten.','Doe de gratis oefening','/weet-jij-wat-je-wil/')],
+ ['weetJijWatJeWil',kaartje('Oefening','Je leven','Weet jij wat je wil?','Tien vragen die met opzet te ver gaan, en een belofte aan jezelf en je naasten. Kost je ongeveer twintig minuten.','Doe de gratis oefening','/weet-jij-wat-je-wil/')],
  ['scan',kaartje('Scan','Vóór een grote keuze','De 4R-scan','Twaalf stellingen, drie minuten. Je ziet waar je begint voordat je beslist over stoppen, helpen of verhuizen, en wat je deze week kunt doen.','Doe de gratis scan','/4r-scan/')],
  ['drieLevensvragen',kaartje('Werkblad','Je leven','De drie levensvragen','Eén cijfer en drie vragen over waar je voor leeft. Voordat het over geld gaat.','Download het gratis werkblad','/resources/de-drie-levensvragen/')],
  ['nalaten',kaartje('Vragenlijst','Je nalatenschap','Wat wil ik nalaten?','Tien vragen voor je naar de notaris gaat.','Vraag de vragenlijst aan','/resources/wat-wil-ik-nalaten/')],
