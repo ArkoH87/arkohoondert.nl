@@ -203,7 +203,7 @@
   var BLAD = S.length - 1;
 
   var D = nieuw(), SL = 'ah-weetjijwatjewil';
-  function nieuw() { return { stap: -1, a: {}, k: [0, 0, 0, 0, 0], l: ['', '', ''], geluk: '', voor: '', volg: [0, 1, 2, 3, 4], m: {}, slot: 'Je mag me eraan houden.', aan: '', eerst: -1, zin: '', agenda: '', doe: '', datum: overJaar() }; }
+  function nieuw() { return { stap: -1, a: {}, k: [0, 0, 0, 0, 0], l: ['', '', ''], geluk: '', voor: '', volg: [0, 1, 2, 3, 4], m: {}, slot: 'En je mag me hieraan houden.', aan: '', eerst: -1, zin: '', agenda: '', doe: '', datum: overJaar() }; }
   function overJaar() { var d = new Date(); return (d.getFullYear() + 1) + '-' + twee(d.getMonth() + 1) + '-' + twee(d.getMonth() === 1 && d.getDate() === 29 ? 28 : d.getDate()); }
   function twee(n) { return (n < 10 ? '0' : '') + n; }
   function bewaar() { try { sessionStorage.setItem(SL, JSON.stringify(D)); } catch (e) {} }
@@ -371,16 +371,15 @@
     },
     manifest: function () {
       var velden = D.volg.map(function (i) { return gebied(manifestzin(i), T[i].n + ', ' + T[i].s, function (x) { D.m[i + '' + D.k[i]] = x; }); }).concat(gebied(D.slot, 'Je slotzin', function (x) { D.slot = x; }));
-      zetIn(kop('Je manifest', 'Ik ben iemand die …', 'Een belofte aan jezelf en aan je naasten. Koos je duidelijk, dan staat er: ik ben. Twijfelde je, dan staat er: ik wil iemand zijn. Maak er je eigen woorden van, of laat ze staan.').concat([
+      zetIn(kop('Je manifest', 'Ik ben iemand die …', 'Een belofte aan jezelf en aan je naasten. De zinnen staan er alsof het al zo is. Zo gaat een belofte. Maak er je eigen woorden van, of laat ze staan.').concat([
         el('div', 'wj-manifest', velden), veld('Aan wie beloof je dit, behalve aan jezelf?', 'De naam komt op je blad. Leeg laten mag.', D.aan, function (x) { D.aan = x; }, 'input'), knoppen('Maak mijn blad', volgende)]));
       velden.forEach(function (v) { v.rows = 1; function pas() { v.style.height = 'auto'; v.style.height = v.scrollHeight + 2 + 'px'; } pas(); v.addEventListener('input', pas); });
     },
     blad: blad
   };
-  // Een duidelijke keuze is stellig (ik ben iemand die), een aarzelende is een voornemen (ik wil iemand zijn die).
   // De eigen versie van de lezer, anders de zin die bij de gekozen kant hoort. Leeggemaakt is weg.
   function manifestzin(i) {
-    var s = kant(D.k[i]), eigen = D.m[i + '' + D.k[i]], zin = sterk(D.k[i]) ? T[i].m[s] : T[i].m[s].replace('Ik ben iemand', 'Ik wil iemand zijn');
+    var s = kant(D.k[i]), eigen = D.m[i + '' + D.k[i]], zin = T[i].m[s];
     return eigen === undefined ? zin + ', ook als ' + T[i].p[s] + '.' : eigen;
   }
   function zinVoor() { return kleinBegin(D.voor, /^ik leef voor[\s:….]*/i); }
