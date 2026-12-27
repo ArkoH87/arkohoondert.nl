@@ -339,7 +339,7 @@
     },
     manifest: function () {
       var velden = D.volg.map(function (i) { return gebied(manifestzin(i), T[i].n + ', ' + T[i].s, function (x) { D.m[i + '' + D.k[i]] = x; }); }).concat(gebied(D.slot, 'Je slotzin', function (x) { D.slot = x; }));
-      zetIn(kop('Je manifest', 'Ik ben iemand die …', 'Een belofte aan jezelf en aan je naasten. De zinnen staan er alsof het al zo is. Zo gaat een belofte. Maak er je eigen woorden van, of laat ze staan.').concat([
+      zetIn(kop('Je manifest', 'Ik ben iemand die …', 'Een belofte aan jezelf en aan je naasten. De zinnen staan er alsof het al zo is. Maak er je eigen woorden van, of laat ze staan.').concat([
         el('div', 'wj-manifest', velden), veld('Aan wie beloof je dit, behalve aan jezelf?', 'De naam komt op je blad. Leeg laten mag.', D.aan, function (x) { D.aan = x; }, 'input'), knoppen('Maak mijn blad', volgende)]));
       velden.forEach(function (v) { v.rows = 1; function pas() { v.style.height = 'auto'; v.style.height = v.scrollHeight + 2 + 'px'; } pas(); v.addEventListener('input', pas); });
     },
