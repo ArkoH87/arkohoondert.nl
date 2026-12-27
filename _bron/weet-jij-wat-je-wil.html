@@ -41,6 +41,18 @@
 .wj-rij input{width:18px;height:18px;margin:4px 0 0;accent-color:#183026}
 .wj-rij b{font-weight:500;color:var(--ink)}
 .wj-rij small{display:block;font:400 15px/1.45 var(--ui);color:var(--muted)}
+.wj-volg{list-style:none;counter-reset:plek;margin:20px 0 0;padding:0;display:grid;gap:8px;position:relative}
+.wj-volg li{counter-increment:plek;display:grid;grid-template-columns:24px 20px minmax(0,1fr) 44px;align-items:center;gap:10px;margin:0;padding:8px 6px 8px 12px;border:1px solid var(--rule);border-radius:4px;background:#fff;line-height:1.4;cursor:grab;user-select:none;-webkit-user-select:none}
+.wj-volg li::before{content:counter(plek);grid-column:2;grid-row:1;font:400 20px/1 var(--ed);color:var(--ink)}
+.wj-volg li:first-child{border-color:var(--ink)}
+.wj-volg li.sleep{cursor:grabbing;position:relative;z-index:1;box-shadow:0 6px 18px rgba(24,48,38,.18)}
+.wj-volg b{display:block;font-weight:500;color:var(--ink)}
+.wj-volg small{display:block;font:400 15px/1.4 var(--ui);color:var(--muted)}
+.wj-greep{grid-column:1;grid-row:1;align-self:stretch;display:flex;align-items:center;margin:-8px -10px -8px -12px;padding-left:12px;touch-action:none}
+.wj-greep svg,.wj-pijl svg{display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--muted)}
+.wj-pijl{display:flex;align-items:center;justify-content:center;width:44px;height:32px;padding:0;border:0;border-radius:4px;background:none;cursor:pointer}
+.wj-pijl:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.wj-pijl[aria-disabled=true]{opacity:.25;cursor:default}
 .wj-lijst{margin-top:26px;border-top:1px solid var(--rule)}
 .wj-lijst dl{margin:0;padding:0 0 20px}
 .wj-lijst dt{font:400 14px/1.45 var(--ui);color:var(--muted);margin-top:12px}
@@ -175,7 +187,7 @@
   var BLAD = S.length - 1;
 
   var D = nieuw(), SL = 'ah-weetjijwatjewil';
-  function nieuw() { return { wie: 'alleen', stap: -1, a: {}, k: [0, 0, 0, 0, 0], l: ['', '', ''], geluk: '', voor: '', eerst: -1, zin: '', agenda: '', datum: overJaar(), partner: '', gok: [-1, -1, -1, -1, -1], w: { uit: '', voor: '', zin: '', in: '', terug: '', agenda: '', datum: overJaar() } }; }
+  function nieuw() { return { wie: 'alleen', stap: -1, a: {}, k: [0, 0, 0, 0, 0], l: ['', '', ''], geluk: '', voor: '', volg: [0, 1, 2, 3, 4], eerst: -1, zin: '', agenda: '', datum: overJaar(), partner: '', gok: [-1, -1, -1, -1, -1], w: { uit: '', voor: '', zin: '', in: '', terug: '', agenda: '', datum: overJaar() } }; }
   function overJaar() { var d = new Date(); return (d.getFullYear() + 1) + '-' + twee(d.getMonth() + 1) + '-' + twee(d.getMonth() === 1 && d.getDate() === 29 ? 28 : d.getDate()); }
   function twee(n) { return (n < 10 ? '0' : '') + n; }
   function bewaar() { try { sessionStorage.setItem(SL, JSON.stringify(D)); } catch (e) {} }
@@ -235,6 +247,39 @@
     r.addEventListener('change', function () { kies(); bewaar(); if (meld) meld.textContent = ''; });
     return r;
   }
+  function teken(vorm) {
+    var ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path');
+    s.setAttribute('viewBox', '0 0 22 24'); s.setAttribute('width', 22); s.setAttribute('height', 24); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', vorm); s.appendChild(p);
+    return s;
+  }
+  // Eén plek omhoog (-1) of omlaag (1). De buurman verhuist, zodat de rij zelf de aanwijzer en de focus houdt.
+  function schuif(li, stap) {
+    var buur = stap < 0 ? li.previousElementSibling : li.nextElementSibling; if (!buur) return false;
+    li.parentNode.insertBefore(buur, stap < 0 ? li.nextSibling : li); return true;
+  }
+  // Slepen met de muis kan aan de hele rij, met de vinger alleen aan de greep. Zo blijft de pagina scrollen.
+  function sleepbaar(ol, klaar) {
+    var li = null, y0;
+    ol.addEventListener('pointerdown', function (e) {
+      if (li || e.button || e.target.closest('button') || (e.pointerType !== 'mouse' && !e.target.closest('.wj-greep'))) return;
+      li = e.target.closest('li'); if (!li) return;
+      e.preventDefault(); y0 = e.pageY; ol.setPointerCapture(e.pointerId); li.classList.add('sleep');
+    });
+    ol.addEventListener('pointermove', function (e) {
+      if (!li) return;
+      function midden(x) { return x.offsetTop + x.offsetHeight / 2; }
+      [-1, 1].forEach(function (stap) {
+        for (;;) {
+          var buur = stap < 0 ? li.previousElementSibling : li.nextElementSibling, was = li.offsetTop;
+          if (!buur || (midden(li) + e.pageY - y0 - midden(buur)) * stap <= 0) return;
+          schuif(li, stap); y0 += li.offsetTop - was;
+        }
+      });
+      li.style.transform = 'translateY(' + (e.pageY - y0) + 'px)';
+    });
+    function los() { if (!li) return; li.style.transform = ''; li.classList.remove('sleep'); li = null; klaar(); }
+    ol.addEventListener('pointerup', los); ol.addEventListener('pointercancel', los);
+  }
   function zetIn(delen) { vak.textContent = ''; delen.forEach(function (x) { if (x) vak.appendChild(x); }); }
   function volgende() { naar(D.stap + 1); }
 
@@ -276,12 +321,27 @@
         knoppen('Volgende', function () { if (!schoon(D.voor)) { meld.textContent = 'Schrijf één zin op, ook als hij nog niet af is.'; return; } volgende(); }), lijst(true)]));
     },
     eerst: function () {
-      var f = el('fieldset'), r = el('div', 'wj-rijen'); f.appendChild(el('legend', 'verborgen', 'Welke gaat voor?')); f.appendChild(r);
-      T.forEach(function (t, i) {
-        r.appendChild(el('label', 'wj-rij', [radio('eerst', i, D.eerst === i, function () { D.eerst = i; }), el('span', '', [el('b', '', t.z[kant(D.k[i])]), el('small', '', t.n + ' · ' + noem(i, D.k[i]))])]));
+      var ol = el('ol', 'wj-volg'), zeg = el('p', 'verborgen'); zeg.setAttribute('role', 'status');
+      D.volg.forEach(function (i) {
+        var t = T[i], naam = t.z[kant(D.k[i])], li = el('li', '', [
+          el('span', 'wj-greep', teken('M4 7h12M4 12h12M4 17h12')),
+          el('span', '', [el('b', '', naam), el('small', '', t.n + ' · ' + noem(i, D.k[i]))]),
+          el('span', '', [pijl('omhoog', 'M5 14l6-6 6 6', -1), pijl('omlaag', 'M5 9l6 6 6-6', 1)])]);
+        function pijl(waarheen, vorm, stap) {
+          var b = el('button', 'wj-pijl', teken(vorm)); b.type = 'button'; b.setAttribute('aria-label', naam + ', ' + waarheen);
+          b.addEventListener('click', function () { if (schuif(li, stap)) { klaar(); zeg.textContent = naam + ' staat nu op plek ' + (D.volg.indexOf(i) + 1) + '.'; } });
+          return b;
+        }
+        li.wjThema = i; ol.appendChild(li);
       });
-      zetIn(kop('Kiezen', 'Als ze botsen, welke gaat dan voor?', 'Je leeft voor ' + zinVoor() + ' Dit zijn je vijf kanten. Kies er één.').concat([f,
-        knoppen('Volgende', function () { if (D.eerst < 0) { meld.textContent = 'Kies er één.'; return; } volgende(); })]));
+      function klaar() {
+        var r = [].slice.call(ol.children);
+        D.volg = r.map(function (li) { return li.wjThema; }); bewaar();
+        r.forEach(function (li, n) { var p = li.querySelectorAll('.wj-pijl'); p[0].setAttribute('aria-disabled', n === 0); p[1].setAttribute('aria-disabled', n === r.length - 1); });
+      }
+      sleepbaar(ol, klaar); klaar();
+      zetIn(kop('Kiezen', 'Als ze botsen, wat gaat dan voor?', 'Je leeft voor ' + zinVoor() + ' Zet je vijf kanten op volgorde, de belangrijkste bovenaan. Sleep ze, of gebruik de pijltjes.').concat([ol, zeg,
+        knoppen('Dit is mijn volgorde', function () { D.eerst = D.volg[0]; volgende(); })]));
     },
     zin: function () {
       var i = D.eerst;
@@ -327,7 +387,7 @@
       ['Ik leef voor', zinVoor(), 'groot'],
       ['De komende drie jaar gaat dit voor', (punt(D.zin) || T[i].z[kant(D.k[i])] + '.') + '\n' + kosten(i, D.k[i]), 'groot'],
       ['In mijn agenda staat daarvan nu', punt(D.agenda) || 'Nog niets.'],
-      ['Mijn vijf kanten', T.map(function (t, j) { return t.n + ': ' + noem(j, D.k[j]); }).join('\n')],
+      ['Mijn volgorde, het belangrijkste bovenaan', D.volg.map(function (j, n) { return (n + 1) + '. ' + T[j].n + ': ' + noem(j, D.k[j]); }).join('\n')],
       ['Weet ik wat ik wil?', weet],
       ['Ik kijk opnieuw op', datum(D.datum)]
     ];
@@ -444,7 +504,7 @@
   id('wj-begin').addEventListener('submit', function (e) { e.preventDefault(); D.wie = this.elements.wie.value; naar(0); });
   id('wj-verder').addEventListener('click', function () { D.wie = id('wj-begin').elements.wie.value; naar(D.stap); });
   id('wj-wis').addEventListener('click', function () { try { sessionStorage.removeItem(SL); } catch (e) {} D = nieuw(); id('wj-partnerklaar').hidden = true; id('wj-begin').reset(); naar(-1); });
-  try { var oud = JSON.parse(sessionStorage.getItem(SL)); if (oud && oud.k && oud.w) D = oud; } catch (e) {}
+  try { var oud = JSON.parse(sessionStorage.getItem(SL)); if (oud && oud.k && oud.w && oud.volg) D = oud; } catch (e) {}
   // Via de link van je partner: de code staat klaar voor na je eigen antwoorden.
   function vanPartner() {
     var c = leesCode((/partner=(\d{6})/.exec(location.hash) || [])[1]); if (!c) return;
