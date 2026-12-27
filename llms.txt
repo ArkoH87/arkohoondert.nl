@@ -35,7 +35,8 @@
 - [Home](https://arkohoondert.nl/)
 - [Over](https://arkohoondert.nl/over/): het verhaal van Arko.
 - [Essays](https://arkohoondert.nl/essays/): alle essays, met zoeken en onderwerpen.
-- [Resources](https://arkohoondert.nl/resources/): gratis werkbladen, een checklist, de 4R-scan en de online cursus.
+- [Resources](https://arkohoondert.nl/resources/): gratis hulpmiddelen en de online cursus.
+- [Weet jij wat je wil?](https://arkohoondert.nl/weet-jij-wat-je-wil/): scan om in je eigen woorden op te schrijven waar je voor leeft en wat voorgaat, alleen of samen.
 - [Levensplanning](https://arkohoondert.nl/levensplanning/): werkwijze, keuzehulp, alle prijzen en veelgestelde vragen.
 - [Mijn boek](https://arkohoondert.nl/boek/): Keuzes die standhouden.
 - [Contact](https://arkohoondert.nl/contact/)

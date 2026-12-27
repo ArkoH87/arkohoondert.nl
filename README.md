@@ -22,7 +22,8 @@ Het script leest de bronnen in `_bron/` en de essays in `waarvoor-doe-je-het/_ed
 | `_bron/welkom.mjs`, `_bron/wachtlijst.mjs` | De drie klikvragen na aanmelden: `/welkom/` voor de nieuwsbrief, `/cursus/bedankt/` voor de wachtlijst (uit te zetten met `WACHTLIJST.direct` in `_bron/paginas.mjs`; `?voorbeeld` toont de vragen zonder iets te versturen) |
 | `_bron/losse.mjs` | Pagina's waar Kit naartoe stuurt (bedankt, bevestigd, check je inbox, downloadpagina's) |
 | `_bron/doorverwijzingen.mjs` | Oude adressen die doorsturen naar de nieuwe |
-| `_bron/4r-scan.html` | De 4R-scan |
+| `_bron/weet-jij-wat-je-wil.html` | De scan Weet jij wat je wil? (`/weet-jij-wat-je-wil/`). Antwoorden blijven in de browser; alleen het nieuwsbriefformulier gaat naar Kit |
+| `_bron/4r-scan.html` | De 4R-scan (geparkeerd sinds 27 december 2026: werkt nog, noindex, niet op /resources/) |
 
 ## Adressen
 

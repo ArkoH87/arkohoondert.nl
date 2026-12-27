@@ -6,7 +6,8 @@
 export const KIT={nieuws:10201840,wachtlijst:10233835,drieLevensvragen:10239348,waarLigtWat:10239339,geven:10239342,stayingForGood:10239088,
  alsIkErNietMeerBen:10349505,stoppen:10349475,nalaten:10349482,kindHelpen:10349486,scan:10349493};
 // Kit-tags die een formulier meestuurt (tags[]): het vrijwillige vakje voor de nieuwsbrief en de poort uit de 4R-scan.
-export const TAG={nieuwsbrief:25950077,poort:[26466285,26466286,26466287,26466288]};
+// weetJijWatJeWil: gaat mee met het nieuwsbriefformulier onder de scan, zodat te tellen is hoeveel aanmeldingen daar vandaan komen.
+export const TAG={nieuwsbrief:25950077,poort:[26466285,26466286,26466287,26466288],weetJijWatJeWil:27917513};
 // Verslag op maat (18 dec 2026): de scan stuurt ook het onderwerp (de eerste vraag) en één pijnpunt mee:
 // de stelling in de startpoort met het laagste antwoord. De volgorde van pijn volgt de stellingen in _bron/4r-scan.html.
 // SCAN_OP_MAAT=false: alleen met ?proef=1 achter het adres (voor de proef van Arko). true: voor iedereen.
@@ -15,11 +16,12 @@ export const TAG_SCAN={onderwerp:{stoppen:27548619,kinderen:27548620,besluit:275
   pijn:[27548626,27548627,27548628,27548629,27548630,27548631,27548632,27548633,27548634,27548635,27548636,27548637]};
 // Besluit Arko, 18 december 2026: drie gratis hulpmiddelen testen in plaats van zes (Als ik er niet meer ben,
 // Wanneer kan ik stoppen? en de 4R-scan). De andere zijn geparkeerd, niet verwijderd.
+// Besluit Arko, 27 december 2026: Weet jij wat je wil? (/weet-jij-wat-je-wil/) komt in de plaats van de 4R-scan; de scan is geparkeerd.
 // GEPARKEERD = niet op /resources/, noindex en niet in de sitemap, niet als aanbod in het welkom of na de scan.
 //   Pagina, pdf, Kit-formulier en mails blijven bestaan en werken via het eigen adres.
 //   Terugzetten: de naam hier weghalen en de site bouwen.
-export const GEPARKEERD=['nalaten','kindHelpen'];
-// De drie levensvragen blijft de vervolgstap na de 4R-scan, maar staat niet meer als los hulpmiddel op /resources/.
+export const GEPARKEERD=['nalaten','kindHelpen','scan'];
+// De drie levensvragen blijft de vervolgstap na de 4R-scan en in de mails, maar staat niet meer als los hulpmiddel op /resources/.
 export const NIET_IN_OVERZICHT=['drieLevensvragen',...GEPARKEERD];
 // Welkom na aanmelden voor de nieuwsbrief (/welkom/, zie _bron/welkom.mjs en _bron/site.js).
 // direct: de site verstuurt het nieuwsbriefformulier zelf en gaat door naar /welkom/ (in Kit staat het formulier op Auto-confirm).
@@ -190,17 +192,18 @@ P.essay={lang:'nl',t:'Essay',hoort:'essays',h:`
 
 const omslag=(soort,titel,onder='Arko Hoondert')=>`<div class="omslag" aria-hidden="true"><small>${soort}</small><b>${titel}</b><span>${onder}</span></div>`;
 const gids=(lab,titel,zin,ga,href)=>`<div class="gids"><p class="lab">${lab}</p><h3>${titel}</h3><p>${zin}</p><a class="ga" href="${href}">${ga} →</a></div>`;
-const RIMG={'De drie levensvragen':'drie-levensvragen','Als ik er niet meer ben':'als-ik-er-niet-meer-ben','De 4R-scan':'4r-scan','Staying for good':'staying-for-good','Wanneer kan ik stoppen?':'wanneer-kan-ik-stoppen','Wat wil ik nalaten?':'wat-wil-ik-nalaten','Je kind helpen':'je-kind-helpen'};
+const RIMG={'De drie levensvragen':'drie-levensvragen','Als ik er niet meer ben':'als-ik-er-niet-meer-ben','De 4R-scan':'4r-scan','Weet jij wat je wil?':'weet-jij-wat-je-wil','Staying for good':'staying-for-good','Wanneer kan ik stoppen?':'wanneer-kan-ik-stoppen','Wat wil ik nalaten?':'wat-wil-ik-nalaten','Je kind helpen':'je-kind-helpen'};
 const kaartje=(soort,lab,titel,zin,ga,href)=>`<li><a class="rkaart" href="${href}"><img class="rimg" src="/img/r-${RIMG[titel]}.webp" alt="" width="600" height="800" loading="lazy"><p class="lab">${lab}</p><h3>${titel}</h3><p>${zin}</p><span class="ga">${ga} →</span></a></li>`;
-// Een kaartje komt op de pagina als het Kit-formulier bestaat en het stuk niet in NIET_IN_OVERZICHT staat (zie boven).
+// Een kaartje komt op de pagina als het Kit-formulier bestaat (Weet jij wat je wil? heeft er geen nodig) en het stuk niet in NIET_IN_OVERZICHT staat (zie boven).
 const KAARTEN=[
  ['alsIkErNietMeerBen',kaartje('Invuloverzicht','Je naasten','Als ik er niet meer ben','Zet in één avond op papier waar alles ligt en wie wat moet weten.','Vraag het overzicht aan','/resources/als-ik-er-niet-meer-ben/')],
  ['stoppen',kaartje('E-mailcursus','Je werk','Wanneer kan ik stoppen?','Vijf korte lessen: wat wil je met je tijd, wat komt er later binnen en wat heb je nodig?','Start de cursus','/resources/wanneer-kan-ik-stoppen/')],
+ ['weetJijWatJeWil',kaartje('Scan','Je leven','Weet jij wat je wil?','Tien vragen die met opzet te ver gaan. Daarna kies je wat voorgaat als twee goede dingen botsen. Alleen, of samen met je partner.','Doe de gratis scan','/weet-jij-wat-je-wil/')],
  ['scan',kaartje('Scan','Vóór een grote keuze','De 4R-scan','Twaalf stellingen, drie minuten. Je ziet waar je begint voordat je beslist over stoppen, helpen of verhuizen, en wat je deze week kunt doen.','Doe de gratis scan','/4r-scan/')],
  ['drieLevensvragen',kaartje('Werkblad','Je leven','De drie levensvragen','Eén cijfer en drie vragen over waar je voor leeft. Voordat het over geld gaat.','Download het gratis werkblad','/resources/de-drie-levensvragen/')],
  ['nalaten',kaartje('Vragenlijst','Je nalatenschap','Wat wil ik nalaten?','Tien vragen voor je naar de notaris gaat.','Vraag de vragenlijst aan','/resources/wat-wil-ik-nalaten/')],
  ['kindHelpen',kaartje('Gespreksleidraad','Je kinderen','Je kind helpen','Acht vragen voordat je een bedrag noemt, zonder jezelf tekort te doen.','Vraag de leidraad aan','/resources/je-kind-helpen/')],
-].filter(([k])=>KIT[k]&&!NIET_IN_OVERZICHT.includes(k)).map(([,h])=>h);
+].filter(([k])=>(KIT[k]||k==='weetJijWatJeWil')&&!NIET_IN_OVERZICHT.includes(k)).map(([,h])=>h);
 const TELWOORD=['Geen','Eén','Twee','Drie','Vier','Vijf','Zes'][KAARTEN.length];
 P.resources={lang:'nl',t:'Resources',h:`
 <section class="sec"><div class="kol c stapel">
