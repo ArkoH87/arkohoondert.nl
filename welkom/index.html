@@ -98,7 +98,7 @@
   try { var sinds = +sessionStorage.getItem('ah-welkom-t'); if (sinds && Date.now() - sinds > 30 * 60 * 1000) adres = ''; } catch (e) {}
   // Wie net de oefening Weet jij wat je wil? deed, gaat aan het eind terug naar het eigen blad.
   try {
-    if ((JSON.parse(sessionStorage.getItem('ah-weetjijwatjewil')) || {}).bewaar) {
+    if ((JSON.parse(sessionStorage.getItem('ah-weetjijwatjewil')) || {}).af) {
       var o = document.getElementById('w-oefening'); o.href = '/weet-jij-wat-je-wil/#blad'; o.textContent = 'Terug naar je blad →';
     }
   } catch (e) {}
