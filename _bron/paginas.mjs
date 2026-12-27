@@ -267,7 +267,7 @@ P.levensplanning={lang:'nl',t:'Levensplanning',h:`
 <section class="sec"><div class="kol stapel-l">
  <div class="stapel"><p class="lab">Levensplanning</p><h1>Een levensplan dat standhoudt, gemaakt met jou aan tafel.</h1><p class="intro">Een plan voor de komende tien tot twintig jaar. Eerst hoe je wilt leven, daarna wat dat betekent voor je geld. En of het standhoudt als het leven anders loopt. Meestal maak ik het met stellen, aan de keukentafel of via video.</p></div>
  <p><a class="knop" href="#begin">Plan een gratis kennismaking</a></p>
- <div class="cijfers"><span><b>20 min</b>kennismaking, gratis</span><span><b>Vaste prijs</b>vooraf op papier</span><span><b>Geen provisie</b>ik ben er voor jou, altijd onafhankelijk</span></div>
+ <div class="cijfers"><span><b>20 min</b>kennismaking, gratis</span><span><b>Vaste prijs</b>vooraf op papier</span><span><b>Geen provisie</b>ik ben er voor jou</span></div>
 </div></section>
 <section class="sec" id="werkwijze"><div class="kol stapel-l">
  <h2>Zo werkt het</h2>
@@ -599,7 +599,7 @@ P['en-life-planning']={lang:'en',t:'Life planning',h:`
 <section class="sec"><div class="kol stapel-l">
  <div class="stapel"><p class="lab">Life planning</p><h1>A life plan that lasts, made with you.</h1><p class="intro">A plan for the next ten to twenty years. First how you want to live, then what that means for your money. We also check that it still works if life doesn’t go as planned. I usually work with couples, at the kitchen table or by video call, and everything can be in English.</p></div>
  <p><a class="knop" href="#begin">Book a free introductory call</a></p>
- <div class="cijfers"><span><b>20 min</b>introductory call, free</span><span><b>Fixed price</b>agreed in writing first</span><span><b>No commission</b>I work for you, always independent</span></div>
+ <div class="cijfers"><span><b>20 min</b>introductory call, free</span><span><b>Fixed price</b>agreed in writing first</span><span><b>No commission</b>I work for you</span></div>
 </div></section>
 <section class="sec" id="how-it-works"><div class="kol stapel-l">
  <h2>How it works</h2>
