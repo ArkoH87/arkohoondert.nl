@@ -109,9 +109,9 @@ export const LOSSE = [
   { lang: 'en', pad: '/en/guide/download/', titel: 'Your guides · Arko Hoondert', h: `
  <p class="lab">Staying for good · Edition 2027.1</p>
  <h1>Thank you. Here are your guides.</h1>
- <p class="intro">Both guides were checked against the rules on 23 November 2026. Start with chapter 1 of Staying for good, At a glance. It is short and shows you which chapters matter for you. Still on the expat ruling, or did it end recently? Then read the companion guide as well.</p>
+ <p class="intro">Staying for good was checked against the rules on 23 November 2026, the companion guide on 28 December 2026, after the Senate votes on box 3 and the 2027 Tax Plan. Start with chapter 1 of Staying for good, At a glance. It is short and shows you which chapters matter for you. Still on the expat ruling, or did it end recently? Then read the companion guide as well.</p>
  <p><a class="knop" href="/en/guide/staying-for-good-arko-hoondert.pdf">Staying for good (pdf, 23 pages)</a></p>
- <p><a class="pijl" href="/en/guide/your-30-percent-ruling-and-2027-arko-hoondert.pdf">Your 30% ruling and 2027 (pdf, 12 pages) →</a></p>
+ <p><a class="pijl" href="/en/guide/your-30-percent-ruling-and-2027-arko-hoondert.pdf">Your 30% ruling and 2027 (pdf, 12 pages, edition 2027.2) →</a></p>
  <p class="klein">The same links are in your first email, so you can find them again later. Over the next two weeks you get four more short emails in English, one topic each.</p>
  <div class="blok stapel"><h2 style="font-size:26px">One conversation, before you decide.</h2><p>Twenty minutes, free, by video call, in English.</p><p><a class="pijl" href="${BOOK}">Book an introductory call →</a></p></div>` },
 ];
