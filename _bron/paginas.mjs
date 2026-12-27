@@ -111,22 +111,22 @@ const P={};
 P.home={lang:'nl',t:'Home',bare:true,h:`
 <main class="thuis"><div class="kol stapel-l">
  <div class="kopfoto"><img class="rond" src="/img/vierkant.webp" alt="Arko Hoondert" width="112" height="112"><span class="nav">${taal('nl','home')}</span></div>
- <div class="hallo"><h1>Hoi, ik ben Arko Hoondert.</h1> <p class="lead">Ik ben financieel levensplanner, speelde rugby voor Nederland en ben dol op spelletjes. Ik woon in Amsterdam en bouw een huisje op het Zeeuwse platteland.</p></div>
+ <div class="hallo"><h1>Hoi, ik ben Arko Hoondert.</h1> <p class="lead">Ik ben financieel levensplanner, speelde rugby voor Nederland en haalde ruim 250 miljoen euro op voor goede doelen. Ik woon in Amsterdam en bouw een huisje op het Zeeuwse platteland.</p></div>
  ${nav('nl','home',1)}
 </div></main>`};
 
 P.over={lang:'nl',t:'Over',h:`
 <section class="sec"><div class="kol stapel-l">
  <h1>Hoi, ik ben Arko.</h1>
- <p class="intro">Ik help mensen grote levenskeuzes te maken die standhouden, ook financieel. Daarvoor haalde ik geld op voor goede doelen en speelde ik rugby voor Nederland.</p>
+ <p class="intro">Ik help mensen grote levenskeuzes te maken die standhouden, ook financieel. Ik speelde rugby voor Nederland en haalde in mijn loopbaan ruim 250 miljoen euro op voor goede doelen. Voor goede doelen werk ik nog steeds, nu bij Het Zeeuwse Landschap.</p>
  <div class="duo"><figure class="pola"><img src="/img/portret3.webp" alt="Portret van Arko Hoondert in een grijs overhemd" width="1026" height="765"></figure><figure class="pola"><img src="/img/touch-rugby.webp" alt="Arko speelt touch rugby in een oranje shirt" width="900" height="600" style="object-position:35% 50%"></figure></div>
 </div></section>
 <section class="sec"><div class="kol stapel-l">
  <h2>De versie van twintig seconden</h2>
  <ul class="tijd">
   <li><b>2005 tot 2011</b><span>Rugbyinternational. Studie gehaald met de hakken over de sloot, altijd blut.</span></li>
-  <li><b>2011 tot 2021</b><span>Fondsenwerving voor KiKa, PeerWorks en KWF, betrokken bij het ophalen van ruim 250 miljoen euro voor goede doelen.</span></li>
-  <li><b>2021 tot 2025</b><span>MBA gehaald, gespeeld op het WK Touch van 2024, cursussen ontwikkeld.</span></li>
+  <li><b>2011 tot 2021</b><span>Fondsenwerving voor KiKa, PeerWorks en KWF.</span></li>
+  <li><b>2021 tot 2025</b><span>MBA gehaald, bij een crowdfundingplatform meer dan 80 organisaties geholpen, gespeeld op het WK Touch van 2024, cursussen ontwikkeld.</span></li>
   <li><b>2025 tot nu</b><span>Financieel levensplanner.</span></li>
   <li><b>2027</b><span>Mijn boek Keuzes die standhouden verschijnt.</span></li>
  </ul>
@@ -136,7 +136,7 @@ P.over={lang:'nl',t:'Over',h:`
  <div class="essay">
  <p>Van 2005 tot 2011 speelde ik in het nationale rugbyteam. Mijn studie haalde ik met de hakken over de sloot, en aan het eind van elke maand was mijn rekening leeg. Talent had ik genoeg. Een plan had ik niet.</p>
  <p>Ik ging op reis van Vancouver naar Buenos Aires, en daarna ging ik de fondsenwerving in. Eerst voor Stichting KiKa, toen met mijn eigen adviesbureau PeerWorks, dat ik in 2014 oprichtte en waaruit ik in 2017 werd uitgekocht. Daarna groeide ik door tot in het managementteam van KWF. Van buiten klopte alles: een appartement in Amsterdam, een goed salaris, ereklasse rugby.</p>
- <p>In 2021 stopte ik met fondsenwerving als hoofdberoep. Ik had carrière gemaakt in een rol die me was aangeboden, maar die mij niet diende. Ik wilde dichter bij mensen werken en hen helpen keuzes te maken die standhouden.</p>
+ <p>In 2021 stopte ik bij KWF. Ik had carrière gemaakt in een rol die me was aangeboden, maar die mij niet diende. Ik wilde dichter bij mensen werken en hen helpen keuzes te maken die standhouden. Goede doelen liet ik niet los: in 2023 hielp ik bij een crowdfundingplatform meer dan 80 organisaties.</p>
  <p>In 2025 ging ik terug naar Zeeland om voor mijn oma te zorgen. Toen kwam de vraag terug die ik jaren had weggeduwd: waarvoor doe je het? Ik schoolde me om tot financieel levensplanner.</p>
  <p>Vandaag help ik mensen hun leven plannen, meestal samen met hun partner. Ik schrijf mijn boek, ik maak de online cursus Jouw Financieel Levensplan en ik help twee dagen per week Het Zeeuwse Landschap. Ik woon in de Helmersbuurt in Amsterdam en bouw een huisje op het Zeeuwse platteland. Mijn inkomen is niet beter dan vroeger. Mijn leven wel.</p>
  </div>
@@ -525,22 +525,22 @@ P.sponsoring={lang:'nl',t:'Sponsoring (nog niet in menu)',h:`
 P.en={lang:'en',t:'Home (English)',bare:true,h:`
 <main class="thuis"><div class="kol stapel-l">
  <div class="kopfoto"><img class="rond" src="/img/vierkant.webp" alt="Arko Hoondert" width="112" height="112"><span class="nav">${taal('en','en')}</span></div>
- <div class="hallo"><h1>Hi, I'm Arko Hoondert.</h1> <p class="lead">I'm a financial life planner, played rugby for the Netherlands and love board games. I live in Amsterdam and am building a cottage in the Zeeland countryside.</p></div>
+ <div class="hallo"><h1>Hi, I'm Arko Hoondert.</h1> <p class="lead">I'm a financial life planner, played rugby for the Netherlands and raised more than 250 million euros for charity. I live in Amsterdam and am building a cottage in the Zeeland countryside.</p></div>
  ${nav('en','en',1)}
 </div></main>`};
 
 P['en-about']={lang:'en',t:'About',h:`
 <section class="sec"><div class="kol stapel-l">
  <h1>Hi, I'm Arko.</h1>
- <p class="intro">I help people make big life decisions that last, and that work financially too. Before this, I raised money for charities and played rugby for the Netherlands.</p>
+ <p class="intro">I help people make big life decisions that last, and that work financially too. I played rugby for the Netherlands and, over my career, have raised more than 250 million euros for charity. I still work for a good cause today, at Het Zeeuwse Landschap.</p>
  <div class="duo"><figure class="pola"><img src="/img/portret3.webp" alt="Portrait of Arko Hoondert in a grey shirt" width="1026" height="765"></figure><figure class="pola"><img src="/img/touch-rugby.webp" alt="Arko playing touch rugby in an orange Dutch shirt" width="900" height="600" style="object-position:35% 50%"></figure></div>
 </div></section>
 <section class="sec"><div class="kol stapel-l">
  <h2>The 20-second version</h2>
  <ul class="tijd">
   <li><b>2005 to 2011</b><span>Played rugby for the Netherlands. Only just got my degree, and was always broke.</span></li>
-  <li><b>2011 to 2021</b><span>Worked in fundraising for KiKa, PeerWorks and KWF, and helped raise more than 250 million euros for charity.</span></li>
-  <li><b>2021 to 2025</b><span>Got my MBA, played in the 2024 Touch Rugby World Cup and created courses.</span></li>
+  <li><b>2011 to 2021</b><span>Worked in fundraising for KiKa, PeerWorks and KWF.</span></li>
+  <li><b>2021 to 2025</b><span>Got my MBA, helped more than 80 organisations at a crowdfunding platform, played in the 2024 Touch Rugby World Cup and created courses.</span></li>
   <li><b>2025 to now</b><span>Working as a financial life planner.</span></li>
   <li><b>2027</b><span>My book is published, in Dutch.</span></li>
  </ul>
@@ -548,7 +548,7 @@ P['en-about']={lang:'en',t:'About',h:`
 <section class="sec"><div class="kol stapel-l">
  <h2>The 2-minute version</h2>
  <div class="essay">
- <p>From 2005 to 2011 I played for the Dutch national rugby team. I had plenty of talent but no plan. Then I spent ten years in fundraising: first at KiKa, a children’s cancer charity, then at my own consultancy, and finally on the management team of KWF, the Dutch Cancer Society. In 2021 I left. I wanted to work more closely with people and help them make choices that last.</p>
+ <p>From 2005 to 2011 I played for the Dutch national rugby team. I had plenty of talent but no plan. Then I spent ten years in fundraising: first at KiKa, a children’s cancer charity, then at my own consultancy, and finally on the management team of KWF, the Dutch Cancer Society. In 2021 I left. I wanted to work more closely with people and help them make choices that last. I didn’t leave charity work behind: in 2023 I helped more than 80 organisations at a crowdfunding platform.</p>
  <p>Today I help people plan their lives, usually couples. I’m writing a book, and I help out Het Zeeuwse Landschap, a nature conservation charity in Zeeland, two days a week. I have been in a relationship with an expat since 2015, so I have seen up close what it takes to build a life in a country that isn’t your own. I live in the Helmersbuurt in Amsterdam and am building a cottage in the Zeeland countryside.</p>
  </div>
  <div class="fotos">

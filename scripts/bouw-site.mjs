@@ -180,7 +180,7 @@ function romp(lang, inhoud, { cur, kaal = false, bare = false }) {
 // ---------- vaste pagina's ----------
 const INFO = {
   home: ['Arko Hoondert · Financieel levensplanner', 'Ik help mensen grote levenskeuzes te maken die standhouden, ook financieel. Financieel levensplanner in Amsterdam, Zeeland en online.'],
-  over: ['Over Arko Hoondert', 'Rugbyinternational, tien jaar fondsenwerver en nu financieel levensplanner. Het verhaal achter Keuzes die standhouden.'],
+  over: ['Over Arko Hoondert', 'Rugbyinternational, fondsenwerver en financieel levensplanner. Het verhaal achter Keuzes die standhouden.'],
   essays: ['Essays · Arko Hoondert', 'Elke zaterdag één essay over keuzes die standhouden: over je leven, je geld en de grote beslissingen daartussen.'],
   resources: ['Resources · Arko Hoondert', 'Gratis werkbladen, een checklist, de 4R-scan en de online cursus Jouw Financieel Levensplan.'],
   levensplanning: ['Levensplanning, werkwijze en prijzen · Arko Hoondert', 'Een levensplan voor de komende tien tot twintig jaar, gemaakt met jou aan tafel. Vaste prijs vooraf, geen provisie. Gratis kennismaking van twintig minuten.'],
@@ -190,7 +190,7 @@ const INFO = {
   voorwaarden: ['Algemene voorwaarden · Arko Hoondert', 'De algemene voorwaarden van Arko Hoondert, financieel levensplanner.'],
   privacy: ['Privacyverklaring · Arko Hoondert', 'Hoe Arko Hoondert omgaat met je persoonsgegevens: welke gegevens, waarvoor, hoe lang en met wie.'],
   en: ['Arko Hoondert · Financial life planner in the Netherlands', 'I help people make big life decisions that last, and that work financially too. Financial life planning in English, in Amsterdam and online.'],
-  'en-about': ['About Arko Hoondert', 'Former rugby international, ten years in fundraising, now a financial life planner in the Netherlands.'],
+  'en-about': ['About Arko Hoondert', 'Former rugby international, fundraiser and financial life planner in the Netherlands.'],
   'en-essays': ['Essays · Arko Hoondert', 'One essay every Saturday on making choices that last. Written in Dutch, readable in English through Google Translate.'],
   'en-resources': ['Resources · Arko Hoondert', 'A free guide for internationals who came to the Netherlands for a few years and are now here to stay.'],
   'en-life-planning': ['Life planning, how it works and prices · Arko Hoondert', 'A life plan for the next ten to twenty years, made with you. Fixed price agreed in advance, no commission, everything in English.'],
