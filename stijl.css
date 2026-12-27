@@ -84,7 +84,7 @@ form.mail .knop{flex:none;min-height:52px}
 
 /* home */
 .thuis{min-height:calc(100vh - 47px);display:flex;align-items:center;padding-block:48px}
-.thuis .kol{max-width:840px}
+.thuis .kol{max-width:1040px}
 .rond{width:112px;height:112px;border-radius:50%;object-fit:cover}
 .kopfoto{display:flex;justify-content:space-between;align-items:flex-start}
 .hallo{font-family:var(--ed);font-weight:400;font-size:clamp(20px,2.6vw,28px);line-height:1.4;text-wrap:balance;letter-spacing:-.012em;color:var(--ink)}
