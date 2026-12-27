@@ -53,6 +53,10 @@
 .wj-pijl{display:flex;align-items:center;justify-content:center;width:44px;height:32px;padding:0;border:0;border-radius:4px;background:none;cursor:pointer}
 .wj-pijl:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .wj-pijl[aria-disabled=true]{opacity:.25;cursor:default}
+.wj-manifest{margin-top:22px}
+.wj-manifest textarea{min-height:0;margin-top:10px;overflow:hidden;resize:none}
+.wj-blad .manifest{font:400 20px/1.4 var(--ed);color:var(--ink)}
+.wj-blad .manifest+.manifest{margin-top:8px}
 .wj-lijst{margin-top:26px;border-top:1px solid var(--rule)}
 .wj-lijst dl{margin:0;padding:0 0 20px}
 .wj-lijst dt{font:400 14px/1.45 var(--ui);color:var(--muted);margin-top:12px}
@@ -86,6 +90,13 @@
  body.wj-klaar{background:#fff}
  body.wj-klaar .sec{padding:0}
  body.wj-klaar .wj-blad{border:0;padding:0;margin:0}
+ .wj-blad p{font-size:15px;line-height:1.45;break-inside:avoid}
+ .wj-blad h2{font-size:30px;margin-bottom:18px}
+ .wj-blad h3{font-size:10px;margin:18px 0 4px;break-after:avoid}
+ .wj-blad .groot{font-size:20px}
+ .wj-blad .manifest{font-size:16px}
+ .wj-blad .manifest+.manifest{margin-top:4px}
+ .wj-blad .voet{font-size:11px;margin-top:22px}
 }
 </style>
 <div class="wj">
@@ -155,19 +166,24 @@
   var T = [
     { n: 'Ambitie', s: 'meer of genoeg', k: ['meer', 'genoeg'],
       v: ['Stel je voor: alles wat je aanpakt, lukt. Het kost je wel tien jaar lang al je avonden. Waar begin je aan?', 'Stel je voor: er komt nooit meer iets bij. Geen groter huis, geen hogere functie. Wat is er nu al goed?'],
-      z: ['Ik wil nog iets opbouwen', 'Ik heb genoeg en wil daarvan leven'], p: ['het me tijd en rust kost', 'ik kansen laat gaan'] },
+      z: ['Ik wil nog iets opbouwen', 'Ik heb genoeg en wil daarvan leven'], p: ['het me tijd en rust kost', 'ik kansen laat gaan'],
+      m: ['Ik ben iemand die nog iets opbouwt', 'Ik ben iemand die genoeg heeft en daarvan leeft'] },
     { n: 'Vrijheid', s: 'moeten of mogen', k: ['moeten', 'mogen'],
       v: ['Stel je voor: je mag nooit stoppen met werken. Welk werk houd je dan vol?', 'Stel je voor: vanaf maandag verwacht niemand meer iets van je. Wat doe je dinsdagochtend om tien uur?'],
-      z: ['Ik wil dat er op me gerekend wordt', 'Ik wil mijn dagen zelf vullen'], p: ['mijn week dan vastligt', 'niemand dan op me wacht'] },
+      z: ['Ik wil dat er op me gerekend wordt', 'Ik wil mijn dagen zelf vullen'], p: ['mijn week dan vastligt', 'niemand dan op me wacht'],
+      m: ['Ik ben iemand op wie je kunt rekenen', 'Ik ben iemand die de dagen zelf vult'] },
     { n: 'Zekerheid', s: 'veilig of vrij', k: ['veilig', 'vrij'],
       v: ['Stel je voor: er kan nooit meer iets misgaan, maar je mag ook niets nieuws meer beginnen. Wat mis je het eerst?', 'Stel je voor: je huis is leeg, je koffer staat klaar en niemand houdt je tegen. Waar ga je heen, en wie bel je als eerste?'],
-      z: ['Ik wil weten dat het goed zit', 'Ik wil kunnen gaan'], p: ['ik daarvoor iets laat lopen', 'ik niet weet hoe het afloopt'] },
+      z: ['Ik wil weten dat het goed zit', 'Ik wil kunnen gaan'], p: ['ik daarvoor iets laat lopen', 'ik niet weet hoe het afloopt'],
+      m: ['Ik ben iemand die eerst zorgt dat het goed zit', 'Ik ben iemand die durft te gaan'] },
     { n: 'Familie', s: 'ik of wij', k: ['ik', 'wij'],
       v: ['Stel je voor: een jaar lang hoef je met niemand rekening te houden. Wat doe je in de eerste week?', 'Stel je voor: een jaar lang mag je alleen dingen doen voor anderen. Voor wie, en wat?'],
-      z: ['Ik wil mijn eigen plannen voor laten gaan', 'Ik wil er zijn voor mijn mensen'], p: ['ik iemand teleurstel', 'mijn eigen plannen wachten'] },
+      z: ['Ik wil mijn eigen plannen voor laten gaan', 'Ik wil er zijn voor mijn mensen'], p: ['ik iemand teleurstel', 'mijn eigen plannen wachten'],
+      m: ['Ik ben iemand die eigen plannen voor laat gaan', 'Ik ben iemand die er is voor mijn mensen'] },
     { n: 'Tijd', s: 'nu of later', k: ['nu', 'later'],
       v: ['Stel je voor: alles wat je voor je uit schuift, moet dit jaar gebeuren. Wat staat bovenaan?', 'Stel je voor: alles wat leuk is, moet tien jaar wachten. Wat kan echt niet wachten?'],
-      z: ['Ik wil nu doen wat ik anders uitstel', 'Ik wil het later goed hebben'], p: ['er later minder is', 'ik nu dingen laat'] }
+      z: ['Ik wil nu doen wat ik anders uitstel', 'Ik wil het later goed hebben'], p: ['er later minder is', 'ik nu dingen laat'],
+      m: ['Ik ben iemand die het leven niet uitstelt', 'Ik ben iemand die zorgt voor later'] }
   ];
   var L = [
     ['Je bent vrij.', 'Stel dat je financieel volledig vrij en onafhankelijk bent. Je hebt genoeg voor al je behoeften, nu en in de toekomst. Hoe ziet je leven eruit? Zou je iets veranderen, groot of klein? Laat jezelf helemaal gaan. Gun je dromen alle ruimte.', 'Kijk in je lijst: wat zou je ook doen als niemand je ervoor betaalde?'],
@@ -183,11 +199,11 @@
   // De schermen op volgorde: per thema twee vragen en een keuze, dan de levensvragen, dan kiezen, dan het blad.
   var S = [];
   T.forEach(function (t, i) { S.push(['v', i, 0], ['v', i, 1], ['k', i]); });
-  S.push(['geluk'], ['l', 0], ['l', 1], ['l', 2], ['voor'], ['eerst'], ['zin'], ['agenda'], ['blad']);
+  S.push(['geluk'], ['l', 0], ['l', 1], ['l', 2], ['voor'], ['eerst'], ['zin'], ['agenda'], ['manifest'], ['blad']);
   var BLAD = S.length - 1;
 
   var D = nieuw(), SL = 'ah-weetjijwatjewil';
-  function nieuw() { return { wie: 'alleen', stap: -1, a: {}, k: [0, 0, 0, 0, 0], l: ['', '', ''], geluk: '', voor: '', volg: [0, 1, 2, 3, 4], eerst: -1, zin: '', agenda: '', datum: overJaar(), partner: '', gok: [-1, -1, -1, -1, -1], w: { uit: '', voor: '', zin: '', in: '', terug: '', agenda: '', datum: overJaar() } }; }
+  function nieuw() { return { wie: 'alleen', stap: -1, a: {}, k: [0, 0, 0, 0, 0], l: ['', '', ''], geluk: '', voor: '', volg: [0, 1, 2, 3, 4], m: {}, eerst: -1, zin: '', agenda: '', datum: overJaar(), partner: '', gok: [-1, -1, -1, -1, -1], w: { uit: '', voor: '', zin: '', in: '', terug: '', agenda: '', datum: overJaar() } }; }
   function overJaar() { var d = new Date(); return (d.getFullYear() + 1) + '-' + twee(d.getMonth() + 1) + '-' + twee(d.getMonth() === 1 && d.getDate() === 29 ? 28 : d.getDate()); }
   function twee(n) { return (n < 10 ? '0' : '') + n; }
   function bewaar() { try { sessionStorage.setItem(SL, JSON.stringify(D)); } catch (e) {} }
@@ -351,21 +367,32 @@
     },
     agenda: function () {
       zetIn(kop('Gedrag · willen of doen', 'Wat in je agenda van deze maand laat dat al zien?', 'Schrijf het op. Niets is ook een antwoord.').concat([
-        gebied(D.agenda, 'Wat in je agenda van deze maand laat dat al zien?', function (x) { D.agenda = x; }), knoppen('Maak mijn blad', volgende)]));
+        gebied(D.agenda, 'Wat in je agenda van deze maand laat dat al zien?', function (x) { D.agenda = x; }), knoppen('Volgende', volgende)]));
+    },
+    manifest: function () {
+      var velden = D.volg.map(function (i) { return gebied(manifestzin(i), T[i].n + ', ' + T[i].s, function (x) { D.m[i + '' + kant(D.k[i])] = x; }); });
+      zetIn(kop('Je manifest', 'Ik ben iemand die …', 'Dit zijn je vijf keuzes, in jouw volgorde. Maak er je eigen woorden van. Klopt een zin al, laat hem dan staan.').concat([
+        el('div', 'wj-manifest', velden), knoppen('Maak mijn blad', volgende)]));
+      velden.forEach(function (v) { v.rows = 1; function pas() { v.style.height = 'auto'; v.style.height = v.scrollHeight + 2 + 'px'; } pas(); v.addEventListener('input', pas); });
     },
     blad: blad
   };
+  // De eigen versie van de lezer, anders de zin die bij de gekozen kant hoort. Leeggemaakt is weg.
+  function manifestzin(i) {
+    var s = kant(D.k[i]), eigen = D.m[i + '' + s];
+    return eigen === undefined ? T[i].m[s] + ', ook als ' + T[i].p[s] + '.' : eigen;
+  }
   function zinVoor() { return kleinBegin(D.voor, /^ik leef voor[\s:….]*/i); }
 
   // ---------- het blad ----------
   function vel(titel, delen, voet) {
     var h = el('h2', '', titel); h.tabIndex = -1;
     var b = el('div', 'wj-blad', [el('p', 'lab', 'Weet jij wat je wil?'), h]);
-    delen.forEach(function (d) { if (!d[1]) return; if (d[0]) b.appendChild(el('h3', '', d[0])); b.appendChild(el('p', d[2] || '', d[1])); });
+    delen.forEach(function (d) { if (!d[1].length) return; if (d[0]) b.appendChild(el('h3', '', d[0])); [].concat(d[1]).forEach(function (x) { b.appendChild(el('p', d[2] || '', x)); }); });
     b.appendChild(el('p', 'voet', voet));
     return b;
   }
-  function alsTekst(titel, delen) { return titel + '\n\n' + delen.filter(function (d) { return d[1]; }).map(function (d) { return (d[0] ? d[0] + '\n' : '') + d[1]; }).join('\n\n') + '\n\nGemaakt met arkohoondert.nl/weet-jij-wat-je-wil/'; }
+  function alsTekst(titel, delen) { return titel + '\n\n' + delen.filter(function (d) { return d[1].length; }).map(function (d) { return (d[0] ? d[0] + '\n' : '') + [].concat(d[1]).join('\n'); }).join('\n\n') + '\n\nGemaakt met arkohoondert.nl/weet-jij-wat-je-wil/'; }
   function vandaag() { var d = new Date(); return 'Gemaakt op ' + d.getDate() + ' ' + MND[d.getMonth()] + ' ' + d.getFullYear() + ' met arkohoondert.nl/weet-jij-wat-je-wil/. Het blad beschrijft hoe je nu kiest.'; }
   function bewaarknoppen(maakTekst) {
     var p = el('button', 'knop', 'Bewaar of print'), k = el('button', 'knop rand', 'Kopieer de tekst'), m = el('p', 'klein'); m.setAttribute('role', 'status'); m.style.marginTop = '12px';
@@ -386,9 +413,9 @@
     return [
       ['Ik leef voor', zinVoor(), 'groot'],
       ['Als ik vrij ben', schoon(D.l[0])], ['Als ik nog vijf tot tien jaar heb', schoon(D.l[1])], ['Als ik nog één dag heb', schoon(D.l[2])],
+      ['Mijn manifest', D.volg.map(function (j) { return punt(manifestzin(j)); }).filter(Boolean), 'manifest'],
       ['De komende drie jaar gaat dit voor', (punt(D.zin) || T[i].z[kant(D.k[i])] + '.') + '\n' + kosten(i, D.k[i]), 'groot'],
       ['In mijn agenda staat daarvan nu', punt(D.agenda) || 'Nog niets.'],
-      ['Mijn volgorde, het belangrijkste bovenaan', D.volg.map(function (j, n) { return (n + 1) + '. ' + T[j].z[kant(D.k[j])] + '.'; }).join('\n')],
       ['Weet ik wat ik wil?', weet],
       ['Ik kijk opnieuw op', datum(D.datum)]
     ];
@@ -505,7 +532,7 @@
   id('wj-begin').addEventListener('submit', function (e) { e.preventDefault(); D.wie = this.elements.wie.value; naar(0); });
   id('wj-verder').addEventListener('click', function () { D.wie = id('wj-begin').elements.wie.value; naar(D.stap); });
   id('wj-wis').addEventListener('click', function () { try { sessionStorage.removeItem(SL); } catch (e) {} D = nieuw(); id('wj-partnerklaar').hidden = true; id('wj-begin').reset(); naar(-1); });
-  try { var oud = JSON.parse(sessionStorage.getItem(SL)); if (oud && oud.k && oud.w && oud.volg) D = oud; } catch (e) {}
+  try { var oud = JSON.parse(sessionStorage.getItem(SL)); if (oud && oud.k && oud.w && oud.m) D = oud; } catch (e) {}
   // Via de link van je partner: de code staat klaar voor na je eigen antwoorden.
   function vanPartner() {
     var c = leesCode((/partner=(\d{6})/.exec(location.hash) || [])[1]); if (!c) return;
