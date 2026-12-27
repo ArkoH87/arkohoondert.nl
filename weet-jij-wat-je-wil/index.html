@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weet jij wat je wil? · Arko Hoondert</title>
-<meta name="description" content="Tien vragen die met opzet te ver gaan, drie grote vragen en één blad in je eigen woorden: waar je voor leeft, wat voorgaat en wat je belooft. Gratis, ongeveer twintig minuten.">
+<meta name="description" content="Tien vragen die met opzet te ver gaan, drie grote vragen en één blad in je eigen woorden: waar je voor leeft, wat voorgaat en wat je belooft. Gratis, ongeveer een half uur.">
 <link rel="canonical" href="https://arkohoondert.nl/weet-jij-wat-je-wil/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="nl_NL">
 <meta property="og:url" content="https://arkohoondert.nl/weet-jij-wat-je-wil/">
 <meta property="og:title" content="Weet jij wat je wil? · Arko Hoondert">
-<meta property="og:description" content="Tien vragen die met opzet te ver gaan, drie grote vragen en één blad in je eigen woorden: waar je voor leeft, wat voorgaat en wat je belooft. Gratis, ongeveer twintig minuten.">
+<meta property="og:description" content="Tien vragen die met opzet te ver gaan, drie grote vragen en één blad in je eigen woorden: waar je voor leeft, wat voorgaat en wat je belooft. Gratis, ongeveer een half uur.">
 <meta property="og:image" content="https://arkohoondert.nl/img/og/weet-jij-wat-je-wil.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -56,7 +56,7 @@
 .wj-veld>textarea,.wj-veld>input{margin-top:10px}
 .wj-veld .klein{margin-top:4px}
 .wj-tijd{height:2px;background:var(--rule);margin-top:10px;overflow:hidden}
-.wj-tijd i{display:block;height:100%;background:var(--muted);transform-origin:left;animation:wjtijd 30s linear forwards}
+.wj-tijd i{display:block;height:100%;background:var(--muted);transform-origin:left;animation:wjtijd 60s linear forwards}
 @keyframes wjtijd{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){.wj-tijd{display:none}.wj-gang i{transition:none}}
 .wj-kanten{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
@@ -129,7 +129,7 @@
  <div id="wj-intro">
   <div class="wj-held">
    <div>
-    <p class="lab">Oefening · gratis · ongeveer twintig minuten</p>
+    <p class="lab">Oefening · gratis · ongeveer een half uur</p>
     <h1 id="wj-kop">Weet jij wat je wil?</h1>
    </div>
    <img src="/img/r-weet-jij-wat-je-wil.webp" alt="De oefening Weet jij wat je wil? als vel papier" width="600" height="800">
@@ -144,7 +144,7 @@
    <p class="klein" style="margin-top:14px">Je vult geen bedragen in. Het is geen test van je karakter en geen advies. Wat je opschrijft, blijft in je browser. Ik krijg het niet te zien. Sluit je de pagina, dan is het weg. Bewaar dus je blad.</p>
   </div>
   <form id="wj-begin">
-   <p>Neem er ongeveer twintig minuten voor. Heb je een partner? Doe hem dan allebei, los van elkaar.</p>
+   <p>Neem er een half uur voor. De een is eerder klaar, de ander heeft langer nodig. Heb je een partner? Doe hem dan allebei, los van elkaar.</p>
    <div class="wj-knoppen"><button class="knop" type="submit">Begin met de eerste vraag</button><button class="wj-tekst" type="button" id="wj-verder" hidden>Ga verder waar ik was</button></div>
   </form>
   <noscript><p class="klein" style="margin-top:20px">Voor deze oefening moet JavaScript aanstaan. Liever op papier? Neem dan <a href="/resources/de-drie-levensvragen/">het werkblad De drie levensvragen</a>.</p></noscript>
@@ -197,7 +197,7 @@
     { n: 'Vrijheid', s: 'moeten of mogen', v: ['Stel je voor: je mag nooit stoppen met werken. Welk werk houd je dan vol?', 'Stel je voor: vanaf maandag verwacht niemand meer iets van je. Wat doe je dinsdagochtend om tien uur?'],
       z: ['Ik wil dat er op me gerekend wordt', 'Ik wil mijn dagen zelf vullen'], p: ['het me niet uitkomt', 'niemand op me wacht'],
       m: ['op wie je kunt rekenen', 'die de dagen zelf vult'] },
-    { n: 'Zekerheid', s: 'veilig of vrij', v: ['Stel je voor: er kan nooit meer iets misgaan, maar je mag ook niets nieuws meer beginnen. Wat mis je het eerst?', 'Stel je voor: je huis is leeg, je koffer staat klaar en niemand houdt je tegen. Waar ga je heen, en wie bel je als eerste?'],
+    { n: 'Zekerheid', s: 'veilig of vrij', v: ['Stel je voor: je huis, je werk en je geld zijn voor altijd veilig. In ruil daarvoor mag je nooit meer aan iets nieuws beginnen. Wat had je nog willen proberen?', 'Stel je voor: je huis is leeg, je koffer staat klaar en niemand houdt je tegen. Waar ga je heen, en wie bel je als eerste?'],
       z: ['Ik wil weten dat het goed zit', 'Ik wil iets nieuws kunnen beginnen'], p: ['ik daardoor een kans mis', 'de afloop onzeker is'],
       m: ['die eerst de basis op orde brengt', 'die iets nieuws durft te beginnen'] },
     { n: 'Familie', s: 'ik of wij', v: ['Stel je voor: een jaar lang hoef je met niemand rekening te houden. Wat doe je in de eerste week?', 'Stel je voor: een jaar lang mag je alleen dingen doen voor anderen. Voor wie, en wat?'],
@@ -221,7 +221,9 @@
 
   var D = nieuw(), SL = 'ah-weetjijwatjewil';
   function nieuw() { return { stap: -1, a: {}, k: [0, 0, 0, 0, 0], l: ['', '', ''], geluk: '', voor: '', volg: [0, 1, 2, 3, 4], m: {}, midden: 'En ik doe wat ik zeg.', eigen: '', slot: 'En je mag me hieraan houden.', aan: '', eerst: -1, zin: '', agenda: '', doe: '', datum: overJaar() }; }
-  function overJaar() { var d = new Date(); return (d.getFullYear() + 1) + '-' + twee(d.getMonth() + 1) + '-' + twee(d.getMonth() === 1 && d.getDate() === 29 ? 28 : d.getDate()); }
+  function overJaar() { return overMaanden(12); }
+  // Bestaat de dag niet in die maand, dan de laatste dag van de maand.
+  function overMaanden(n) { var d = new Date(), e = new Date(d.getFullYear(), d.getMonth() + n + 1, 0); return e.getFullYear() + '-' + twee(e.getMonth() + 1) + '-' + twee(Math.min(d.getDate(), e.getDate())); }
   function twee(n) { return (n < 10 ? '0' : '') + n; }
   function bewaar() { try { sessionStorage.setItem(SL, JSON.stringify(D)); } catch (e) {} }
   function datum(s) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s); return m ? (+m[3]) + ' ' + MND[m[2] - 1] + ' ' + m[1] : ''; }
@@ -254,6 +256,15 @@
     d.appendChild(l); if (klein) d.appendChild(el('p', 'klein', klein)); d.appendChild(t);
     return d;
   }
+  // Een leeg veld begint met de eerste woorden van de zin, zodat het op het blad doorloopt. Staat er alleen dat begin, dan telt het als leeg.
+  function metBegin(t, begin) {
+    function vul() { if (!schoon(t.value)) t.value = begin + ' '; }
+    t.addEventListener('focus', function () { vul(); setTimeout(function () { if (schoon(t.value) === begin) t.setSelectionRange(t.value.length, t.value.length); }, 0); });
+    t.addEventListener('blur', vul); vul();
+    return t;
+  }
+  // Wie het begin zelf nog eens typt, krijgt het niet dubbel.
+  function zonder(begin, s) { s = String(s).replace(new RegExp('^(' + begin + '\\s+)+(?=' + begin + '\\b)', 'i'), ''); return schoon(s).toLowerCase() === begin.toLowerCase() ? '' : s; }
   function knoppen(tekst, verder, terug) {
     var rij = el('div', 'wj-knoppen'), k = el('button', 'knop', tekst); k.type = 'button'; k.addEventListener('click', verder); rij.appendChild(k);
     var b = el('button', 'wj-tekst', 'Terug'); b.type = 'button'; b.addEventListener('click', terug || function () { naar(D.stap - 1); }); rij.appendChild(b);
@@ -319,7 +330,7 @@
     v: function (i, j) {
       var n = i * 2 + j + 1, t = gebied(D.a['' + i + j], T[i].v[j], function (x) { D.a['' + i + j] = x; });
       zetIn(kop(T[i].n + ' · vraag ' + n + ' van 10', T[i].v[j]).concat([
-        el('p', 'uitleg', n === 1 ? 'Deze vragen gaan met opzet te ver. Schrijf het eerste op wat in je opkomt. Een paar woorden in een halve minuut is genoeg. Weet je niets, ga dan door.' : 'Het eerste wat in je opkomt. Weet je niets, ga dan door.'),
+        el('p', 'uitleg', n === 1 ? 'Deze vragen gaan met opzet te ver. Schrijf het eerste op wat in je opkomt. Een paar woorden is genoeg. Is het balkje leeg, dan mag je gewoon doorschrijven. Weet je niets, ga dan door.' : 'Het eerste wat in je opkomt. Weet je niets, ga dan door.'),
         t, el('div', 'wj-tijd', el('i')), knoppen('Volgende', volgende)]));
     },
     k: function (i) {
@@ -349,7 +360,7 @@
     },
     voor: function () {
       zetIn(kop('Je zin', 'Ik leef voor …', 'Lees alles terug. Wat komt steeds terug? Schrijf het op in één zin. Hij hoeft nog niet mooi te zijn.').concat([
-        gebied(D.voor, 'Ik leef voor', function (x) { D.voor = x; }),
+        metBegin(gebied(D.voor, 'Ik leef voor', function (x) { D.voor = zonder('Ik leef voor', x); }), 'Ik leef voor'),
         knoppen('Volgende', function () { if (!schoon(D.voor)) { meld.textContent = 'Schrijf één zin op, ook als hij nog niet af is.'; return; } volgende(); }), lijst(true)]));
     },
     eerst: function () {
@@ -379,7 +390,7 @@
       var i = D.eerst;
       zetIn(kop('Kiezen', 'Maak er je eigen zin van', T[i].z[kant(D.k[i])] + ', ook als ' + T[i].p[kant(D.k[i])] + '. Hoe ziet dat er bij jou uit? Schrijf een zin die je kunt doen.').concat([
         el('p', 'uitleg', 'Bijvoorbeeld: Ik houd de zomers vrij. Of: Ik bouw nog iets op dat van mij is.'),
-        gebied(D.zin, 'Je eigen zin', function (x) { D.zin = x; }), knoppen('Volgende', volgende), lijst()]));
+        metBegin(gebied(D.zin, 'Je eigen zin', function (x) { D.zin = zonder('Ik', x); }), 'Ik'), knoppen('Volgende', volgende), lijst()]));
     },
     agenda: function () {
       zetIn(kop('Gedrag · willen of doen', 'Wat in je agenda van deze maand laat dat al zien?', 'Schrijf het op. Niets is ook een antwoord.').concat([
@@ -387,12 +398,12 @@
         veld('En wat zet je er deze week in?', 'Klein mag, als het maar een dag heeft. Bijvoorbeeld: Dinsdagavond boeken we de eerste week van juli.', D.doe, function (x) { D.doe = x; }), knoppen('Volgende', volgende)]));
     },
     manifest: function () {
-      var velden = D.volg.map(function (i) { return gebied(manifestzin(i), 'Ik ben iemand, ' + T[i].n + ', ' + T[i].s, function (x) { D.m[i + '' + D.k[i]] = x; }); });
+      var velden = D.volg.map(function (i) { return gebied(manifestzin(i), 'Ik ben iemand, ' + T[i].n + ', ' + T[i].s, function (x) { D.m[i + '' + D.k[i]] = zonder('die', x); }); });
       velden.splice(3, 0, gebied(D.midden, 'De zin in het midden', function (x) { D.midden = x; }));
-      velden.push(gebied(D.eigen, 'Ik ben iemand, in je eigen woorden', function (x) { D.eigen = x; }), gebied(D.slot, 'Je slotzin', function (x) { D.slot = x; }));
-      velden[6].placeholder = 'die … (je eigen zin, leeg laten mag)';
+      velden.push(gebied(D.eigen, 'Ik ben iemand, in je eigen woorden', function (x) { D.eigen = zonder('die', x); }), gebied(D.slot, 'Je slotzin', function (x) { D.slot = x; }));
+      velden.forEach(function (t, n) { if (n !== 3 && n !== 7) metBegin(t, 'die'); });
       var blok = velden.slice(); blok.splice(4, 0, el('p', 'wj-label', AANHEF)); blok.unshift(el('p', 'wj-label', AANHEF));
-      zetIn(kop('Je manifest', 'Een belofte aan jezelf en aan je naasten', 'De zinnen staan er alsof het al zo is. Maak er je eigen woorden van, of laat ze staan.').concat([
+      zetIn(kop('Je manifest', 'Een belofte aan jezelf en aan je naasten', 'De zinnen staan er alsof het al zo is. Maak er je eigen woorden van, of laat ze staan. Begin een regel met “die” of “op wie”, dan loopt hij goed door. De laatste regel met “die” vul je zelf in. Leeg laten mag.').concat([
         el('div', 'wj-manifest', blok), veld('Aan wie beloof je dit, behalve aan jezelf?', 'De naam komt op je blad. Leeg laten mag.', D.aan, function (x) { D.aan = x; }, 'input'), knoppen('Maak mijn blad', volgende)]));
       velden.forEach(function (v) { v.rows = 1; function pas() { v.style.height = 'auto'; v.style.height = v.scrollHeight + 2 + 'px'; } pas(); v.addEventListener('input', pas); });
     },
@@ -406,7 +417,7 @@
   // Twee strofen van drie, met de zin over doen ertussen (het zesde thema, Gedrag).
   var AANHEF = 'Ik ben iemand …';
   function manifest() {
-    var zin = D.volg.map(manifestzin).concat(D.eigen).map(function (s) { return kleinBegin(s, /^(ik ben iemand\b)?[\s….]*/i); });
+    var zin = D.volg.map(manifestzin).concat(D.eigen).map(function (s) { return kleinBegin(s, /^((die\s+)?ik ben iemand\b)?[\s….,]*(die\s+(?=(op|met|voor|bij|aan|van) wie\b))?/i).replace(/^(Die|Op|Met|Voor|Bij|Aan|Van|Wie|Wiens)\b/, function (w) { return w.toLowerCase(); }); });
     function strofe(z) { z = z.filter(Boolean); return z.length ? [AANHEF].concat(z.map(function (s) { return '… ' + s; })) : []; }
     return strofe(zin.slice(0, 3)).concat(punt(D.midden), strofe(zin.slice(3)), punt(D.slot)).filter(Boolean);
   }
@@ -460,11 +471,31 @@
       return delen().filter(function (d) { return d[2] === 'manifest'; }).map(function (d) { return d[0] + '\n\n' + regels(d); })[0] || ''; }), nieuws]);
     var dag = veld('Wanneer kijk je opnieuw?', '', D.datum, function (x) { D.datum = x; var p = vak.querySelectorAll('.wj-blad h3'); p[p.length - 1].nextSibling.textContent = datum(x); }, 'date');
     var terug = el('button', 'wj-tekst', 'Terug naar mijn antwoorden'); terug.type = 'button'; terug.style.paddingLeft = 0; terug.addEventListener('click', function () { naar(BLAD - 1); });
-    vak.appendChild(el('div', 'wj-niet-af', [dag, terug]));
+    vak.appendChild(el('div', 'wj-niet-af', [dag, herinner(dag.querySelector('input')), terug]));
     beelden();
     vak.appendChild(el('div', 'wj-niet-af wj-deel', [el('h2', '', 'Heb je een partner?'),
       el('p', '', 'Laat je partner deze oefening ook doen, zonder te overleggen. Raad daarna eerst wat de ander koos. Leg dan jullie bladen naast elkaar, op tafel of als pdf.'),
       el('p', '', 'Willen jullie iets anders? Dan zijn er drie wegen: om de beurt, ieder een eigen kant, of één gaat voor. Schrijf op wat jullie kiezen, en wat het de ander kost.')]));
+  }
+
+  // Een herinnering in de eigen agenda van de lezer. Zo hoeft er geen adres of antwoord naar Arko.
+  function herinner(veld) {
+    var titel = 'Weet jij wat je wil? Lees je blad terug', tekst = 'Pak je blad erbij. Klopt je manifest nog? Doe de oefening daarna opnieuw: https://arkohoondert.nl/weet-jij-wat-je-wil/', m = el('p', 'klein'); m.setAttribute('role', 'status'); m.style.marginTop = '8px';
+    function knop(naam, klasse, doe) { var k = el('button', klasse, naam); k.type = 'button'; k.addEventListener('click', doe); return k; }
+    function over(maanden) { return function () { veld.value = overMaanden(maanden); veld.dispatchEvent(new Event('input')); }; }
+    function dagen() { var d = /^\d{4}-\d\d-\d\d$/.test(veld.value) && new Date(veld.value + 'T12:00:00Z'); if (!d) { m.textContent = 'Kies eerst een datum.'; return null; } function kaal(x) { return x.toISOString().slice(0, 10).replace(/-/g, ''); } return [kaal(d), kaal(new Date(+d + 864e5))]; }
+    return el('div', '', [
+      el('div', 'wj-knoppen', [knop('Over een half jaar', 'wj-tekst', over(6)), knop('Over een jaar', 'wj-tekst', over(12))]),
+      el('div', 'wj-knoppen', [knop('Zet in mijn agenda', 'knop rand', function () {
+        var d = dagen(); if (!d) return;
+        var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Arko Hoondert//Weet jij wat je wil//NL', 'BEGIN:VEVENT', 'UID:' + d[0] + '-' + Date.now() + '@arkohoondert.nl', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''), 'DTSTART;VALUE=DATE:' + d[0], 'DTEND;VALUE=DATE:' + d[1], 'SUMMARY:' + titel, 'DESCRIPTION:' + tekst, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + titel, 'TRIGGER:PT9H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''];
+        var vouw = ics.map(function (r) { return r.replace(/(.{70})(?=.)/g, '$1\r\n '); }).join('\r\n'), a = el('a'), url = URL.createObjectURL(new Blob([vouw], { type: 'text/calendar' }));
+        a.href = url; a.download = 'lees-je-blad-terug.ics'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+        m.textContent = 'Open het bestand om de herinnering te bewaren. Gebeurt er niets, kies dan Google Agenda.';
+      }), knop('Google Agenda', 'wj-tekst', function () {
+        var d = dagen(); if (!d) return;
+        window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(titel) + '&dates=' + d[0] + '/' + d[1] + '&details=' + encodeURIComponent(tekst), '_blank', 'noopener');
+      })]), m]);
   }
 
   // De vraag naar de nieuwsbrief staat onder de bewaarknoppen en houdt niets tegen. Aanmelden loopt via site.js naar /welkom/.

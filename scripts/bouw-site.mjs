@@ -447,7 +447,7 @@ function bouw() {
   const wil = readFileSync(join(ROOT, '_bron', 'weet-jij-wat-je-wil.html'), 'utf8')
     .replaceAll('{{KIT_NIEUWS}}', String(KIT.nieuws)).replaceAll('{{TAG_WJ}}', String(TAG.weetJijWatJeWil));
   schrijf('/weet-jij-wat-je-wil/index.html', kopHtml({ lang: 'nl', titel: 'Weet jij wat je wil? · Arko Hoondert',
-    beschrijving: 'Tien vragen die met opzet te ver gaan, drie grote vragen en één blad in je eigen woorden: waar je voor leeft, wat voorgaat en wat je belooft. Gratis, ongeveer twintig minuten.',
+    beschrijving: 'Tien vragen die met opzet te ver gaan, drie grote vragen en één blad in je eigen woorden: waar je voor leeft, wat voorgaat en wat je belooft. Gratis, ongeveer een half uur.',
     pad: '/weet-jij-wat-je-wil/', og: { src: '/img/og/weet-jij-wat-je-wil.jpg', alt: 'De oefening Weet jij wat je wil? op een vel papier op een houten tafel' } })
     + S.kop('nl', 'resources') + `<main id="inhoud">${wil}</main>` + S.voet('nl') + staart());
   BRONNEN.push(['/weet-jij-wat-je-wil/', null]);
