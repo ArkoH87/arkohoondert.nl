@@ -30,10 +30,15 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 const datumNL = (iso) => { const [j, m, d] = iso.split('-').map(Number); return `${d} ${MAANDEN[m - 1]} ${j}`; };
 const datumEN = (iso) => { const [j, m, d] = iso.split('-').map(Number); return `${d} ${MONTHS[m - 1]} ${j}`; };
 
+// Pagina's waarvan de inhoud in deze bouw verandert; alleen die krijgen een nieuwe datum in de sitemap.
+const GEWIJZIGD = new Set();
+const zonderVersie = (h) => h.replace(/\?v=[0-9a-f]+/g, ''); // een nieuwe stijl.css of site.js is geen nieuwe inhoud
 function schrijf(pad, inhoud) {
   const vol = join(ROOT, pad);
+  const nieuw = pad.endsWith('.html') ? links(inhoud) : inhoud;
+  if (!existsSync(vol) || zonderVersie(readFileSync(vol, 'utf8')) !== zonderVersie(nieuw)) GEWIJZIGD.add(pad.replace(/index\.html$/, ''));
   mkdirSync(dirname(vol), { recursive: true });
-  writeFileSync(vol, pad.endsWith('.html') ? links(inhoud) : inhoud);
+  writeFileSync(vol, nieuw);
 }
 
 // ---------- essays inlezen ----------
@@ -255,7 +260,9 @@ function bouwVast(k) {
   if (k === 'levensplanning' || k === 'en-life-planning') h = h.replace('<div id="faq"></div>', `<div id="faq">${faqHtml(lang === 'en' ? S.FAQ_EN : S.FAQ)}</div>`);
   if (k === 'essays' || k === 'en-essays') h = h.replace('<ul class="lijst" id="lijst" data-lang="' + lang + '"></ul>', `<ul class="lijst" id="lijst" data-lang="${lang}">\n${essayLijst(lang)}\n</ul>`);
   const pad = PAD[k];
-  const alt = lang === 'nl' ? (S.PAAR[k] && PAD[S.PAAR[k]]) : (S.TERUG[k] && PAD[S.TERUG[k]]);
+  // hreflang alleen voor echte paren: /cursus/ heeft geen Engelse versie, de taalknop gaat daar naar /en/resources/
+  const paar = lang === 'nl' ? S.PAAR[k] : S.TERUG[k];
+  const alt = paar && (lang === 'nl' ? S.TERUG : S.PAAR)[paar] === k ? PAD[paar] : null;
   const [titel, beschrijving] = INFO[k];
   const jsonld = [];
   if (k === 'home' || k === 'en') jsonld.push({ '@type': 'WebSite', '@id': `${SITE}/#site`, url: `${SITE}/`, name: 'Arko Hoondert', inLanguage: ['nl', 'en'] }, PERSOON, PRAKTIJK);
@@ -397,15 +404,16 @@ function lossePagina(l) {
 }
 
 // ---------- doorverwijzingen ----------
-function doorverwijzing(van, naar) {
+// Geen noindex: dan volgt Google de doorverwijzing en gaat de plek van het oude adres mee naar de nieuwe pagina.
+// Alleen /laatste/ krijgt het wel, want dat adres wijst elke week naar een ander essay.
+function doorverwijzing(van, naar, { noindex = false } = {}) {
   const doel = naar.startsWith('http') ? naar : SITE + naar;
   schrijf(van + (van.endsWith('/') ? 'index.html' : ''), `<!doctype html>
 <html lang="nl">
 <head>
 <meta charset="utf-8">
 <title>Deze pagina is verhuisd</title>
-<meta name="robots" content="noindex">
-<link rel="canonical" href="${doel}">
+${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical" href="${doel.split('#')[0]}">
 <meta http-equiv="refresh" content="0; url=${naar}">
 <script>(function(){var n=${JSON.stringify(naar)},i=n.indexOf('#');location.replace((i<0?n:n.slice(0,i))+location.search+(location.hash||(i<0?'':n.slice(i))))})()</script>
 </head>
@@ -456,13 +464,16 @@ function bouw() {
   for (const [van, naar] of DOOR) doorverwijzing(van, naar);
   // oude edities: /waarvoor-doe-je-het/<slug>/ naar /essays/<slug>/, laatste naar de nieuwste
   for (const e of edities) doorverwijzing(`/waarvoor-doe-je-het/${e.slug}/`, `/essays/${e.slug}/`);
-  doorverwijzing('/waarvoor-doe-je-het/laatste/', `/essays/${edities[0].slug}/`);
-  doorverwijzing('/essays/laatste/', `/essays/${edities[0].slug}/`);
+  doorverwijzing('/waarvoor-doe-je-het/laatste/', `/essays/${edities[0].slug}/`, { noindex: true });
+  doorverwijzing('/essays/laatste/', `/essays/${edities[0].slug}/`, { noindex: true });
 
   const vandaag = new Date().toISOString().slice(0, 10);
+  const oudeMap = existsSync(join(ROOT, 'sitemap.xml')) ? readFileSync(join(ROOT, 'sitemap.xml'), 'utf8') : '';
+  const oudeDatum = Object.fromEntries([...oudeMap.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)</g)].map((m) => [m[1], m[2]]));
+  const datum = (pad) => (GEWIJZIGD.has(pad) ? vandaag : oudeDatum[SITE + pad] || vandaag);
   const urls = BRONNEN.map(([pad, alt]) => {
     const e = edities.find((x) => pad === `/essays/${x.slug}/`);
-    return `  <url><loc>${SITE}${pad}</loc><lastmod>${e ? e.datum : vandaag}</lastmod></url>`;
+    return `  <url><loc>${SITE}${pad}</loc><lastmod>${e ? e.datum : datum(pad)}</lastmod></url>`;
   });
   writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
   if (zonderOnderwerp.length) console.warn(`Let op, essay zonder onderwerp (zet het in _bron/essays.json; staat nu alleen onder Alle onderwerpen):\n  ${zonderOnderwerp.join('\n  ')}`);
