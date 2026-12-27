@@ -430,7 +430,7 @@
   function blad() {
     var open = !!D.bewaar;
     zetIn([vel('Zo wil ik leven', delen(), vandaag()), open ? melding() : poort, open && bewaarknoppen(function () { return alsTekst('Zo wil ik leven', delen()); }, function () {
-      return delen().filter(function (d) { return d[2] === 'manifest'; }).map(function (d) { return d[0] + '\n\n' + regels(d); })[0] || ''; })]);
+      return delen().filter(function (d) { return d[2] === 'manifest'; }).map(function (d) { return d[0] + '\n\n' + regels(d); })[0] || ''; }), D.bewaar === 'mail' && vragen()]);
     var dag = veld('Wanneer kijk je opnieuw?', '', D.datum, function (x) { D.datum = x; var p = vak.querySelectorAll('.wj-blad h3'); p[p.length - 1].nextSibling.textContent = datum(x); }, 'date');
     var terug = el('button', 'wj-tekst', 'Terug naar mijn antwoorden'); terug.type = 'button'; terug.style.paddingLeft = 0; terug.addEventListener('click', function () { naar(BLAD - 1); });
     vak.appendChild(el('div', 'wj-niet-af', [dag, terug]));
@@ -451,14 +451,21 @@
   function melding() {
     var b = el('div', 'wj-niet-af'); b.id = 'wj-mag'; b.tabIndex = -1; b.style.cssText = 'outline:none;margin-top:26px'; b.setAttribute('role', 'status');
     if (D.bewaar === 'mail') {
-      var a = el('a', '', 'Vertel me in drie korte vragen wat er bij je speelt'); a.href = '/welkom/';
-      b.appendChild(el('p', '', ['Je bent aangemeld. Bewaar nu eerst je blad. ', a, '.']));
+      b.appendChild(el('p', '', 'Je bent aangemeld. Bewaar nu eerst je blad.'));
     } else if (D.bewaar === 'controle') {
       var k = el('button', 'wj-tekst', 'Rond je aanmelding af'); k.type = 'button'; k.style.paddingLeft = 0;
       k.addEventListener('click', function () { pf.target = '_blank'; pf.hidden = true; document.body.appendChild(pf); HTMLFormElement.prototype.submit.call(pf); });
       b.appendChild(el('p', '', 'Je blad staat klaar om te bewaren. Je aanmelding is nog niet rond.')); b.appendChild(k);
     } else b.appendChild(el('p', '', 'Je blad staat klaar om te bewaren.'));
     return b;
+  }
+  // Wie zich hier aanmeldt, komt niet vanzelf op /welkom/, want het bewaren gaat voor. Daarom staat de weg erheen onder de bewaarknoppen.
+  // Vanaf /welkom/ leidt "Terug naar je blad" naar #blad.
+  function vragen() {
+    var a = el('a', 'knop', 'Beantwoord de drie vragen'); a.href = '/welkom/';
+    var b = el('div', 'wj-niet-af blok stapel', [el('h2', '', 'Wat speelt er nu bij jou?'),
+      el('p', '', 'Vertel het me in drie korte vragen. Het kost je tien seconden, en ik weet waarover ik moet schrijven. Daarna kun je terug naar je blad.'), el('p', '', a)]);
+    b.id = 'wj-vragen'; b.style.marginTop = '32px'; return b;
   }
   id('wj-stap').addEventListener('click', function (e) { if (e.target.id === 'wj-alleen') ontgrendel('alleen'); });
   pf.addEventListener('submit', function (e) {
@@ -560,5 +567,6 @@
   id('wj-wis').addEventListener('click', function () { try { sessionStorage.removeItem(SL); } catch (e) {} D = nieuw(); naar(-1); });
   try { var oud = JSON.parse(sessionStorage.getItem(SL)); if (oud && oud.k && oud.doe !== undefined) D = oud; } catch (e) {}
   hervat();
+  if (location.hash === '#blad' && D.stap === BLAD) naar(BLAD);
 })();
 </script>

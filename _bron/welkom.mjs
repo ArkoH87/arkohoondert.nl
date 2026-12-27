@@ -43,6 +43,12 @@ const script = `
   var adres = ''; try { adres = sessionStorage.getItem('ah-welkom') || ''; } catch (e) {}
   // Het adres telt een half uur: lang genoeg voor de controle van Kit, te kort om later nog iets te versturen voor wie die niet afmaakte.
   try { var sinds = +sessionStorage.getItem('ah-welkom-t'); if (sinds && Date.now() - sinds > 30 * 60 * 1000) adres = ''; } catch (e) {}
+  // Wie net de oefening Weet jij wat je wil? deed, gaat aan het eind terug naar het eigen blad.
+  try {
+    if ((JSON.parse(sessionStorage.getItem('ah-weetjijwatjewil')) || {}).bewaar) {
+      var o = document.getElementById('w-oefening'); o.href = '/weet-jij-wat-je-wil/#blad'; o.textContent = 'Terug naar je blad →';
+    }
+  } catch (e) {}
   if (!adres && !voorbeeld) return; // zonder adres blijft alleen het slot staan
   var ZIN = {
     richting: 'Zolang je niet weet wat je wilt, voelt elke keuze willekeurig.',
@@ -255,7 +261,7 @@ export const WELKOMPAGINA = {
     <li><a href="/essays/aangeboden/">Aangeboden</a></li>
     <li><a href="/essays/minder-ballen/">Minder ballen</a></li>
    </ul>
-   <p><a class="pijl" href="/weet-jij-wat-je-wil/">Of doe de oefening Weet jij wat je wil? →</a></p>
+   <p><a class="pijl" id="w-oefening" href="/weet-jij-wat-je-wil/">Of doe de oefening Weet jij wat je wil? →</a></p>
    <p><a class="pijl" href="/">Terug naar home →</a></p>
   </section>
   <p class="klein" id="w-klein" hidden>Overslaan mag. Je antwoorden bewaar ik bij je inschrijving. Ik gebruik ze om te kiezen waarover ik schrijf en wat ik je laat zien. <a href="/privacy/">Lees de privacyverklaring</a>.</p>
