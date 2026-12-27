@@ -46,7 +46,7 @@
 .wj-volg li::before{content:counter(plek);grid-column:2;grid-row:1;font:400 20px/1 var(--ed);color:var(--ink)}
 .wj-volg li:first-child{border-color:var(--ink)}
 .wj-volg li.sleep{cursor:grabbing;position:relative;z-index:1;box-shadow:0 6px 18px rgba(24,48,38,.18)}
-.wj-volg b{display:block;font-weight:500;color:var(--ink)}
+.wj-volg b{font-weight:500;color:var(--ink)}
 .wj-volg small{display:block;font:400 15px/1.4 var(--ui);color:var(--muted)}
 .wj-greep{grid-column:1;grid-row:1;align-self:stretch;display:flex;align-items:center;margin:-8px -10px -8px -12px;padding-left:12px;touch-action:none}
 .wj-greep svg,.wj-pijl svg{display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--muted)}
@@ -167,7 +167,7 @@
       z: ['Ik wil mijn eigen plannen voor laten gaan', 'Ik wil er zijn voor mijn mensen'], p: ['ik iemand teleurstel', 'mijn eigen plannen wachten'] },
     { n: 'Tijd', s: 'nu of later', k: ['nu', 'later'],
       v: ['Stel je voor: alles wat je voor je uit schuift, moet dit jaar gebeuren. Wat staat bovenaan?', 'Stel je voor: alles wat leuk is, moet tien jaar wachten. Wat kan echt niet wachten?'],
-      z: ['Ik wil het nu', 'Ik wil het later goed hebben'], p: ['er later minder is', 'ik nu dingen laat'] }
+      z: ['Ik wil nu doen wat ik anders uitstel', 'Ik wil het later goed hebben'], p: ['er later minder is', 'ik nu dingen laat'] }
   ];
   var L = [
     ['Je bent vrij.', 'Stel dat je financieel volledig vrij en onafhankelijk bent. Je hebt genoeg voor al je behoeften, nu en in de toekomst. Hoe ziet je leven eruit? Zou je iets veranderen, groot of klein? Laat jezelf helemaal gaan. Gun je dromen alle ruimte.', 'Kijk in je lijst: wat zou je ook doen als niemand je ervoor betaalde?'],
@@ -325,7 +325,7 @@
       D.volg.forEach(function (i) {
         var t = T[i], naam = t.z[kant(D.k[i])], li = el('li', '', [
           el('span', 'wj-greep', teken('M4 7h12M4 12h12M4 17h12')),
-          el('span', '', [el('b', '', naam), el('small', '', t.n + ' · ' + noem(i, D.k[i]))]),
+          el('span', '', [el('small', '', t.n + ', ' + t.s), el('b', '', naam), ', ook als ' + t.p[kant(D.k[i])] + '.']),
           el('span', '', [pijl('omhoog', 'M5 14l6-6 6 6', -1), pijl('omlaag', 'M5 9l6 6 6-6', 1)])]);
         function pijl(waarheen, vorm, stap) {
           var b = el('button', 'wj-pijl', teken(vorm)); b.type = 'button'; b.setAttribute('aria-label', naam + ', ' + waarheen);
@@ -387,7 +387,7 @@
       ['Ik leef voor', zinVoor(), 'groot'],
       ['De komende drie jaar gaat dit voor', (punt(D.zin) || T[i].z[kant(D.k[i])] + '.') + '\n' + kosten(i, D.k[i]), 'groot'],
       ['In mijn agenda staat daarvan nu', punt(D.agenda) || 'Nog niets.'],
-      ['Mijn volgorde, het belangrijkste bovenaan', D.volg.map(function (j, n) { return (n + 1) + '. ' + T[j].n + ': ' + noem(j, D.k[j]); }).join('\n')],
+      ['Mijn volgorde, het belangrijkste bovenaan', D.volg.map(function (j, n) { return (n + 1) + '. ' + T[j].z[kant(D.k[j])] + '.'; }).join('\n')],
       ['Weet ik wat ik wil?', weet],
       ['Ik kijk opnieuw op', datum(D.datum)]
     ];
