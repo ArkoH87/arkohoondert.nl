@@ -55,14 +55,15 @@ const mail=(id,knop,lang='nl',form=KIT.nieuws)=>`<form class="mail" action="http
 const vrij=lang=>`<p class="klein">${lang=='nl'?'Gratis. Afmelden kan altijd.':'Free. Unsubscribe any time.'}</p>`;
 
 const ESSAYS=ctx.ESSAYS;
-// Zes onderwerpen voor de essays (besluit Arko 18 dec 2026). Per onderwerp: adres, Engels woord, de spanning in NL en EN, de R eronder.
+// Zes onderwerpen voor de essays (besluit Arko 27 dec 2026, vervangt de set van 18 dec). Per onderwerp: adres, Engels woord, de spanning in NL en EN, de R eronder.
+// Oude adressen (?onderwerp=waarvoor, gewoonte, genoeg, samen, uitstel) blijven werken: zie OUD in _bron/site.js.
 const ONDERWERP={
- Waarvoor:{id:'waarvoor',en:'Purpose',nl_s:'Druk zijn of weten waarvoor.',en_s:'Being busy, or knowing what for.',r:'Richting'},
+ Ambitie:{id:'ambitie',en:'Ambition',nl_s:'Meer of genoeg.',en_s:'More, or enough.',r:'Richting'},
+ Vrijheid:{id:'vrijheid',en:'Freedom',nl_s:'Moeten of mogen.',en_s:'Having to, or choosing to.',r:'Ruimte'},
  Zekerheid:{id:'zekerheid',en:'Security',nl_s:'Veilig of vrij.',en_s:'Safe, or free.',r:'Rust'},
- Gewoonte:{id:'gewoonte',en:'Habit',nl_s:'Willen of doen.',en_s:'Wanting, or doing.',r:'Ritme'},
- Genoeg:{id:'genoeg',en:'Enough',nl_s:'Meer of genoeg.',en_s:'More, or enough.',r:'Ruimte'},
- Samen:{id:'samen',en:'Together',nl_s:'Ik of wij.',en_s:'Me, or us.',r:'Regie'},
- Uitstel:{id:'uitstel',en:'Delay',nl_s:'Nu of later.',en_s:'Now, or later.',r:''},
+ Gedrag:{id:'gedrag',en:'Behaviour',nl_s:'Willen of doen.',en_s:'Wanting, or doing.',r:'Ritme'},
+ Familie:{id:'familie',en:'Family',nl_s:'Ik of wij.',en_s:'Me, or us.',r:'Regie'},
+ Tijd:{id:'tijd',en:'Time',nl_s:'Nu of later.',en_s:'Now, or later.',r:''},
 };
 const GT=slug=>`https://arkohoondert-nl.translate.goog/essays/${slug}/?_x_tr_sl=nl&_x_tr_tl=en&_x_tr_hl=en`;
 const MONTH=['January','February','March','April','May','June','July','August','September','October','November','December'];

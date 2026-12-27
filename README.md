@@ -17,7 +17,7 @@ Het script leest de bronnen in `_bron/` en de essays in `waarvoor-doe-je-het/_ed
 | `_bron/paginas.mjs` | Teksten en opmaak van alle vaste pagina's (NL en EN), menu, voet, formulieren, FAQ, voorwaarden en privacy |
 | `_bron/stijl.css` | Opmaak, inclusief printopmaak voor de pdf's van voorwaarden en privacy |
 | `_bron/site.js` | Zoeken en bladeren in essays, prijshulp op Levensplanning |
-| `_bron/essays.json` | Per essay: onderwerp (een van de zes: Waarvoor, Zekerheid, Gewoonte, Genoeg, Samen, Uitstel), korte omschrijving en Engelse titel |
+| `_bron/essays.json` | Per essay: onderwerp (een van de zes: Ambitie, Vrijheid, Zekerheid, Gedrag, Familie, Tijd), korte omschrijving en Engelse titel |
 | `_bron/downloads.mjs` | De gratis downloads onder /resources/ en /en/guide/ |
 | `_bron/welkom.mjs`, `_bron/wachtlijst.mjs` | De drie klikvragen na aanmelden: `/welkom/` voor de nieuwsbrief, `/cursus/bedankt/` voor de wachtlijst (uit te zetten met `WACHTLIJST.direct` in `_bron/paginas.mjs`; `?voorbeeld` toont de vragen zonder iets te versturen) |
 | `_bron/losse.mjs` | Pagina's waar Kit naartoe stuurt (bedankt, bevestigd, check je inbox, downloadpagina's) |
@@ -42,16 +42,18 @@ Oude adressen (`/werkwijze/`, `/levensplan/`, `/hetgesprek/`, `/kennismaken/`, `
 
 ## Onderwerpen van de essays
 
-Elk essay heeft één onderwerp (besluit Arko, 18 december 2026). De zes woorden, hun spanning en de Engelse vertaling staan in `ONDERWERP` in `_bron/paginas.mjs`; het onderwerp per essay staat in `_bron/essays.json`.
+Elk essay heeft één onderwerp (set van 27 december 2026, besluit Arko; vervangt Waarvoor, Gewoonte, Genoeg, Samen en Uitstel). De zes woorden, hun spanning en de Engelse vertaling staan in `ONDERWERP` in `_bron/paginas.mjs`; het onderwerp per essay staat in `_bron/essays.json`.
 
 | Onderwerp | Spanning | Onder het model | Adres |
 | --- | --- | --- | --- |
-| Waarvoor | druk zijn of weten waarvoor | Richting | `/essays/?onderwerp=waarvoor` |
+| Ambitie | meer of genoeg | Richting | `/essays/?onderwerp=ambitie` |
+| Vrijheid | moeten of mogen | Ruimte | `/essays/?onderwerp=vrijheid` |
 | Zekerheid | veilig of vrij | Rust | `/essays/?onderwerp=zekerheid` |
-| Gewoonte | willen of doen | Ritme | `/essays/?onderwerp=gewoonte` |
-| Genoeg | meer of genoeg | Ruimte | `/essays/?onderwerp=genoeg` |
-| Samen | ik of wij | Regie | `/essays/?onderwerp=samen` |
-| Uitstel | nu of later | dwars door alle vier | `/essays/?onderwerp=uitstel` |
+| Gedrag | willen of doen | Ritme | `/essays/?onderwerp=gedrag` |
+| Familie | ik of wij | Regie | `/essays/?onderwerp=familie` |
+| Tijd | nu of later | dwars door alle vier | `/essays/?onderwerp=tijd` |
+
+De adressen van de vorige set blijven werken (`OUD` in `_bron/site.js`): waarvoor wordt ambitie, gewoonte gedrag, genoeg vrijheid, samen familie, uitstel tijd.
 
 De keuzelijst op `/essays/` en `/en/essays/` filtert, toont de spanning eronder en zet het onderwerp in het adres, zodat je naar één onderwerp kunt linken. Op elke essaypagina staat het onderwerp als link onder de titel. Een nieuw essay zonder onderwerp staat alleen onder Alle onderwerpen; de bouw meldt het. Stoppen of minderen is bewust geen onderwerp: die vraag staat in titels, ondertitels en zoektekst.
 
