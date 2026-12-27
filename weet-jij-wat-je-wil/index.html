@@ -155,18 +155,21 @@
   <div id="wj-stap" class="wj-stap"></div>
  </div>
 
+ <div id="wj-nieuws" class="wj-niet-af blok stapel" style="margin-top:32px" hidden>
+  <h2 tabindex="-1" style="outline:none">Krijg je mijn nieuwsbrief al?</h2>
+  <div class="stapel">
+   <p>Elke zaterdag een kort essay over keuzes als deze, met één vraag om die week zelf mee verder te gaan.</p>
+   <form class="mail" action="https://app.kit.com/forms/10201840/subscriptions" method="post"><input type="hidden" name="tags[]" value="27917513"><label class="verborgen" for="m-wj">E-mailadres</label><input id="m-wj" name="email_address" type="email" required placeholder="E-mailadres" autocomplete="email"><button class="knop" type="submit">Nee, stuur hem mij</button></form>
+   <p style="margin-top:14px"><button class="wj-tekst" type="button" id="wj-heb" style="padding-left:0">Ja, die krijg ik al</button></p>
+   <p class="klein">Gratis. Afmelden kan altijd. Alleen je e-mailadres gaat mee, je antwoorden niet. Lees de <a href="/privacy/">privacyverklaring</a>.</p>
+  </div>
+ </div>
+
  <div id="wj-brief" class="wj-niet-af" hidden>
   <div class="wj-deel">
    <h2>Leg dit blad langs een lang, een kort en een rot leven</h2>
    <p>Je weet nu wat voorgaat. Blijft dat staan als je ouder wordt dan gedacht, als er iemand wegvalt of als je ziek wordt? Daar is een werkblad voor.</p>
    <p><a class="pijl" href="/gratis/lang-kort-rot/download/">Open het werkblad lang, kort en rot →</a></p>
-  </div>
-  <div class="blok stapel" style="margin-top:44px">
-   <p class="lab">Keuzes die standhouden</p>
-   <h2>Lees je mijn nieuwsbrief nog niet?</h2>
-   <p>Dan stuur ik je elke zaterdag een kort essay over keuzes als deze, met één vraag om die week zelf mee verder te gaan.</p>
-   <form class="mail" action="https://app.kit.com/forms/10201840/subscriptions" method="post"><input type="hidden" name="tags[]" value="27917513"><label class="verborgen" for="m-wj">E-mailadres</label><input id="m-wj" name="email_address" type="email" required placeholder="E-mailadres" autocomplete="email"><button class="knop" type="submit">Aanmelden</button></form>
-   <p class="klein">Gratis. Afmelden kan altijd. Alleen je e-mailadres gaat mee, je antwoorden niet. Lees de <a href="/privacy/">privacyverklaring</a>.</p>
   </div>
   <div class="wj-deel">
    <h2>Wil je er een plan van maken?</h2>
@@ -452,8 +455,9 @@
     ];
   }
   function blad() {
+    lezer();
     zetIn([vel('Zo wil ik leven', delen(), vandaag()), bewaarknoppen(function () { return alsTekst('Zo wil ik leven', delen()); }, function () {
-      return delen().filter(function (d) { return d[2] === 'manifest'; }).map(function (d) { return d[0] + '\n\n' + regels(d); })[0] || ''; })]);
+      return delen().filter(function (d) { return d[2] === 'manifest'; }).map(function (d) { return d[0] + '\n\n' + regels(d); })[0] || ''; }), nieuws]);
     var dag = veld('Wanneer kijk je opnieuw?', '', D.datum, function (x) { D.datum = x; var p = vak.querySelectorAll('.wj-blad h3'); p[p.length - 1].nextSibling.textContent = datum(x); }, 'date');
     var terug = el('button', 'wj-tekst', 'Terug naar mijn antwoorden'); terug.type = 'button'; terug.style.paddingLeft = 0; terug.addEventListener('click', function () { naar(BLAD - 1); });
     vak.appendChild(el('div', 'wj-niet-af', [dag, terug]));
@@ -462,6 +466,14 @@
       el('p', '', 'Laat je partner deze oefening ook doen, zonder te overleggen. Raad daarna eerst wat de ander koos. Leg dan jullie bladen naast elkaar, op tafel of als pdf.'),
       el('p', '', 'Willen jullie iets anders? Dan zijn er drie wegen: om de beurt, ieder een eigen kant, of één gaat voor. Schrijf op wat jullie kiezen, en wat het de ander kost.')]));
   }
+
+  // De vraag naar de nieuwsbrief staat onder de bewaarknoppen en houdt niets tegen. Aanmelden loopt via site.js naar /welkom/.
+  var nieuws = id('wj-nieuws'); nieuws.parentNode.removeChild(nieuws); nieuws.hidden = false;
+  function lezer() {
+    nieuws.querySelector('h2').textContent = D.leest ? 'Mooi. Dan lees je zaterdag verder.' : 'Krijg je mijn nieuwsbrief al?';
+    nieuws.querySelector('div').hidden = !!D.leest;
+  }
+  nieuws.querySelector('#wj-heb').addEventListener('click', function () { D.leest = true; bewaar(); lezer(); nieuws.querySelector('h2').focus({ preventScroll: true }); });
 
   // ---------- het manifest als afbeelding ----------
   // Geschreven op een schrijfblok, in de browser zelf: er gaat niets naar een server. Aan wie iemand het belooft staat er bewust niet op, want de afbeelding is om te delen.
