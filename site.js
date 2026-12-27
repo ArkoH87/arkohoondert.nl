@@ -133,3 +133,33 @@
       .catch(gewoon);
   });
 })();
+// Formulier halverwege een essay: licht op (de pagina eromheen dimt) als het in het midden van het scherm komt, of als je er met de muis of de tab-toets overheen gaat.
+// Verder lezen of Escape zet het voor deze pagina uit. Zonder JavaScript staat het formulier er gewoon, zonder dimmen.
+(function () {
+  var vak = document.getElementById('tussenform'); if (!vak) return;
+  var verder = vak.querySelector('.verder'), uit = false, wacht = false, muis = false;
+  if (verder) verder.hidden = false;
+  function kijk() {
+    wacht = false; if (uit) return;
+    var r = vak.getBoundingClientRect(), midden = (r.top + r.height / 2) / window.innerHeight, aan = vak.classList.contains('licht');
+    // Iets ruimer om aan te blijven dan om aan te gaan, zodat het niet knippert.
+    var inBeeld = aan ? midden > 0.25 && midden < 0.85 : midden > 0.32 && midden < 0.78;
+    vak.classList.toggle('licht', inBeeld || muis || vak.contains(document.activeElement));
+  }
+  function plan() { if (!wacht && !uit) { wacht = true; requestAnimationFrame(kijk); } }
+  function stop() { uit = true; vak.classList.remove('licht'); }
+  var kaart = vak.firstElementChild;
+  kaart.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { muis = true; plan(); } });
+  kaart.addEventListener('pointerleave', function () { muis = false; plan(); });
+  vak.addEventListener('focusin', plan); vak.addEventListener('focusout', plan);
+  window.addEventListener('scroll', plan, { passive: true }); window.addEventListener('resize', plan);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && vak.classList.contains('licht')) stop(); });
+  if (verder) verder.addEventListener('click', function () {
+    stop();
+    var volgende = vak.nextElementSibling; if (!volgende) return;
+    volgende.tabIndex = -1; volgende.focus({ preventScroll: true });
+    var rustig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: volgende.getBoundingClientRect().top + window.scrollY - 100, behavior: rustig ? 'auto' : 'smooth' });
+  });
+  plan();
+})();

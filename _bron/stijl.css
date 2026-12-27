@@ -471,3 +471,22 @@ footer .wet{max-width:640px;margin:22px auto 0;font-size:12px;line-height:1.6;co
 .w-essays a:hover{text-decoration:underline}
 #w-klein{margin-top:22px}
 @media(max-width:760px){.welkom{grid-template-columns:1fr}.welkom-wie{margin-top:18px}}
+
+/* formulier halverwege een essay: de pagina eromheen dimt als het in beeld is */
+.tussenform{position:relative;isolation:isolate;z-index:60;margin:52px 0;text-align:center}
+.tussenform::before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(24,48,38,.38);opacity:0;pointer-events:none}
+.tussenform.licht::before{opacity:1}
+.tussenkaart{background:#fdfcf8;border:1px solid var(--pale-rule);border-radius:4px;padding:clamp(28px,5vw,44px) clamp(20px,5vw,44px) clamp(18px,3vw,28px)}
+.tussenform.licht .tussenkaart{box-shadow:0 12px 40px rgba(24,48,38,.2)}
+.essay .tussenkaart p{margin:0}
+.essay .tussenkaart h2{margin:12px 0 10px;font-size:clamp(26px,4vw,34px);line-height:1.18;text-wrap:balance}
+.essay .tussenkaart .tussendek{max-width:440px;margin:0 auto 22px;font-size:18px;line-height:1.5;text-wrap:balance}
+.tussenkaart form.mail{flex-direction:column;max-width:440px;margin-inline:auto}
+.tussenkaart form.mail input[type=email]{flex:none;width:100%}
+.tussenkaart form.mail .knop{width:100%}
+.essay .tussenkaart .klein{margin-top:12px}
+.tussenkaart .verder{min-height:44px;margin-top:8px;padding:0 10px;background:transparent;border:0;color:var(--muted);font:400 15px/1.4 var(--ui);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.tussenkaart .verder:hover{color:var(--ink)}
+.tussenkaart .verder[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){.tussenform::before{transition:opacity .25s ease-out}.tussenkaart{transition:box-shadow .25s ease-out}}
+@media print{.tussenform{display:none}}
