@@ -10,7 +10,7 @@
 .wj fieldset{border:0;margin:0;padding:0}
 .wj legend{padding:0}
 .wj-knoppen{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:26px}
-.wj-tekst{appearance:none;background:none;border:0;padding:12px 6px;min-height:44px;font:400 16px var(--ui);color:var(--ink);text-decoration:underline;text-decoration-color:var(--link);text-underline-offset:.2em;cursor:pointer}
+.wj-tekst{appearance:none;background:none;border:0;padding:12px 6px;min-height:44px;font:400 17px var(--ui);color:var(--ink);text-decoration:underline;text-decoration-color:var(--link);text-underline-offset:.2em;cursor:pointer}
 .wj-gang{height:3px;background:var(--rule);margin:0 0 30px}
 .wj-gang i{display:block;height:100%;background:var(--ink);transition:width .25s}
 .wj-stap h2{margin:10px 0 0;outline:none}
@@ -19,7 +19,7 @@
 .wj textarea{min-height:112px;resize:vertical;display:block}
 .wj input[type=date]{max-width:240px;font-family:var(--ui);font-size:17px}
 .wj-veld,.wj fieldset.wj-veld{margin-top:26px}
-.wj-veld>label,.wj-label{display:block;font:400 20px/1.35 var(--ed);color:var(--ink)}
+.wj-veld>label,.wj-label{display:block;font:400 22px/1.3 var(--ed);letter-spacing:-.01em;color:var(--ink)}
 .wj-veld>textarea,.wj-veld>input{margin-top:10px}
 .wj-veld .klein{margin-top:4px}
 .wj-tijd{height:2px;background:var(--rule);margin-top:10px;overflow:hidden}
@@ -33,16 +33,16 @@
 .wj-pillen{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
 .wj-pil{position:relative;flex:1 1 auto}
 .wj-pil input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
-.wj-pil span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 14px;border:1px solid var(--muted);border-radius:4px;background:#fff;color:var(--ink);font:400 16px/1.3 var(--ui);text-align:center}
+.wj-pil span{display:flex;align-items:center;justify-content:center;min-height:46px;padding:8px 14px;border:1px solid var(--muted);border-radius:4px;background:#fff;color:var(--ink);font:400 17px/1.3 var(--ui);text-align:center}
 .wj-pil input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .wj-pil input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
 .wj-volg{list-style:none;counter-reset:plek;margin:20px 0 0;padding:0;display:grid;gap:8px;position:relative}
 .wj-volg li{counter-increment:plek;display:grid;grid-template-columns:24px 20px minmax(0,1fr) 44px;align-items:center;gap:10px;margin:0;padding:8px 6px 8px 12px;border:1px solid var(--rule);border-radius:4px;background:#fff;line-height:1.4;cursor:grab;user-select:none;-webkit-user-select:none}
-.wj-volg li::before{content:counter(plek);grid-column:2;grid-row:1;font:400 20px/1 var(--ed);color:var(--ink)}
+.wj-volg li::before{content:counter(plek);grid-column:2;grid-row:1;font:400 18px/1 var(--rd);color:var(--ink)}
 .wj-volg li:first-child{border-color:var(--ink)}
 .wj-volg li.sleep{cursor:grabbing;position:relative;z-index:1;box-shadow:0 6px 18px rgba(24,48,38,.18)}
 .wj-volg b{font-weight:500;color:var(--ink)}
-.wj-volg small{display:block;font:400 15px/1.4 var(--ui);color:var(--muted)}
+.wj-volg small{display:block;font:400 14px/1.4 var(--ui);color:var(--muted)}
 .wj-greep{grid-column:1;grid-row:1;align-self:stretch;display:flex;align-items:center;margin:-8px -10px -8px -12px;padding-left:12px;touch-action:none}
 .wj-greep svg,.wj-pijl svg{display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;color:var(--muted)}
 .wj-pijl{display:flex;align-items:center;justify-content:center;width:44px;height:32px;padding:0;border:0;border-radius:4px;background:none;cursor:pointer}
@@ -50,19 +50,19 @@
 .wj-pijl[aria-disabled=true]{opacity:.25;cursor:default}
 .wj-manifest{margin-top:22px}
 .wj-manifest textarea{min-height:0;margin-top:10px;overflow:hidden;resize:none}
-.wj-blad .manifest{font:400 20px/1.4 var(--ed);color:var(--ink)}
 .wj-blad .manifest+.manifest{margin-top:8px}
 .wj-lijst{margin-top:26px;border-top:1px solid var(--rule)}
+.wj-lijst summary{font:400 17px/1.4 var(--ui)}
 .wj-lijst dl{margin:0;padding:0 0 20px}
 .wj-lijst dt{font:400 14px/1.45 var(--ui);color:var(--muted);margin-top:12px}
 .wj-lijst dd{margin:2px 0 0;white-space:pre-line;color:var(--ink)}
-.wj-meld{min-height:1.5em;margin-top:14px;font:400 16px/1.5 var(--ui);color:#8a2f16}
+.wj-meld{min-height:1.5em;margin-top:14px;font:400 17px/1.5 var(--ui);color:#8a2f16}
 .wj-blad{background:#fff;border:1px solid var(--rule);padding:clamp(28px,6vw,56px);margin-top:26px}
-.wj-blad h2{font-size:clamp(30px,4.6vw,42px);margin:8px 0 26px;outline:none}
+.wj-blad h2{margin:8px 0 26px;outline:none}
 .wj-blad h3{font:400 12px/1.4 var(--ui);letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:26px 0 6px}
 .wj-blad p{white-space:pre-line;overflow-wrap:anywhere}
-.wj-blad .groot{font:400 clamp(22px,3vw,28px)/1.35 var(--ed);color:var(--ink)}
-.wj-blad .voet{margin-top:34px;padding-top:14px;border-top:1px solid var(--rule);font:400 13px/1.5 var(--ui);color:var(--muted)}
+.wj-blad .groot,.wj-blad .manifest{font-size:20px;line-height:1.45;color:var(--ink)}
+.wj-blad .voet{margin-top:34px;padding-top:14px;border-top:1px solid var(--rule);font:400 14px/1.5 var(--ui);color:var(--muted)}
 .wj-deel{border-top:1px solid var(--rule);margin-top:48px;padding-top:34px}
 .wj-deel>*+*{margin-top:14px}
 .wj [hidden]{display:none!important}
@@ -80,8 +80,7 @@
  .wj-blad p{font-size:15px;line-height:1.45;break-inside:avoid}
  .wj-blad h2{font-size:30px;margin-bottom:18px}
  .wj-blad h3{font-size:10px;margin:18px 0 4px;break-after:avoid}
- .wj-blad .groot{font-size:20px}
- .wj-blad .manifest{font-size:16px}
+ .wj-blad .groot,.wj-blad .manifest{font-size:17px}
  .wj-blad .manifest+.manifest{margin-top:4px}
  .wj-blad .voet{font-size:11px;margin-top:22px}
 }
@@ -125,7 +124,7 @@
   </div>
   <div class="blok stapel" style="margin-top:44px">
    <p class="lab">Keuzes die standhouden</p>
-   <h2 style="font-size:28px">Krijg elke zaterdag mijn essay in je mail.</h2>
+   <h2>Krijg elke zaterdag mijn essay in je mail.</h2>
    <p>Over keuzes als deze, met één vraag om die week zelf mee verder te gaan.</p>
    <form class="mail" action="https://app.kit.com/forms/{{KIT_NIEUWS}}/subscriptions" method="post"><input type="hidden" name="tags[]" value="{{TAG_WJ}}"><label class="verborgen" for="m-wj">E-mailadres</label><input id="m-wj" name="email_address" type="email" required placeholder="E-mailadres" autocomplete="email"><button class="knop" type="submit">Aanmelden</button></form>
    <p class="klein">Gratis. Afmelden kan altijd. Alleen je e-mailadres gaat mee, je antwoorden niet. Lees de <a href="/privacy/">privacyverklaring</a>.</p>
@@ -271,7 +270,7 @@
     v: function (i, j) {
       var n = i * 2 + j + 1, t = gebied(D.a['' + i + j], T[i].v[j], function (x) { D.a['' + i + j] = x; });
       zetIn(kop(T[i].n + ' · vraag ' + n + ' van 10', T[i].v[j]).concat([
-        el('p', 'klein uitleg', n === 1 ? 'Deze vragen gaan met opzet te ver. Schrijf het eerste op wat in je opkomt. Een paar woorden in een halve minuut is genoeg. Weet je niets, ga dan door.' : 'Het eerste wat in je opkomt. Weet je niets, ga dan door.'),
+        el('p', 'uitleg', n === 1 ? 'Deze vragen gaan met opzet te ver. Schrijf het eerste op wat in je opkomt. Een paar woorden in een halve minuut is genoeg. Weet je niets, ga dan door.' : 'Het eerste wat in je opkomt. Weet je niets, ga dan door.'),
         t, el('div', 'wj-tijd', el('i')), knoppen('Volgende', volgende)]));
     },
     k: function (i) {
@@ -330,7 +329,7 @@
     zin: function () {
       var i = D.eerst;
       zetIn(kop('Kiezen', 'Maak er je eigen zin van', T[i].z[kant(D.k[i])] + ', ook als ' + T[i].p[kant(D.k[i])] + '. Hoe ziet dat er bij jou uit? Schrijf een zin die je kunt doen.').concat([
-        el('p', 'klein uitleg', 'Bijvoorbeeld: Ik houd de zomers vrij. Of: Ik bouw nog iets op dat van mij is.'),
+        el('p', 'uitleg', 'Bijvoorbeeld: Ik houd de zomers vrij. Of: Ik bouw nog iets op dat van mij is.'),
         gebied(D.zin, 'Je eigen zin', function (x) { D.zin = x; }), knoppen('Volgende', volgende), lijst()]));
     },
     agenda: function () {
