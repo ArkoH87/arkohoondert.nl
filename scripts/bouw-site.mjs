@@ -277,6 +277,9 @@ function essayPagina(e, i) {
   const vorige = edities[i + 1], volgende = edities[i - 1];
   const dek = (META[e.slug] && META[e.slug].dek) || e.ondertitel || e.beschrijving || '';
   const pad = `/essays/${e.slug}/`;
+  // Eigen deelafbeelding (1200 x 630) als img/og/essays/<slug>.jpg bestaat, anders het portret.
+  const eigenOg = `/img/og/essays/${e.slug}.jpg`;
+  const og = existsSync(join(ROOT, eigenOg)) ? { src: eigenOg, alt: `Envelop op een houten tafel met de titel ${e.titel.replace(/\.$/, '')}` } : OG.portret;
   const inhoud = `
 <article class="sec"><div class="kol">
  <a class="terug" href="/essays/">← Alle essays</a>
@@ -292,9 +295,9 @@ function essayPagina(e, i) {
 </div></article>`;
   const jsonld = [{
     '@type': 'Article', headline: e.titel, description: dek, datePublished: e.datum, inLanguage: 'nl',
-    author: PERSOON, publisher: { '@id': `${SITE}/#arko` }, mainEntityOfPage: SITE + pad, image: `${SITE}/arko-hoondert-og-portret.jpg`,
+    author: PERSOON, publisher: { '@id': `${SITE}/#arko` }, mainEntityOfPage: SITE + pad, image: SITE + og.src,
   }];
-  const html = kopHtml({ lang: 'nl', titel: `${e.titel.replace(/\.$/, '')} · Arko Hoondert`, beschrijving: dek || e.beschrijving, pad, jsonld, ogType: 'article' })
+  const html = kopHtml({ lang: 'nl', titel: `${e.titel.replace(/\.$/, '')} · Arko Hoondert`, beschrijving: dek || e.beschrijving, pad, og, jsonld, ogType: 'article' })
     + romp('nl', inhoud, { cur: 'essays' }) + staart();
   schrijf(pad + 'index.html', html);
   BRONNEN.push([pad, null]);

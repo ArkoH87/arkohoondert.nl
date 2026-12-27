@@ -100,6 +100,7 @@ Het vakje voor de nieuwsbrief op de downloadpagina's is vrijwillig en staat leeg
 - Geen cookies. Cloudflare Web Analytics (cookievrij) en Google Search Console.
 - Elke pagina heeft titel, beschrijving, canonieke URL, hreflang NL/EN, Open Graph (1200x630) en JSON-LD (Person, ProfessionalService, WebSite, Article bij essays, FAQPage).
 - `llms.txt` vat de feiten samen voor AI-zoekdiensten; `robots.txt` laat ze toe.
+- Een essay krijgt een eigen deelafbeelding als `img/og/essays/<slug>.jpg` (1200x630) bestaat; anders staat het portret erbij. De envelop komt uit dezelfde bron als de header op LinkedIn.
 - Na een wijziging van een deelafbeelding: de link in LinkedIn Post Inspector plakken.
 
 ## Lokaal bekijken
