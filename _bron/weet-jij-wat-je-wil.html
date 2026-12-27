@@ -148,22 +148,23 @@
 (function () {
   // Alles blijft in de browser: sessionStorage, zodat een ververste pagina niets kwijtmaakt en de antwoorden weg zijn als het tabblad sluit.
   // k = de korte naam van een kant, z = de zin, p = wat het kost (loopt door op 'ook als').
+  // m = de regel in het manifest. Elke m en p moet na elke andere passen, in elke volgorde: geen woord dat in een ander thema terugkomt.
   var T = [
     { n: 'Ambitie', s: 'meer of genoeg', v: ['Stel je voor: alles wat je aanpakt, lukt. Het kost je wel tien jaar lang al je avonden. Waar begin je aan?', 'Stel je voor: er komt nooit meer iets bij. Geen groter huis, geen hogere functie. Wat is er nu al goed?'],
-      z: ['Ik wil nog iets opbouwen', 'Ik heb genoeg en wil daarvan leven'], p: ['het me tijd en rust kost', 'ik kansen laat gaan'],
-      m: ['die nog iets opbouwt', 'die genoeg heeft en daarvan leeft'] },
+      z: ['Ik wil nog iets opbouwen', 'Ik heb genoeg en wil daarvan leven'], p: ['het tijd en rust kost', 'er meer te halen valt'],
+      m: ['die blijft bouwen', 'die weet wanneer het genoeg is'] },
     { n: 'Vrijheid', s: 'moeten of mogen', v: ['Stel je voor: je mag nooit stoppen met werken. Welk werk houd je dan vol?', 'Stel je voor: vanaf maandag verwacht niemand meer iets van je. Wat doe je dinsdagochtend om tien uur?'],
-      z: ['Ik wil dat er op me gerekend wordt', 'Ik wil mijn dagen zelf vullen'], p: ['mijn week dan vastligt', 'niemand dan op me wacht'],
+      z: ['Ik wil dat er op me gerekend wordt', 'Ik wil mijn dagen zelf vullen'], p: ['het me niet uitkomt', 'niemand op me wacht'],
       m: ['op wie je kunt rekenen', 'die de dagen zelf vult'] },
     { n: 'Zekerheid', s: 'veilig of vrij', v: ['Stel je voor: er kan nooit meer iets misgaan, maar je mag ook niets nieuws meer beginnen. Wat mis je het eerst?', 'Stel je voor: je huis is leeg, je koffer staat klaar en niemand houdt je tegen. Waar ga je heen, en wie bel je als eerste?'],
-      z: ['Ik wil weten dat het goed zit', 'Ik wil iets nieuws kunnen beginnen'], p: ['ik daarvoor iets laat lopen', 'ik niet weet hoe het afloopt'],
-      m: ['die eerst zorgt dat het goed zit', 'die iets nieuws durft te beginnen'] },
+      z: ['Ik wil weten dat het goed zit', 'Ik wil iets nieuws kunnen beginnen'], p: ['ik daardoor een kans mis', 'de afloop onzeker is'],
+      m: ['die eerst de basis op orde brengt', 'die iets nieuws durft te beginnen'] },
     { n: 'Familie', s: 'ik of wij', v: ['Stel je voor: een jaar lang hoef je met niemand rekening te houden. Wat doe je in de eerste week?', 'Stel je voor: een jaar lang mag je alleen dingen doen voor anderen. Voor wie, en wat?'],
       z: ['Ik wil mijn eigen plannen voor laten gaan', 'Ik wil er zijn voor mijn mensen'], p: ['ik iemand teleurstel', 'mijn eigen plannen wachten'],
-      m: ['die eerlijk zegt wat ik zelf wil', 'die er is voor mijn mensen'] },
+      m: ['die zichzelf niet vergeet', 'die er is voor mijn mensen'] },
     { n: 'Tijd', s: 'nu of later', v: ['Stel je voor: alles wat je voor je uit schuift, moet dit jaar gebeuren. Wat staat bovenaan?', 'Stel je voor: alles wat leuk is, moet tien jaar wachten. Wat kan echt niet wachten?'],
-      z: ['Ik wil nu doen wat ik anders uitstel', 'Ik wil het later goed hebben'], p: ['er later minder is', 'ik nu dingen laat'],
-      m: ['die het leven niet uitstelt', 'die zorgt voor later'] }
+      z: ['Ik wil nu doen wat ik anders uitstel', 'Ik wil het later goed hebben'], p: ['er later minder is', 'het nu soberder is'],
+      m: ['die het leven niet uitstelt', 'die goed zorgt voor later'] }
   ];
   var L = [
     ['Je bent vrij.', 'Stel dat je financieel volledig vrij en onafhankelijk bent. Je hebt genoeg voor al je behoeften, nu en in de toekomst. Hoe ziet je leven eruit? Zou je iets veranderen, groot of klein? Laat jezelf helemaal gaan. Gun je dromen alle ruimte.', 'Kijk terug in je antwoorden: wat zou je ook doen als niemand je ervoor betaalde?'],
