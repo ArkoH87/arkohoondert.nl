@@ -68,7 +68,25 @@ function markdownNaarHtml(md) {
     if (b === 'Arko') { uit.push('<p class="naam">Arko</p>'); continue; }
     uit.push(`<p>${inline(b).replace(/\n/g, '<br>')}</p>`);
   }
-  return uit.join('\n ');
+  return uit;
+}
+// Aanmeldformulier halverwege het essay (wens Arko 27 dec 2026, naar Justin Welsh). Zoekt de alineagrens het dichtst bij het midden;
+// nooit direct na een kop, een inleidende zin met dubbele punt of een vette kernzin, en nooit vlak voor een lijst of citaat.
+function metFormulier(blokken, form) {
+  const lengte = (b) => b.replace(/<[^>]+>/g, '').length;
+  const totaal = blokken.reduce((n, b) => n + lengte(b), 0);
+  let som = 0, beste = -1, afstand = Infinity;
+  blokken.forEach((b, i) => {
+    som += lengte(b);
+    const tekst = b.replace(/<[^>]+>/g, '').trim(), volgt = blokken[i + 1] || '';
+    if (!b.startsWith('<p>') || !volgt.startsWith('<p>') || tekst.endsWith(':') || /^<p><strong>.*<\/strong><\/p>$/s.test(b)) return;
+    // Begint de volgende alinea met een verwijswoord, dan liever een plek verderop.
+    const verwijst = /^<p>(Daar|Dat|Datzelfde|Dit|Die|Deze|Maar|En|Toch|Daarom|Dus|Het korte|Het lange|Het rot)\b/.test(volgt) ? 0.08 : 0;
+    const d = Math.abs(som / totaal - 0.45) + verwijst;
+    if (d < afstand) { afstand = d; beste = i; }
+  });
+  if (beste < 1) return blokken.join('\n ');
+  return [...blokken.slice(0, beste + 1), form, ...blokken.slice(beste + 1)].join('\n ');
 }
 const leestijd = (md) => Math.max(1, Math.round(md.split(/\s+/).length / 220));
 
@@ -256,7 +274,7 @@ function essayPagina(e, i) {
  <div class="c stapel" style="margin-top:40px"><h1>${esc(e.titel)}</h1>${dek ? `<p class="dek">${esc(dek)}</p>` : ''}<p class="meta">#${e.nummer} · <time datetime="${e.datum}">${datumNL(e.datum)}</time> · ${leestijd(e.body)} minuten lezen${onderwerpLink(e.slug)}</p></div>
  <hr class="kort">
  <div class="essay">
- ${markdownNaarHtml(e.body)}
+ ${metFormulier(markdownNaarHtml(e.body), S.tussenform)}
  </div>
  <p class="klein" style="margin-top:28px">Algemene informatie, geen persoonlijk advies. Regels en bedragen kunnen sindsdien zijn veranderd.</p>
  <div class="blok stapel" style="margin-top:44px"><p class="lab">Keuzes die standhouden</p><h2 style="font-size:28px">Krijg elke zaterdag het volgende essay.</h2><p>Eén keuze, één inzicht en één stap. Om te lezen met je koffie erbij.</p>${S.mail('m-essay', 'Aanmelden')}${S.vrij('nl')}</div>

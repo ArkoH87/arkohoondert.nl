@@ -54,6 +54,16 @@ const voet=(lang,kort)=>lang=='nl'
 const mail=(id,knop,lang='nl',form=KIT.nieuws)=>`<form class="mail" action="https://app.kit.com/forms/${form}/subscriptions" method="post"><label class="verborgen" for="${id}">${lang=='nl'?'E-mailadres':'Email address'}</label><input id="${id}" name="email_address" type="email" required placeholder="${lang=='nl'?'E-mailadres':'Email address'}" autocomplete="email"><button class="knop" type="submit">${knop}</button></form>`;
 const vrij=lang=>`<p class="klein">${lang=='nl'?'Gratis. Afmelden kan altijd.':'Free. Unsubscribe any time.'}</p>`;
 
+// Formulier halverwege elk essay: de rest van de pagina dimt als het in beeld komt (site.js, klasse licht). Verder lezen zet dat uit.
+const tussenform=`<aside class="tussenform" id="tussenform" aria-labelledby="tussenform-kop"><div class="tussenkaart">
+  <p class="lab">Keuzes die standhouden</p>
+  <h2 id="tussenform-kop">Krijg elke zaterdag mijn essay in je mail</h2>
+  <p class="tussendek">Eén les over grote levenskeuzes die standhouden, ook financieel.</p>
+  ${mail('m-tussen','Sluit je aan bij ruim 700 lezers')}
+  ${vrij('nl')}
+  <button class="verder" type="button" hidden>Verder lezen <span aria-hidden="true">↓</span></button>
+ </div></aside>`;
+
 const ESSAYS=ctx.ESSAYS;
 // Zes onderwerpen voor de essays (besluit Arko 27 dec 2026, vervangt de set van 18 dec). Per onderwerp: adres, Engels woord, de spanning in NL en EN, de R eronder.
 // Oude adressen (?onderwerp=waarvoor, gewoonte, genoeg, samen, uitstel) blijven werken: zie OUD in _bron/site.js.
@@ -841,5 +851,5 @@ P['en-contact']={lang:'en',t:'Contact',h:`
 </div></section>`};
 
 
-return {P,NAV,BOEK,PAAR,TERUG,BOOK,LI,nav,taal,kop,kaal,voet,mail,vrij,ESSAYS,ONDERWERP,GT,MONTH,MAAND,VERTAAL,PERBLAD,lijstkop,slot,FAQ,FAQ_EN,kaartje,RIMG,omslag,gids};
+return {tussenform,P,NAV,BOEK,PAAR,TERUG,BOOK,LI,nav,taal,kop,kaal,voet,mail,vrij,ESSAYS,ONDERWERP,GT,MONTH,MAAND,VERTAAL,PERBLAD,lijstkop,slot,FAQ,FAQ_EN,kaartje,RIMG,omslag,gids};
 }
