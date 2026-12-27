@@ -16,9 +16,8 @@
 .wj-gang i{display:block;height:100%;background:var(--ink);transition:width .25s}
 .wj-stap h2{margin:10px 0 0;outline:none}
 .wj-stap .uitleg{margin-top:12px}
-.wj textarea,.wj input[type=text],.wj input[type=date]{width:100%;padding:14px 16px;border:1px solid var(--veld);border-radius:4px;background:#fff;color:var(--ink);font:400 18px/1.5 var(--rd);margin-top:20px}
+.wj textarea,.wj input[type=text]{width:100%;padding:14px 16px;border:1px solid var(--veld);border-radius:4px;background:#fff;color:var(--ink);font:400 18px/1.5 var(--rd);margin-top:20px}
 .wj textarea{min-height:112px;resize:vertical;display:block}
-.wj input[type=date]{max-width:240px;font-family:var(--ui);font-size:17px}
 .wj-veld,.wj fieldset.wj-veld{margin-top:26px}
 .wj-veld>label,.wj-label{display:block;font:400 22px/1.3 var(--ed);letter-spacing:-.01em;color:var(--ink)}
 .wj-veld>textarea,.wj-veld>input{margin-top:10px}
@@ -53,6 +52,10 @@
 .wj-manifest textarea{min-height:0;margin-top:10px;overflow:hidden;resize:none}
 .wj-blad .manifest+.manifest{margin-top:18px}
 .wj-blad .manifest+.manifest.in{margin-top:4px;padding-left:.9em;text-indent:-.9em}
+.wj-her .wj-pillen{margin:14px 0 10px}
+.wj-her form{margin-top:18px}
+.wj-her form~.klein{margin-top:12px}
+.wj-her .wj-knoppen{margin-top:14px;column-gap:14px;row-gap:0}
 .wj-lijst{margin-top:26px;border-top:1px solid var(--rule)}
 .wj-lijst summary{font:400 17px/1.4 var(--ui)}
 .wj-lijst dl{margin:0;padding:0 0 20px}
@@ -188,8 +191,7 @@
   var BLAD = S.length - 1;
 
   var D = nieuw(), SL = 'ah-weetjijwatjewil';
-  function nieuw() { return { stap: -1, a: {}, k: [0, 0, 0, 0, 0], l: ['', '', ''], geluk: '', voor: '', volg: [0, 1, 2, 3, 4], m: {}, midden: 'En ik doe wat ik zeg.', eigen: '', slot: 'En je mag me hieraan houden.', aan: '', eerst: -1, zin: '', agenda: '', doe: '', datum: overJaar() }; }
-  function overJaar() { return overMaanden(12); }
+  function nieuw() { return { stap: -1, a: {}, k: [0, 0, 0, 0, 0], l: ['', '', ''], geluk: '', voor: '', volg: [0, 1, 2, 3, 4], m: {}, midden: 'En ik doe wat ik zeg.', eigen: '', slot: 'En je mag me hieraan houden.', aan: '', eerst: -1, zin: '', agenda: '', doe: '', datum: overMaanden(12), over: 12 }; }
   // Bestaat de dag niet in die maand, dan de laatste dag van de maand.
   function overMaanden(n) { var d = new Date(), e = new Date(d.getFullYear(), d.getMonth() + n + 1, 0); return e.getFullYear() + '-' + twee(e.getMonth() + 1) + '-' + twee(Math.min(d.getDate(), e.getDate())); }
   function twee(n) { return (n < 10 ? '0' : '') + n; }
@@ -219,7 +221,6 @@
   }
   function veld(vraag, klein, waarde, zet, soort) {
     var d = el('div', 'wj-veld'), l = el('label', '', vraag), t = gebied(waarde, '', zet, soort);
-    if (soort === 'date') { t = el('input'); t.type = 'date'; t.value = waarde; t.addEventListener('input', function () { zet(t.value); bewaar(); }); }
     t.id = 'wj-' + Math.random().toString(36).slice(2, 8); l.htmlFor = t.id;
     d.appendChild(l); if (klein) d.appendChild(el('p', 'klein', klein)); d.appendChild(t);
     return d;
@@ -437,33 +438,52 @@
     lezer();
     zetIn([vel('Zo wil ik leven', delen(), vandaag()), bewaarknoppen(function () { return alsTekst('Zo wil ik leven', delen()); }, function () {
       return delen().filter(function (d) { return d[2] === 'manifest'; }).map(function (d) { return d[0] + '\n\n' + regels(d); })[0] || ''; }), nieuws]);
-    var dag = veld('Wanneer kijk je opnieuw?', '', D.datum, function (x) { D.datum = x; var p = vak.querySelectorAll('.wj-blad h3'); p[p.length - 1].nextSibling.textContent = datum(x); }, 'date');
     var terug = el('button', 'wj-tekst', 'Terug naar mijn antwoorden'); terug.type = 'button'; terug.style.paddingLeft = 0; terug.addEventListener('click', function () { naar(BLAD - 1); });
-    vak.appendChild(el('div', 'wj-niet-af', [dag, herinner(dag.querySelector('input')), terug]));
+    vak.appendChild(el('div', 'wj-niet-af', [herinner(), terug]));
     beelden();
     vak.appendChild(el('div', 'wj-niet-af wj-deel', [el('h2', '', 'Heb je een partner?'),
       el('p', '', 'Laat je partner deze oefening ook doen, zonder te overleggen. Raad daarna eerst wat de ander koos. Leg dan jullie bladen naast elkaar, op tafel of als pdf.'),
       el('p', '', 'Willen jullie iets anders? Dan zijn er drie wegen: om de beurt, ieder een eigen kant, of één gaat voor. Schrijf op wat jullie kiezen, en wat het de ander kost.')]));
   }
 
-  // Een herinnering in de eigen agenda van de lezer. Zo hoeft er geen adres of antwoord naar Arko.
-  function herinner(veld) {
-    var titel = 'Weet jij wat je wil? Lees je blad terug', tekst = 'Pak je blad erbij. Klopt je manifest nog? Doe de oefening daarna opnieuw: https://arkohoondert.nl/weet-jij-wat-je-wil/', m = el('p', 'klein'); m.setAttribute('role', 'status'); m.style.marginTop = '8px';
-    function knop(naam, klasse, doe) { var k = el('button', klasse, naam); k.type = 'button'; k.addEventListener('click', doe); return k; }
-    function over(maanden) { return function () { veld.value = overMaanden(maanden); veld.dispatchEvent(new Event('input')); }; }
-    function dagen() { var d = /^\d{4}-\d\d-\d\d$/.test(veld.value) && new Date(veld.value + 'T12:00:00Z'); if (!d) { m.textContent = 'Kies eerst een datum.'; return null; } function kaal(x) { return x.toISOString().slice(0, 10).replace(/-/g, ''); } return [kaal(d), kaal(new Date(+d + 864e5))]; }
-    return el('div', '', [
-      el('div', 'wj-knoppen', [knop('Over een half jaar', 'wj-tekst', over(6)), knop('Over een jaar', 'wj-tekst', over(12))]),
-      el('div', 'wj-knoppen', [knop('Zet in mijn agenda', 'knop rand', function () {
-        var d = dagen(); if (!d) return;
-        var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Arko Hoondert//Weet jij wat je wil//NL', 'BEGIN:VEVENT', 'UID:' + d[0] + '-' + Date.now() + '@arkohoondert.nl', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''), 'DTSTART;VALUE=DATE:' + d[0], 'DTEND;VALUE=DATE:' + d[1], 'SUMMARY:' + titel, 'DESCRIPTION:' + tekst, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + titel, 'TRIGGER:PT9H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''];
-        var vouw = ics.map(function (r) { return r.replace(/(.{70})(?=.)/g, '$1\r\n '); }).join('\r\n'), a = el('a'), url = URL.createObjectURL(new Blob([vouw], { type: 'text/calendar' }));
-        a.href = url; a.download = 'lees-je-blad-terug.ics'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
-        m.textContent = 'Open het bestand om de herinnering te bewaren. Gebeurt er niets, kies dan Google Agenda.';
-      }), knop('Google Agenda', 'wj-tekst', function () {
-        var d = dagen(); if (!d) return;
-        window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(titel) + '&dates=' + d[0] + '/' + d[1] + '&details=' + encodeURIComponent(tekst), '_blank', 'noopener');
-      })]), m]);
+  // Wanneer kijk je opnieuw: over een half jaar of een jaar. Dan een mail via Kit, of een herinnering in de eigen agenda.
+  // Voor de mail gaan alleen het adres en één tag naar Kit, via het formulier zonder mail (WELKOM.form). Geen antwoorden, geen nieuwsbrief.
+  var KIT_MAIL = 'https://app.kit.com/forms/{{KIT_ANTWOORDEN}}/subscriptions', TAG_MAIL = { 6: '{{TAG_HALFJAAR}}', 12: '{{TAG_JAAR}}' };
+  function herinner() {
+    var titel = 'Weet jij wat je wil? Lees je blad terug', tekst = 'Pak je blad erbij. Klopt je manifest nog? Doe de oefening daarna opnieuw: https://arkohoondert.nl/weet-jij-wat-je-wil/';
+    var m = el('p', 'klein'), zeg = el('p', 'klein'), mm = el('p', 'klein'), pillen = el('div', 'wj-pillen'), f = el('form', 'mail'), i = el('input'), l = el('label', 'verborgen', 'E-mailadres'), k = el('button', 'knop', 'Stuur mij een herinnering');
+    [m, zeg, mm].forEach(function (x) { x.setAttribute('role', 'status'); });
+    function kies(n) { D.over = n; D.datum = overMaanden(n); zeg.textContent = 'Dat is op ' + datum(D.datum) + '. De datum staat op je blad.'; var h = vak.querySelectorAll('.wj-blad h3'); if (h.length) h[h.length - 1].nextSibling.textContent = datum(D.datum); }
+    [[6, 'Over een half jaar'], [12, 'Over een jaar']].forEach(function (o) { pillen.appendChild(el('label', 'wj-pil', [radio('over', o[0], D.over === o[0], function () { kies(o[0]); }), el('span', '', o[1])])); });
+    kies(D.over);
+    i.type = 'email'; i.id = 'm-wj-her'; i.name = 'email_address'; i.required = true; i.placeholder = 'E-mailadres'; i.autocomplete = 'email'; l.htmlFor = i.id; k.type = 'submit';
+    try { i.value = sessionStorage.getItem('ah-welkom') || ''; } catch (e) {}
+    f.action = KIT_MAIL; f.method = 'post'; [l, i, k].forEach(function (x) { f.appendChild(x); });
+    function klaar() { f.hidden = true; mm.textContent = 'Genoteerd. Rond ' + D.herinnerd + ' krijg je een mail van me.'; }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); k.disabled = true; mm.textContent = 'Een moment.';
+      var pak = new FormData(), dag = datum(D.datum); pak.append('email_address', i.value); pak.append('tags[]', TAG_MAIL[D.over]);
+      fetch(KIT_MAIL, { method: 'POST', body: pak, headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (j) {
+        k.disabled = false;
+        if (j.status === 'success') { D.herinnerd = dag; bewaar(); klaar(); return; }
+        // Kit wil soms eerst weten dat het geen robot is.
+        if (j.status === 'quarantined' && String(j.url || '').indexOf('https://app.kit.com/') === 0) { var a = el('a', '', 'Bevestig dat je geen robot bent'); a.href = j.url; a.target = '_blank'; a.rel = 'noopener'; mm.textContent = 'Nog één stap: '; mm.appendChild(a); mm.appendChild(document.createTextNode('.')); return; }
+        mm.textContent = 'Het versturen lukte niet. Probeer het nog eens, of zet hem in je agenda.';
+      });
+    });
+    if (D.herinnerd) klaar();
+    function dagen() { function kaal(x) { return x.toISOString().slice(0, 10).replace(/-/g, ''); } var d = new Date(D.datum + 'T12:00:00Z'); return [kaal(d), kaal(new Date(+d + 864e5))]; }
+    function knop(naam, doe) { var b = el('button', 'wj-tekst', naam); b.type = 'button'; b.addEventListener('click', doe); return b; }
+    var agenda = el('div', 'wj-knoppen', [el('span', '', 'Liever in je eigen agenda?'), knop('Zet in mijn agenda', function () {
+      var d = dagen(), ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Arko Hoondert//Weet jij wat je wil//NL', 'BEGIN:VEVENT', 'UID:' + d[0] + '-' + Date.now() + '@arkohoondert.nl', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''), 'DTSTART;VALUE=DATE:' + d[0], 'DTEND;VALUE=DATE:' + d[1], 'SUMMARY:' + titel, 'DESCRIPTION:' + tekst, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + titel, 'TRIGGER:PT9H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''];
+      var vouw = ics.map(function (r) { return r.replace(/(.{70})(?=.)/g, '$1\r\n '); }).join('\r\n'), a = el('a'), url = URL.createObjectURL(new Blob([vouw], { type: 'text/calendar' }));
+      a.href = url; a.download = 'lees-je-blad-terug.ics'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+      m.textContent = 'Open het bestand om de herinnering te bewaren. Gebeurt er niets, kies dan Google Agenda.';
+    }), knop('Google Agenda', function () {
+      var d = dagen(); window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(titel) + '&dates=' + d[0] + '/' + d[1] + '&details=' + encodeURIComponent(tekst), '_blank', 'noopener');
+    })]);
+    var pv = el('a', '', 'privacyverklaring'); pv.href = '/privacy/';
+    return el('fieldset', 'wj-veld wj-her', [el('legend', 'wj-label', 'Wanneer kijk je opnieuw?'), pillen, zeg, f, mm, el('p', 'klein', ['Je krijgt één mail, met een link naar de oefening. Je antwoorden gaan niet mee. Dit is geen aanmelding voor mijn nieuwsbrief. Lees de ', pv, '.']), agenda, m]);
   }
 
   // De vraag naar de nieuwsbrief staat onder de bewaarknoppen en houdt niets tegen. Aanmelden loopt via site.js naar /welkom/.
@@ -558,7 +578,7 @@
   id('wj-begin').addEventListener('submit', function (e) { e.preventDefault(); naar(0); });
   id('wj-verder').addEventListener('click', function () { naar(D.stap); });
   id('wj-wis').addEventListener('click', function () { try { sessionStorage.removeItem(SL); } catch (e) {} D = nieuw(); naar(-1); });
-  try { var oud = JSON.parse(sessionStorage.getItem(SL)); if (oud && oud.k && oud.doe !== undefined) D = oud; } catch (e) {}
+  try { var oud = JSON.parse(sessionStorage.getItem(SL)); if (oud && oud.k && oud.doe !== undefined) { D = oud; D.over = D.over || 12; } } catch (e) {}
   hervat();
   // Wie zich hier aanmeldt, gaat naar /welkom/ en komt met "Terug naar je blad" weer hier.
   if (location.hash === '#blad' && D.stap === BLAD) naar(BLAD);
