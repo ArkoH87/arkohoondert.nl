@@ -341,13 +341,13 @@
       }
       sleepbaar(ol, klaar); klaar();
       zetIn(kop('Kiezen', 'Als ze botsen, wat gaat dan voor?', 'Je leeft voor ' + zinVoor() + ' Zet je vijf kanten op volgorde, de belangrijkste bovenaan. Sleep ze, of gebruik de pijltjes.').concat([ol, zeg,
-        knoppen('Dit is mijn volgorde', function () { D.eerst = D.volg[0]; volgende(); })]));
+        knoppen('Dit is mijn volgorde', function () { D.eerst = D.volg[0]; volgende(); }), lijst()]));
     },
     zin: function () {
       var i = D.eerst;
       zetIn(kop('Kiezen', 'Maak er je eigen zin van', T[i].z[kant(D.k[i])] + ', ook als ' + T[i].p[kant(D.k[i])] + '. Hoe ziet dat er bij jou uit? Schrijf een zin die je kunt doen.').concat([
         el('p', 'klein uitleg', 'Bijvoorbeeld: Ik houd de zomers vrij. Of: Ik bouw nog iets op dat van mij is.'),
-        gebied(D.zin, 'Je eigen zin', function (x) { D.zin = x; }), knoppen('Volgende', volgende)]));
+        gebied(D.zin, 'Je eigen zin', function (x) { D.zin = x; }), knoppen('Volgende', volgende), lijst()]));
     },
     agenda: function () {
       zetIn(kop('Gedrag · willen of doen', 'Wat in je agenda van deze maand laat dat al zien?', 'Schrijf het op. Niets is ook een antwoord.').concat([
@@ -385,6 +385,7 @@
       : (d.length ? 'Bij ' + opsom(d) + ' kies ik duidelijk.' : 'Ik kies nog nergens duidelijk.') + ' Bij ' + opsom(o) + ' ben ik er nog niet helemaal uit.';
     return [
       ['Ik leef voor', zinVoor(), 'groot'],
+      ['Als ik vrij ben', schoon(D.l[0])], ['Als ik nog vijf tot tien jaar heb', schoon(D.l[1])], ['Als ik nog één dag heb', schoon(D.l[2])],
       ['De komende drie jaar gaat dit voor', (punt(D.zin) || T[i].z[kant(D.k[i])] + '.') + '\n' + kosten(i, D.k[i]), 'groot'],
       ['In mijn agenda staat daarvan nu', punt(D.agenda) || 'Nog niets.'],
       ['Mijn volgorde, het belangrijkste bovenaan', D.volg.map(function (j, n) { return (n + 1) + '. ' + T[j].z[kant(D.k[j])] + '.'; }).join('\n')],
