@@ -60,7 +60,16 @@ function inline(s) {
 }
 function markdownNaarHtml(md) {
   const uit = [];
-  for (const b of md.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean)) {
+  const blokken = md.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
+  for (let i = 0; i < blokken.length; i++) {
+    const b = blokken[i];
+    // Een beeld op een eigen regel; een cursieve regel eronder is het onderschrift.
+    const img = b.match(/^!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)$/);
+    if (img) {
+      const onder = /^\*[^*]+\*$/.test(blokken[i + 1] || '') ? blokken[++i].slice(1, -1) : '';
+      uit.push(`<figure class="plaat"><img src="${img[2].replace(SITE, '')}" alt="${esc(img[1])}" loading="lazy">${onder ? `<figcaption>${inline(onder)}</figcaption>` : ''}</figure>`);
+      continue;
+    }
     if (b.startsWith('## ')) { uit.push(`<h2>${inline(b.slice(3))}</h2>`); continue; }
     if (/^\d+\.\s/.test(b)) { uit.push('<ol>' + b.split('\n').map((r) => `<li>${inline(r.replace(/^\d+\.\s+/, ''))}</li>`).join('') + '</ol>'); continue; }
     if (/^[-*]\s/.test(b)) { uit.push('<ul>' + b.split('\n').map((r) => `<li>${inline(r.replace(/^[-*]\s+/, ''))}</li>`).join('') + '</ul>'); continue; }

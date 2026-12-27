@@ -39,20 +39,40 @@ async function alleBroadcasts() {
 const slugVan = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70);
 
+// Haalt elk element met de klasse alleen-mail weg, tot en met de eigen sluittag.
+function zonderAlleenMail(h) {
+  const open = /<(\w+)\b[^>]*class="[^"]*\balleen-mail\b[^"]*"[^>]*>/i;
+  for (let m = open.exec(h); m; m = open.exec(h)) {
+    const tag = new RegExp(`<(/?)${m[1]}\\b[^>]*>`, 'gi');
+    tag.lastIndex = m.index;
+    let diep = 0, eind = h.length;
+    for (let k = tag.exec(h); k; k = tag.exec(h)) {
+      diep += k[1] ? -1 : 1;
+      if (diep === 0) { eind = tag.lastIndex; break; }
+    }
+    h = h.slice(0, m.index) + h.slice(eind);
+  }
+  return h;
+}
+
+// Een beeld in de editie (de plaat) gaat mee naar de site, alleen als het op arkohoondert.nl staat.
+function beeld(tag) {
+  const src = (tag.match(/\bsrc="(https:\/\/arkohoondert\.nl\/[^"\s]+)"/i) || [])[1];
+  const alt = (tag.match(/\balt="([^"]*)"/i) || [])[1] || '';
+  return src ? `\n\n![${alt.replace(/[[\]]/g, '')}](${src})\n\n` : '';
+}
+
 // Van Kit-HTML naar de eenvoudige markdown die bouw-archief.mjs leest.
 export function htmlNaarMarkdown(html) {
   let h = html;
-  // alleen-mail weg (div, p, section, table ...), ook genest.
-  for (let i = 0; i < 10; i++) {
-    const voor = h;
-    h = h.replace(/<(\w+)[^>]*class="[^"]*\balleen-mail\b[^"]*"[^>]*>[\s\S]*?<\/\1>/gi, '');
-    if (h === voor) break;
-  }
+  // alleen-mail weg (div, p, section, table ...), ook als er dezelfde soort tag in zit, zoals in het Ooit-blok.
+  h = zonderAlleenMail(h).replace(/\{\{[\s\S]*?\}\}/g, '');
   h = h.replace(/<(script|style|head)[\s\S]*?<\/\1>/gi, '')
     .replace(/<hr[^>]*>[\s\S]*$/i, '') // alles onder de lijn is afsluiting en voet
     .replace(/<h1[^>]*>[\s\S]*?<\/h1>/gi, '') // de titel toont de pagina zelf
     .replace(/<h[23][^>]*>([\s\S]*?)<\/h[23]>/gi, (_, t) => `\n\n## ${t}\n\n`)
     .replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, (_, t) => `\n- ${t}`)
+    .replace(/<img\b[^>]*>/gi, beeld)
     .replace(/<a [^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/gi, (_, u, t) => `[${t}](${zonderUtm(u)})`)
     .replace(/<(strong|b)\b[^>]*>([\s\S]*?)<\/\1>/gi, '**$2**')
     .replace(/<(em|i)\b[^>]*>([\s\S]*?)<\/\1>/gi, '*$2*')
