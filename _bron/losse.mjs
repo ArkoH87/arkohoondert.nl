@@ -64,7 +64,7 @@ export const LOSSE = [
   { lang: 'nl', pad: '/gratis/wanneer-kan-ik-stoppen/gestart/', titel: 'Je cursus is gestart · Arko Hoondert', h: `
  <p class="lab">Gelukt</p>
  <h1>Je doet mee.</h1>
- <p class="intro">Je krijgt vijf lessen in tien dagen: maandag, woensdag, vrijdag, maandag en woensdag. Les 1 komt op de eerstvolgende maandag. Elke les kost je tien tot twintig minuten.</p>
+ <p class="intro">Je krijgt vijf lessen in tien dagen. Les 1 komt over een uur. Daarna volgt om de paar dagen een les. Elke les kost je tien tot twintig minuten.</p>
  <p><a class="knop" href="/gratis/wanneer-kan-ik-stoppen/wanneer-kan-ik-stoppen-werkblad-arko-hoondert.pdf">Open het werkblad (pdf, 3 pagina’s)</a></p>
  <p class="klein">Open of print het werkblad nu vast. Dezelfde link staat in je welkomstmail. Heb je een partner? Doe het dan samen: eerst ieder apart, daarna naast elkaar.</p>
  <p class="klein">De cursus is uitleg en geen persoonlijk advies. Ik bereken geen stopdatum voor je.</p>` },
