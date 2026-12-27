@@ -43,12 +43,12 @@
     const T = en ? {
       naam: { heel: 'a Financial Life Plan', keuze: 'a Turning Point', nalaten: 'Your estate in order', geven: 'Giving to charity' },
       wat: {
-        heel: 'You get a full review of your situation, a meeting about your choices, your three lives with the numbers worked out, your plan and a reference file in writing, and a follow-up meeting to check that it holds.',
-        keuze: 'One big decision explored, with the numbers worked out for a long life, a short life and a life that goes wrong, and your plan in writing.',
+        heel: 'You get a full review of your situation, a meeting about your choices, your three lives with the numbers worked out, your plan and a reference document in writing, and a follow-up meeting to check that it still works for you.',
+        keuze: 'One big decision looked at from all sides, with the numbers worked out for a long life, a short life and a life that goes wrong, and your plan in writing.',
         nalaten: 'Your choices for your will and lasting power of attorney worked out, so you know exactly what to ask the notary. The notary charges separately.',
         geven: 'Your gift or legacy to charity worked out, including the tax benefit. You choose the charity.' },
       knop: 'Book a free introductory call',
-      weet: '<h3>Start with the introductory call or a single session.</h3><p style="margin-top:8px">In twenty minutes you’ll find out what suits you. If you’d like to look at one question first, a single session is a good start: € 450 on your own, € 550 together, including VAT (€ 372 and € 455 excl. VAT).</p>',
+      weet: '<h3>Start with the introductory call or a single session.</h3><p style="margin-top:8px">In twenty minutes you’ll find out what suits you. If you’d like to look at one question first, a single session is a good start: €450 on your own, €550 together, including VAT (€372 and €455 excl. VAT).</p>',
       tot: ' to ', past: 'Best fit for you: ',
       open: 'In the introductory call you’ll hear which one applies, and it won’t change after that.',
       vast: 'Including VAT. Fixed, even if it takes more time.',
@@ -67,7 +67,7 @@
       vast: 'Inclusief btw. Vast, ook als het meer tijd kost.',
       betaal: 'De helft bij de start, de helft als je plan af is.', loc: 'nl-NL', xl: ' excl. btw',
     };
-    const eur = (n) => '€ ' + n.toLocaleString(T.loc);
+    const eur = (n) => (en ? '€' : '€ ') + n.toLocaleString(T.loc);
     const exl = (n) => eur(Math.round(n / 1.21));
     const upd = () => {
       const q1 = f.q1.value, q2 = f.q2.value, q3 = f.q3.value;

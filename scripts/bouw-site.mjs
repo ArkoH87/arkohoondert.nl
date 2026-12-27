@@ -224,7 +224,7 @@ const INFO = {
   'en-my-book': ['Choices that last, the book · Arko Hoondert', 'I am writing my book Keuzes die standhouden (Choices that last) in public. One essay every Saturday. The book comes out in 2027, in Dutch.'],
   'en-staying': ['Staying for good · Financial planning for internationals in the Netherlands', 'You came for a few years. Now you are here to stay. A review for €1,250 or a full Staying for good plan from €4,500, including VAT.'],
   'en-staying-review': ['Before your review · Staying for good · Arko Hoondert', 'How to prepare for your Staying for good review: the questionnaire, when to send it and which papers to have at hand.'],
-  'en-contact': ['Contact · Arko Hoondert', 'Book a free twenty-minute introductory call, phone or email Arko Hoondert, financial life planner in Amsterdam.'],
+  'en-contact': ['Contact · Arko Hoondert', 'Book a free twenty-minute introductory call, or phone or email Arko Hoondert, financial life planner in Amsterdam.'],
 };
 const OG_BOEK = { nl: { src: '/img/og/boek-nl.jpg', alt: 'Het boek Keuzes die standhouden van Arko Hoondert op een houten tafel' }, en: { src: '/img/og/boek-en.jpg', alt: 'The book Keuzes die standhouden by Arko Hoondert on a wooden table' } };
 const OG_CURSUS = { src: '/img/og/jouw-financieel-levensplan.jpg', alt: 'Het werkboek Jouw Financieel Levensplan op een houten tafel' };
