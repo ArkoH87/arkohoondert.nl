@@ -606,7 +606,7 @@ P['en-life-planning']={lang:'en',t:'Life planning',h:`
  <ol class="stappen">
   <li><div><b>Introductory call.</b> Twenty minutes, free, by video call. You’ll find out whether a plan would help you and what it would cost.</div></li>
   <li><div><b>The full picture.</b> First what you want from life, then your income, savings, pension and home.</div></li>
-  <li><div><b>Choices.</b> We test every choice against a long life, a short life and a life that goes wrong. A choice only counts if it works in all three.</div></li>
+  <li><div><b>Choices.</b> We test every choice against a long life, a short life and a shitty life. A choice only counts if it works in all three.</div></li>
   <li><div><b>Your plan in writing.</b> Two weeks later we meet again to check that it still works for you. If something doesn’t, we change it.</div></li>
  </ol>
 </div></section>

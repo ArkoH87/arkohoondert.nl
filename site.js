@@ -44,7 +44,7 @@
       naam: { heel: 'a Financial Life Plan', keuze: 'a Turning Point', nalaten: 'Your estate in order', geven: 'Giving to charity' },
       wat: {
         heel: 'You get a full review of your situation, a meeting about your choices, your three lives with the numbers worked out, your plan and a reference document in writing, and a follow-up meeting to check that it still works for you.',
-        keuze: 'One big decision looked at from all sides, with the numbers worked out for a long life, a short life and a life that goes wrong, and your plan in writing.',
+        keuze: 'One big decision looked at from all sides, with the numbers worked out for a long life, a short life and a shitty life, and your plan in writing.',
         nalaten: 'Your choices for your will and lasting power of attorney worked out, so you know exactly what to ask the notary. The notary charges separately.',
         geven: 'Your gift or legacy to charity worked out, including the tax benefit. You choose the charity.' },
       knop: 'Book a free introductory call',
