@@ -48,9 +48,10 @@
 .wj-pijl{display:flex;align-items:center;justify-content:center;width:44px;height:32px;padding:0;border:0;border-radius:4px;background:none;cursor:pointer}
 .wj-pijl:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
 .wj-pijl[aria-disabled=true]{opacity:.25;cursor:default}
-.wj-manifest{margin-top:22px}
+.wj-manifest .wj-label{margin-top:26px}
 .wj-manifest textarea{min-height:0;margin-top:10px;overflow:hidden;resize:none}
-.wj-blad .manifest+.manifest{margin-top:8px}
+.wj-blad .manifest+.manifest{margin-top:18px}
+.wj-blad .manifest+.manifest.in{margin-top:4px;padding-left:.9em;text-indent:-.9em}
 .wj-lijst{margin-top:26px;border-top:1px solid var(--rule)}
 .wj-lijst summary{font:400 17px/1.4 var(--ui)}
 .wj-lijst dl{margin:0;padding:0 0 20px}
@@ -77,12 +78,13 @@
  body.wj-klaar{background:#fff}
  body.wj-klaar .sec{padding:0}
  body.wj-klaar .wj-blad{border:0;padding:0;margin:0}
- .wj-blad p{font-size:15px;line-height:1.45;break-inside:avoid}
- .wj-blad h2{font-size:30px;margin-bottom:18px}
- .wj-blad h3{font-size:10px;margin:18px 0 4px;break-after:avoid}
- .wj-blad .groot,.wj-blad .manifest{font-size:17px}
- .wj-blad .manifest+.manifest{margin-top:4px}
- .wj-blad .voet{font-size:11px;margin-top:22px}
+ .wj-blad p{font-size:14px;line-height:1.4;break-inside:avoid}
+ .wj-blad h2{font-size:28px;margin-bottom:14px}
+ .wj-blad h3{font-size:10px;margin:14px 0 3px;break-after:avoid}
+ .wj-blad .groot,.wj-blad .manifest{font-size:15.5px}
+ .wj-blad .manifest+.manifest{margin-top:8px}
+ .wj-blad .manifest+.manifest.in{margin-top:2px}
+ .wj-blad .voet{font-size:11px;margin-top:16px}
 }
 </style>
 <div class="wj">
@@ -144,19 +146,19 @@
   var T = [
     { n: 'Ambitie', s: 'meer of genoeg', v: ['Stel je voor: alles wat je aanpakt, lukt. Het kost je wel tien jaar lang al je avonden. Waar begin je aan?', 'Stel je voor: er komt nooit meer iets bij. Geen groter huis, geen hogere functie. Wat is er nu al goed?'],
       z: ['Ik wil nog iets opbouwen', 'Ik heb genoeg en wil daarvan leven'], p: ['het me tijd en rust kost', 'ik kansen laat gaan'],
-      m: ['Ik ben iemand die nog iets opbouwt', 'Ik ben iemand die genoeg heeft en daarvan leeft'] },
+      m: ['die nog iets opbouwt', 'die genoeg heeft en daarvan leeft'] },
     { n: 'Vrijheid', s: 'moeten of mogen', v: ['Stel je voor: je mag nooit stoppen met werken. Welk werk houd je dan vol?', 'Stel je voor: vanaf maandag verwacht niemand meer iets van je. Wat doe je dinsdagochtend om tien uur?'],
       z: ['Ik wil dat er op me gerekend wordt', 'Ik wil mijn dagen zelf vullen'], p: ['mijn week dan vastligt', 'niemand dan op me wacht'],
-      m: ['Ik ben iemand op wie je kunt rekenen', 'Ik ben iemand die de dagen zelf vult'] },
+      m: ['op wie je kunt rekenen', 'die de dagen zelf vult'] },
     { n: 'Zekerheid', s: 'veilig of vrij', v: ['Stel je voor: er kan nooit meer iets misgaan, maar je mag ook niets nieuws meer beginnen. Wat mis je het eerst?', 'Stel je voor: je huis is leeg, je koffer staat klaar en niemand houdt je tegen. Waar ga je heen, en wie bel je als eerste?'],
       z: ['Ik wil weten dat het goed zit', 'Ik wil iets nieuws kunnen beginnen'], p: ['ik daarvoor iets laat lopen', 'ik niet weet hoe het afloopt'],
-      m: ['Ik ben iemand die eerst zorgt dat het goed zit', 'Ik ben iemand die iets nieuws durft te beginnen'] },
+      m: ['die eerst zorgt dat het goed zit', 'die iets nieuws durft te beginnen'] },
     { n: 'Familie', s: 'ik of wij', v: ['Stel je voor: een jaar lang hoef je met niemand rekening te houden. Wat doe je in de eerste week?', 'Stel je voor: een jaar lang mag je alleen dingen doen voor anderen. Voor wie, en wat?'],
       z: ['Ik wil mijn eigen plannen voor laten gaan', 'Ik wil er zijn voor mijn mensen'], p: ['ik iemand teleurstel', 'mijn eigen plannen wachten'],
-      m: ['Ik ben iemand die eerlijk zegt wat ik zelf wil', 'Ik ben iemand die er is voor mijn mensen'] },
+      m: ['die eerlijk zegt wat ik zelf wil', 'die er is voor mijn mensen'] },
     { n: 'Tijd', s: 'nu of later', v: ['Stel je voor: alles wat je voor je uit schuift, moet dit jaar gebeuren. Wat staat bovenaan?', 'Stel je voor: alles wat leuk is, moet tien jaar wachten. Wat kan echt niet wachten?'],
       z: ['Ik wil nu doen wat ik anders uitstel', 'Ik wil het later goed hebben'], p: ['er later minder is', 'ik nu dingen laat'],
-      m: ['Ik ben iemand die het leven niet uitstelt', 'Ik ben iemand die zorgt voor later'] }
+      m: ['die het leven niet uitstelt', 'die zorgt voor later'] }
   ];
   var L = [
     ['Je bent vrij.', 'Stel dat je financieel volledig vrij en onafhankelijk bent. Je hebt genoeg voor al je behoeften, nu en in de toekomst. Hoe ziet je leven eruit? Zou je iets veranderen, groot of klein? Laat jezelf helemaal gaan. Gun je dromen alle ruimte.', 'Kijk terug in je antwoorden: wat zou je ook doen als niemand je ervoor betaalde?'],
@@ -171,7 +173,7 @@
   var BLAD = S.length - 1;
 
   var D = nieuw(), SL = 'ah-weetjijwatjewil';
-  function nieuw() { return { stap: -1, a: {}, k: [0, 0, 0, 0, 0], l: ['', '', ''], geluk: '', voor: '', volg: [0, 1, 2, 3, 4], m: {}, slot: 'En je mag me hieraan houden.', aan: '', eerst: -1, zin: '', agenda: '', doe: '', datum: overJaar() }; }
+  function nieuw() { return { stap: -1, a: {}, k: [0, 0, 0, 0, 0], l: ['', '', ''], geluk: '', voor: '', volg: [0, 1, 2, 3, 4], m: {}, midden: 'En ik doe wat ik zeg.', eigen: '', slot: 'En je mag me hieraan houden.', aan: '', eerst: -1, zin: '', agenda: '', doe: '', datum: overJaar() }; }
   function overJaar() { var d = new Date(); return (d.getFullYear() + 1) + '-' + twee(d.getMonth() + 1) + '-' + twee(d.getMonth() === 1 && d.getDate() === 29 ? 28 : d.getDate()); }
   function twee(n) { return (n < 10 ? '0' : '') + n; }
   function bewaar() { try { sessionStorage.setItem(SL, JSON.stringify(D)); } catch (e) {} }
@@ -338,9 +340,13 @@
         veld('En wat zet je er deze week in?', 'Klein mag, als het maar een dag heeft. Bijvoorbeeld: Dinsdagavond boeken we de eerste week van juli.', D.doe, function (x) { D.doe = x; }), knoppen('Volgende', volgende)]));
     },
     manifest: function () {
-      var velden = D.volg.map(function (i) { return gebied(manifestzin(i), T[i].n + ', ' + T[i].s, function (x) { D.m[i + '' + D.k[i]] = x; }); }).concat(gebied(D.slot, 'Je slotzin', function (x) { D.slot = x; }));
-      zetIn(kop('Je manifest', 'Ik ben iemand die …', 'Een belofte aan jezelf en aan je naasten. De zinnen staan er alsof het al zo is. Maak er je eigen woorden van, of laat ze staan.').concat([
-        el('div', 'wj-manifest', velden), veld('Aan wie beloof je dit, behalve aan jezelf?', 'De naam komt op je blad. Leeg laten mag.', D.aan, function (x) { D.aan = x; }, 'input'), knoppen('Maak mijn blad', volgende)]));
+      var velden = D.volg.map(function (i) { return gebied(manifestzin(i), 'Ik ben iemand, ' + T[i].n + ', ' + T[i].s, function (x) { D.m[i + '' + D.k[i]] = x; }); });
+      velden.splice(3, 0, gebied(D.midden, 'De zin in het midden', function (x) { D.midden = x; }));
+      velden.push(gebied(D.eigen, 'Ik ben iemand, in je eigen woorden', function (x) { D.eigen = x; }), gebied(D.slot, 'Je slotzin', function (x) { D.slot = x; }));
+      velden[6].placeholder = 'die … (je eigen zin, leeg laten mag)';
+      var blok = velden.slice(); blok.splice(4, 0, el('p', 'wj-label', AANHEF)); blok.unshift(el('p', 'wj-label', AANHEF));
+      zetIn(kop('Je manifest', 'Een belofte aan jezelf en aan je naasten', 'De zinnen staan er alsof het al zo is. Maak er je eigen woorden van, of laat ze staan.').concat([
+        el('div', 'wj-manifest', blok), veld('Aan wie beloof je dit, behalve aan jezelf?', 'De naam komt op je blad. Leeg laten mag.', D.aan, function (x) { D.aan = x; }, 'input'), knoppen('Maak mijn blad', volgende)]));
       velden.forEach(function (v) { v.rows = 1; function pas() { v.style.height = 'auto'; v.style.height = v.scrollHeight + 2 + 'px'; } pas(); v.addEventListener('input', pas); });
     },
     blad: blad
@@ -350,17 +356,26 @@
     var s = kant(D.k[i]), eigen = D.m[i + '' + D.k[i]], zin = T[i].m[s];
     return eigen === undefined ? zin + ', ook als ' + T[i].p[s] + '.' : eigen;
   }
+  // Twee strofen van drie, met de zin over doen ertussen (het zesde thema, Gedrag).
+  var AANHEF = 'Ik ben iemand …';
+  function manifest() {
+    var zin = D.volg.map(manifestzin).concat(D.eigen).map(function (s) { return kleinBegin(s, /^(ik ben iemand\b)?[\s….]*/i); });
+    function strofe(z) { z = z.filter(Boolean); return z.length ? [AANHEF].concat(z.map(function (s) { return '… ' + s; })) : []; }
+    return strofe(zin.slice(0, 3)).concat(punt(D.midden), strofe(zin.slice(3)), punt(D.slot)).filter(Boolean);
+  }
   function zinVoor() { return kleinBegin(D.voor, /^ik leef voor[\s:….]*/i); }
 
   // ---------- het blad ----------
   function vel(titel, delen, voet) {
     var h = el('h2', '', titel); h.tabIndex = -1;
     var b = el('div', 'wj-blad', [el('p', 'lab', 'Weet jij wat je wil?'), h]);
-    delen.forEach(function (d) { if (!d[1].length) return; if (d[0]) b.appendChild(el('h3', '', d[0])); [].concat(d[1]).forEach(function (x) { b.appendChild(el('p', d[2] || '', x)); }); });
+    delen.forEach(function (d) { if (!d[1].length) return; if (d[0]) b.appendChild(el('h3', '', d[0])); [].concat(d[1]).forEach(function (x) { b.appendChild(el('p', (d[2] || '') + (/^… /.test(x) ? ' in' : ''), x)); }); });
     b.appendChild(el('p', 'voet', voet));
     return b;
   }
-  function alsTekst(titel, delen) { return titel + '\n\n' + delen.filter(function (d) { return d[1].length; }).map(function (d) { return (d[0] ? d[0] + '\n' : '') + [].concat(d[1]).join('\n'); }).join('\n\n') + '\n\nGemaakt met arkohoondert.nl/weet-jij-wat-je-wil/'; }
+  // Als platte tekst: een witregel tussen de strofen van het manifest.
+  function regels(d) { return [].concat(d[1]).map(function (x, i) { return (i && d[2] === 'manifest' && !/^… /.test(x) ? '\n' : '') + x; }).join('\n'); }
+  function alsTekst(titel, delen) { return titel + '\n\n' + delen.filter(function (d) { return d[1].length; }).map(function (d) { return (d[0] ? d[0] + '\n' : '') + regels(d); }).join('\n\n') + '\n\nGemaakt met arkohoondert.nl/weet-jij-wat-je-wil/'; }
   function vandaag() { var d = new Date(); return 'Gemaakt op ' + d.getDate() + ' ' + MND[d.getMonth()] + ' ' + d.getFullYear() + ' met arkohoondert.nl/weet-jij-wat-je-wil/. Het blad beschrijft hoe je nu kiest.'; }
   function bewaarknoppen(maakTekst, manifest) {
     var p = el('button', 'knop', 'Bewaar of print'), k = el('button', 'knop rand', 'Kopieer de tekst'), m = el('p', 'klein'); m.setAttribute('role', 'status'); m.style.marginTop = '12px';
@@ -384,7 +399,7 @@
     return [
       ['Ik leef voor', zinVoor(), 'groot'],
       ['Als ik vrij ben', schoon(D.l[0])], ['Als ik nog vijf tot tien jaar heb', schoon(D.l[1])], ['Als ik nog één dag heb', schoon(D.l[2])],
-      ['Mijn manifest, een belofte aan mezelf' + (/ en /.test(aan) ? ', ' : ' en ') + aan, D.volg.map(manifestzin).concat(D.slot).map(punt).filter(Boolean), 'manifest'],
+      ['Mijn manifest, een belofte aan mezelf' + (/ en /.test(aan) ? ', ' : ' en ') + aan, manifest(), 'manifest'],
       ['De komende drie jaar gaat dit voor', (punt(D.zin) || T[i].z[kant(D.k[i])] + '.') + '\n' + kosten(i, D.k[i]), 'groot'],
       ['In mijn agenda staat daarvan nu', punt(D.agenda) || 'Nog niets.'],
       ['Deze week zet ik erin', punt(D.doe)],
@@ -394,7 +409,7 @@
   }
   function blad() {
     zetIn([vel('Zo wil ik leven', delen(), vandaag()), bewaarknoppen(function () { return alsTekst('Zo wil ik leven', delen()); }, function () {
-      return delen().filter(function (d) { return d[2] === 'manifest'; }).map(function (d) { return d[0] + '\n\n' + d[1].join('\n'); })[0] || ''; })]);
+      return delen().filter(function (d) { return d[2] === 'manifest'; }).map(function (d) { return d[0] + '\n\n' + regels(d); })[0] || ''; })]);
     var dag = veld('Wanneer kijk je opnieuw?', '', D.datum, function (x) { D.datum = x; var p = vak.querySelectorAll('.wj-blad h3'); p[p.length - 1].nextSibling.textContent = datum(x); }, 'date');
     var terug = el('button', 'wj-tekst', 'Terug naar mijn antwoorden'); terug.type = 'button'; terug.style.paddingLeft = 0; terug.addEventListener('click', function () { naar(BLAD - 1); });
     vak.appendChild(el('div', 'wj-niet-af', [dag, terug]));
