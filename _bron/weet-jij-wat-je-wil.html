@@ -16,15 +16,14 @@
 .wj-gang i{display:block;height:100%;background:var(--ink);transition:width .25s}
 .wj-stap h2{margin:10px 0 0;outline:none}
 .wj-stap .uitleg{margin-top:12px}
-.wj textarea,.wj input[type=text],.wj input[type=date]{width:100%;padding:14px 16px;border:1px solid var(--veld);border-radius:4px;background:#fff;color:var(--ink);font:400 18px/1.5 var(--rd);margin-top:20px}
+.wj textarea,.wj input[type=text]{width:100%;padding:14px 16px;border:1px solid var(--veld);border-radius:4px;background:#fff;color:var(--ink);font:400 18px/1.5 var(--rd);margin-top:20px}
 .wj textarea{min-height:112px;resize:vertical;display:block}
-.wj input[type=date]{max-width:240px;font-family:var(--ui);font-size:17px}
 .wj-veld,.wj fieldset.wj-veld{margin-top:26px}
 .wj-veld>label,.wj-label{display:block;font:400 22px/1.3 var(--ed);letter-spacing:-.01em;color:var(--ink)}
 .wj-veld>textarea,.wj-veld>input{margin-top:10px}
 .wj-veld .klein{margin-top:4px}
 .wj-tijd{height:2px;background:var(--rule);margin-top:10px;overflow:hidden}
-.wj-tijd i{display:block;height:100%;background:var(--muted);transform-origin:left;animation:wjtijd 30s linear forwards}
+.wj-tijd i{display:block;height:100%;background:var(--muted);transform-origin:left;animation:wjtijd 60s linear forwards}
 @keyframes wjtijd{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 @media(prefers-reduced-motion:reduce){.wj-tijd{display:none}.wj-gang i{transition:none}}
 .wj-kanten{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
@@ -53,6 +52,10 @@
 .wj-manifest textarea{min-height:0;margin-top:10px;overflow:hidden;resize:none}
 .wj-blad .manifest+.manifest{margin-top:18px}
 .wj-blad .manifest+.manifest.in{margin-top:4px;padding-left:.9em;text-indent:-.9em}
+.wj-her .wj-pillen{margin:14px 0 10px}
+.wj-her form{margin-top:18px}
+.wj-her form~.klein{margin-top:12px}
+.wj-her .wj-knoppen{margin-top:14px;column-gap:14px;row-gap:0}
 .wj-lijst{margin-top:26px;border-top:1px solid var(--rule)}
 .wj-lijst summary{font:400 17px/1.4 var(--ui)}
 .wj-lijst dl{margin:0;padding:0 0 20px}
@@ -97,7 +100,7 @@
  <div id="wj-intro">
   <div class="wj-held">
    <div>
-    <p class="lab">Oefening · gratis · ongeveer twintig minuten</p>
+    <p class="lab">Oefening · gratis · ongeveer een half uur</p>
     <h1 id="wj-kop">Weet jij wat je wil?</h1>
    </div>
    <img src="/img/r-weet-jij-wat-je-wil.webp" alt="De oefening Weet jij wat je wil? als vel papier" width="600" height="800">
@@ -112,7 +115,7 @@
    <p class="klein" style="margin-top:14px">Je vult geen bedragen in. Het is geen test van je karakter en geen advies. Wat je opschrijft, blijft in je browser. Ik krijg het niet te zien. Sluit je de pagina, dan is het weg. Bewaar dus je blad.</p>
   </div>
   <form id="wj-begin">
-   <p>Neem er ongeveer twintig minuten voor. Heb je een partner? Doe hem dan allebei, los van elkaar.</p>
+   <p>Neem er een half uur voor. De een is eerder klaar, de ander heeft langer nodig. Heb je een partner? Doe hem dan allebei, los van elkaar.</p>
    <div class="wj-knoppen"><button class="knop" type="submit">Begin met de eerste vraag</button><button class="wj-tekst" type="button" id="wj-verder" hidden>Ga verder waar ik was</button></div>
   </form>
   <noscript><p class="klein" style="margin-top:20px">Voor deze oefening moet JavaScript aanstaan. Liever op papier? Neem dan <a href="/resources/de-drie-levensvragen/">het werkblad De drie levensvragen</a>.</p></noscript>
@@ -165,7 +168,7 @@
     { n: 'Vrijheid', s: 'moeten of mogen', v: ['Stel je voor: je mag nooit stoppen met werken. Welk werk houd je dan vol?', 'Stel je voor: vanaf maandag verwacht niemand meer iets van je. Wat doe je dinsdagochtend om tien uur?'],
       z: ['Ik wil dat er op me gerekend wordt', 'Ik wil mijn dagen zelf vullen'], p: ['het me niet uitkomt', 'niemand op me wacht'],
       m: ['op wie je kunt rekenen', 'die de dagen zelf vult'] },
-    { n: 'Zekerheid', s: 'veilig of vrij', v: ['Stel je voor: er kan nooit meer iets misgaan, maar je mag ook niets nieuws meer beginnen. Wat mis je het eerst?', 'Stel je voor: je huis is leeg, je koffer staat klaar en niemand houdt je tegen. Waar ga je heen, en wie bel je als eerste?'],
+    { n: 'Zekerheid', s: 'veilig of vrij', v: ['Stel je voor: je huis, je werk en je geld zijn voor altijd veilig. In ruil daarvoor mag je nooit meer aan iets nieuws beginnen. Wat had je nog willen proberen?', 'Stel je voor: je huis is leeg, je koffer staat klaar en niemand houdt je tegen. Waar ga je heen, en wie bel je als eerste?'],
       z: ['Ik wil weten dat het goed zit', 'Ik wil iets nieuws kunnen beginnen'], p: ['ik daardoor een kans mis', 'de afloop onzeker is'],
       m: ['die eerst de basis op orde brengt', 'die iets nieuws durft te beginnen'] },
     { n: 'Familie', s: 'ik of wij', v: ['Stel je voor: een jaar lang hoef je met niemand rekening te houden. Wat doe je in de eerste week?', 'Stel je voor: een jaar lang mag je alleen dingen doen voor anderen. Voor wie, en wat?'],
@@ -188,8 +191,9 @@
   var BLAD = S.length - 1;
 
   var D = nieuw(), SL = 'ah-weetjijwatjewil';
-  function nieuw() { return { stap: -1, a: {}, k: [0, 0, 0, 0, 0], l: ['', '', ''], geluk: '', voor: '', volg: [0, 1, 2, 3, 4], m: {}, midden: 'En ik doe wat ik zeg.', eigen: '', slot: 'En je mag me hieraan houden.', aan: '', eerst: -1, zin: '', agenda: '', doe: '', datum: overJaar() }; }
-  function overJaar() { var d = new Date(); return (d.getFullYear() + 1) + '-' + twee(d.getMonth() + 1) + '-' + twee(d.getMonth() === 1 && d.getDate() === 29 ? 28 : d.getDate()); }
+  function nieuw() { return { stap: -1, a: {}, k: [0, 0, 0, 0, 0], l: ['', '', ''], geluk: '', voor: '', volg: [0, 1, 2, 3, 4], m: {}, midden: 'En ik doe wat ik zeg.', eigen: '', slot: 'En je mag me hieraan houden.', aan: '', eerst: -1, zin: '', agenda: '', doe: '', datum: overMaanden(12), over: 12 }; }
+  // Bestaat de dag niet in die maand, dan de laatste dag van de maand.
+  function overMaanden(n) { var d = new Date(), e = new Date(d.getFullYear(), d.getMonth() + n + 1, 0); return e.getFullYear() + '-' + twee(e.getMonth() + 1) + '-' + twee(Math.min(d.getDate(), e.getDate())); }
   function twee(n) { return (n < 10 ? '0' : '') + n; }
   function bewaar() { try { sessionStorage.setItem(SL, JSON.stringify(D)); } catch (e) {} }
   function datum(s) { var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s); return m ? (+m[3]) + ' ' + MND[m[2] - 1] + ' ' + m[1] : ''; }
@@ -217,11 +221,19 @@
   }
   function veld(vraag, klein, waarde, zet, soort) {
     var d = el('div', 'wj-veld'), l = el('label', '', vraag), t = gebied(waarde, '', zet, soort);
-    if (soort === 'date') { t = el('input'); t.type = 'date'; t.value = waarde; t.addEventListener('input', function () { zet(t.value); bewaar(); }); }
     t.id = 'wj-' + Math.random().toString(36).slice(2, 8); l.htmlFor = t.id;
     d.appendChild(l); if (klein) d.appendChild(el('p', 'klein', klein)); d.appendChild(t);
     return d;
   }
+  // Een leeg veld begint met de eerste woorden van de zin, zodat het op het blad doorloopt. Staat er alleen dat begin, dan telt het als leeg.
+  function metBegin(t, begin) {
+    function vul() { if (!schoon(t.value)) t.value = begin + ' '; }
+    t.addEventListener('focus', function () { vul(); setTimeout(function () { if (schoon(t.value) === begin) t.setSelectionRange(t.value.length, t.value.length); }, 0); });
+    t.addEventListener('blur', vul); vul();
+    return t;
+  }
+  // Wie het begin zelf nog eens typt, krijgt het niet dubbel.
+  function zonder(begin, s) { s = String(s).replace(new RegExp('^(' + begin + '\\s+)+(?=' + begin + '\\b)', 'i'), ''); return schoon(s).toLowerCase() === begin.toLowerCase() ? '' : s; }
   function knoppen(tekst, verder, terug) {
     var rij = el('div', 'wj-knoppen'), k = el('button', 'knop', tekst); k.type = 'button'; k.addEventListener('click', verder); rij.appendChild(k);
     var b = el('button', 'wj-tekst', 'Terug'); b.type = 'button'; b.addEventListener('click', terug || function () { naar(D.stap - 1); }); rij.appendChild(b);
@@ -287,7 +299,7 @@
     v: function (i, j) {
       var n = i * 2 + j + 1, t = gebied(D.a['' + i + j], T[i].v[j], function (x) { D.a['' + i + j] = x; });
       zetIn(kop(T[i].n + ' · vraag ' + n + ' van 10', T[i].v[j]).concat([
-        el('p', 'uitleg', n === 1 ? 'Deze vragen gaan met opzet te ver. Schrijf het eerste op wat in je opkomt. Een paar woorden in een halve minuut is genoeg. Weet je niets, ga dan door.' : 'Het eerste wat in je opkomt. Weet je niets, ga dan door.'),
+        el('p', 'uitleg', n === 1 ? 'Deze vragen gaan met opzet te ver. Schrijf het eerste op wat in je opkomt. Een paar woorden is genoeg. Is het balkje leeg, dan mag je gewoon doorschrijven. Weet je niets, ga dan door.' : 'Het eerste wat in je opkomt. Weet je niets, ga dan door.'),
         t, el('div', 'wj-tijd', el('i')), knoppen('Volgende', volgende)]));
     },
     k: function (i) {
@@ -317,7 +329,7 @@
     },
     voor: function () {
       zetIn(kop('Je zin', 'Ik leef voor …', 'Lees alles terug. Wat komt steeds terug? Schrijf het op in één zin. Hij hoeft nog niet mooi te zijn.').concat([
-        gebied(D.voor, 'Ik leef voor', function (x) { D.voor = x; }),
+        metBegin(gebied(D.voor, 'Ik leef voor', function (x) { D.voor = zonder('Ik leef voor', x); }), 'Ik leef voor'),
         knoppen('Volgende', function () { if (!schoon(D.voor)) { meld.textContent = 'Schrijf één zin op, ook als hij nog niet af is.'; return; } volgende(); }), lijst(true)]));
     },
     eerst: function () {
@@ -347,7 +359,7 @@
       var i = D.eerst;
       zetIn(kop('Kiezen', 'Maak er je eigen zin van', T[i].z[kant(D.k[i])] + ', ook als ' + T[i].p[kant(D.k[i])] + '. Hoe ziet dat er bij jou uit? Schrijf een zin die je kunt doen.').concat([
         el('p', 'uitleg', 'Bijvoorbeeld: Ik houd de zomers vrij. Of: Ik bouw nog iets op dat van mij is.'),
-        gebied(D.zin, 'Je eigen zin', function (x) { D.zin = x; }), knoppen('Volgende', volgende), lijst()]));
+        metBegin(gebied(D.zin, 'Je eigen zin', function (x) { D.zin = zonder('Ik', x); }), 'Ik'), knoppen('Volgende', volgende), lijst()]));
     },
     agenda: function () {
       zetIn(kop('Gedrag · willen of doen', 'Wat in je agenda van deze maand laat dat al zien?', 'Schrijf het op. Niets is ook een antwoord.').concat([
@@ -355,12 +367,12 @@
         veld('En wat zet je er deze week in?', 'Klein mag, als het maar een dag heeft. Bijvoorbeeld: Dinsdagavond boeken we de eerste week van juli.', D.doe, function (x) { D.doe = x; }), knoppen('Volgende', volgende)]));
     },
     manifest: function () {
-      var velden = D.volg.map(function (i) { return gebied(manifestzin(i), 'Ik ben iemand, ' + T[i].n + ', ' + T[i].s, function (x) { D.m[i + '' + D.k[i]] = x; }); });
+      var velden = D.volg.map(function (i) { return gebied(manifestzin(i), 'Ik ben iemand, ' + T[i].n + ', ' + T[i].s, function (x) { D.m[i + '' + D.k[i]] = zonder('die', x); }); });
       velden.splice(3, 0, gebied(D.midden, 'De zin in het midden', function (x) { D.midden = x; }));
-      velden.push(gebied(D.eigen, 'Ik ben iemand, in je eigen woorden', function (x) { D.eigen = x; }), gebied(D.slot, 'Je slotzin', function (x) { D.slot = x; }));
-      velden[6].placeholder = 'die … (je eigen zin, leeg laten mag)';
+      velden.push(gebied(D.eigen, 'Ik ben iemand, in je eigen woorden', function (x) { D.eigen = zonder('die', x); }), gebied(D.slot, 'Je slotzin', function (x) { D.slot = x; }));
+      velden.forEach(function (t, n) { if (n !== 3 && n !== 7) metBegin(t, 'die'); });
       var blok = velden.slice(); blok.splice(4, 0, el('p', 'wj-label', AANHEF)); blok.unshift(el('p', 'wj-label', AANHEF));
-      zetIn(kop('Je manifest', 'Een belofte aan jezelf en aan je naasten', 'De zinnen staan er alsof het al zo is. Maak er je eigen woorden van, of laat ze staan.').concat([
+      zetIn(kop('Je manifest', 'Een belofte aan jezelf en aan je naasten', 'De zinnen staan er alsof het al zo is. Maak er je eigen woorden van, of laat ze staan. Begin een regel met “die” of “op wie”, dan loopt hij goed door. De laatste regel met “die” vul je zelf in. Leeg laten mag.').concat([
         el('div', 'wj-manifest', blok), veld('Aan wie beloof je dit, behalve aan jezelf?', 'De naam komt op je blad. Leeg laten mag.', D.aan, function (x) { D.aan = x; }, 'input'), knoppen('Maak mijn blad', volgende)]));
       velden.forEach(function (v) { v.rows = 1; function pas() { v.style.height = 'auto'; v.style.height = v.scrollHeight + 2 + 'px'; } pas(); v.addEventListener('input', pas); });
     },
@@ -374,7 +386,7 @@
   // Twee strofen van drie, met de zin over doen ertussen (het zesde thema, Gedrag).
   var AANHEF = 'Ik ben iemand …';
   function manifest() {
-    var zin = D.volg.map(manifestzin).concat(D.eigen).map(function (s) { return kleinBegin(s, /^(ik ben iemand\b)?[\s….]*/i); });
+    var zin = D.volg.map(manifestzin).concat(D.eigen).map(function (s) { return kleinBegin(s, /^((die\s+)?ik ben iemand\b)?[\s….,]*(die\s+(?=(op|met|voor|bij|aan|van) wie\b))?/i).replace(/^(Die|Op|Met|Voor|Bij|Aan|Van|Wie|Wiens)\b/, function (w) { return w.toLowerCase(); }); });
     function strofe(z) { z = z.filter(Boolean); return z.length ? [AANHEF].concat(z.map(function (s) { return '… ' + s; })) : []; }
     return strofe(zin.slice(0, 3)).concat(punt(D.midden), strofe(zin.slice(3)), punt(D.slot)).filter(Boolean);
   }
@@ -426,13 +438,63 @@
     lezer();
     zetIn([vel('Zo wil ik leven', delen(), vandaag()), bewaarknoppen(function () { return alsTekst('Zo wil ik leven', delen()); }, function () {
       return delen().filter(function (d) { return d[2] === 'manifest'; }).map(function (d) { return d[0] + '\n\n' + regels(d); })[0] || ''; }), nieuws]);
-    var dag = veld('Wanneer kijk je opnieuw?', '', D.datum, function (x) { D.datum = x; var p = vak.querySelectorAll('.wj-blad h3'); p[p.length - 1].nextSibling.textContent = datum(x); }, 'date');
     var terug = el('button', 'wj-tekst', 'Terug naar mijn antwoorden'); terug.type = 'button'; terug.style.paddingLeft = 0; terug.addEventListener('click', function () { naar(BLAD - 1); });
-    vak.appendChild(el('div', 'wj-niet-af', [dag, terug]));
+    vak.appendChild(el('div', 'wj-niet-af', [herinner(), terug]));
     beelden();
     vak.appendChild(el('div', 'wj-niet-af wj-deel', [el('h2', '', 'Heb je een partner?'),
       el('p', '', 'Laat je partner deze oefening ook doen, zonder te overleggen. Raad daarna eerst wat de ander koos. Leg dan jullie bladen naast elkaar, op tafel of als pdf.'),
       el('p', '', 'Willen jullie iets anders? Dan zijn er drie wegen: om de beurt, ieder een eigen kant, of één gaat voor. Schrijf op wat jullie kiezen, en wat het de ander kost.')]));
+  }
+
+  // Wanneer kijk je opnieuw: over een half jaar of een jaar. Dan een mail via Kit, of een herinnering in de eigen agenda.
+  // Twee knoppen, net als bij de hulpmiddelen: met of zonder nieuwsbrief. Laat de tweede altijd staan, anders is de toestemming niet vrij.
+  // Zonder: adres en tag naar het formulier zonder mail (WELKOM.form). Met: alles in één keer naar het nieuwsbriefformulier. De antwoorden gaan nooit mee.
+  function kitUrl(form) { return 'https://app.kit.com/forms/' + form + '/subscriptions'; }
+  var TAG_MAIL = { 6: '{{TAG_HALFJAAR}}', 12: '{{TAG_JAAR}}' };
+  var lezerHer = function () {};
+  function herinner() {
+    var titel = 'Weet jij wat je wil? Lees je blad terug', tekst = 'Pak je blad erbij. Klopt je manifest nog? Doe de oefening daarna opnieuw: https://arkohoondert.nl/weet-jij-wat-je-wil/';
+    var m = el('p', 'klein'), zeg = el('p', 'klein'), mm = el('p', 'klein'), pillen = el('div', 'wj-pillen'), f = el('form', 'mail'), i = el('input'), l = el('label', 'verborgen', 'E-mailadres'), k = el('button', 'knop', 'Herinnering én nieuwsbrief'), k2 = el('button', 'knop rand', 'Alleen de herinnering'), uitleg = el('span'), met;
+    [m, zeg, mm].forEach(function (x) { x.setAttribute('role', 'status'); });
+    function kies(n) { D.over = n; D.datum = overMaanden(n); zeg.textContent = 'Dat is op ' + datum(D.datum) + '. De datum staat op je blad.'; var h = vak.querySelectorAll('.wj-blad h3'); if (h.length) h[h.length - 1].nextSibling.textContent = datum(D.datum); }
+    [[6, 'Over een half jaar'], [12, 'Over een jaar']].forEach(function (o) { pillen.appendChild(el('label', 'wj-pil', [radio('over', o[0], D.over === o[0], function () { kies(o[0]); }), el('span', '', o[1])])); });
+    kies(D.over);
+    i.type = 'email'; i.id = 'm-wj-her'; i.name = 'email_address'; i.required = true; i.placeholder = 'E-mailadres'; i.autocomplete = 'email'; l.htmlFor = i.id; k.type = k2.type = 'submit';
+    k.addEventListener('click', function () { met = true; }); k2.addEventListener('click', function () { met = false; });
+    try { i.value = sessionStorage.getItem('ah-welkom') || ''; } catch (e) {}
+    f.method = 'post'; [l, i, k, k2].forEach(function (x) { f.appendChild(x); });
+    // Wie de nieuwsbrief al krijgt, ziet alleen de knop voor de herinnering.
+    lezerHer = function () { k.hidden = !!D.leest; k2.textContent = D.leest ? 'Stuur mij een herinnering' : 'Alleen de herinnering'; uitleg.textContent = 'De herinnering is één mail, met een link naar de oefening.' + (D.leest ? '' : ' Mijn nieuwsbrief komt elke zaterdag en afmelden kan altijd.') + ' Je antwoorden gaan niet mee. Lees de '; };
+    lezerHer();
+    function klaar() {
+      f.hidden = true; mm.textContent = 'Genoteerd. Rond ' + D.herinnerd + ' krijg je een mail van me.' + (D.nieuw ? ' Zaterdag krijg je mijn nieuwsbrief. ' : '');
+      if (D.nieuw) { var a = el('a', '', 'Beantwoord drie korte vragen'); a.href = '/welkom/'; mm.appendChild(a); mm.appendChild(document.createTextNode(', dan weet ik waar je mee bezig bent.')); }
+    }
+    f.addEventListener('submit', function (e) {
+      e.preventDefault(); var brief = !D.leest && met === true; met = undefined; k.disabled = k2.disabled = true; mm.textContent = 'Een moment.';
+      var pak = new FormData(), dag = datum(D.datum); pak.append('email_address', i.value); pak.append('tags[]', TAG_MAIL[D.over]); if (brief) pak.append('tags[]', '{{TAG_WJ}}');
+      fetch(kitUrl(brief ? '{{KIT_NIEUWS}}' : '{{KIT_ANTWOORDEN}}'), { method: 'POST', body: pak, headers: { Accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }).then(function (j) {
+        k.disabled = k2.disabled = false;
+        if (brief) { try { sessionStorage.setItem('ah-welkom', i.value); sessionStorage.setItem('ah-welkom-t', String(Date.now())); } catch (e) {} }
+        if (j.status === 'success') { D.herinnerd = dag; if (brief) D.nieuw = D.leest = true; bewaar(); lezer(); klaar(); return; }
+        // Kit wil soms eerst weten dat het geen robot is.
+        if (j.status === 'quarantined' && String(j.url || '').indexOf('https://app.kit.com/') === 0) { var a = el('a', '', 'Bevestig dat je geen robot bent'); a.href = j.url; a.target = '_blank'; a.rel = 'noopener'; mm.textContent = 'Nog één stap: '; mm.appendChild(a); mm.appendChild(document.createTextNode('.')); return; }
+        mm.textContent = 'Het versturen lukte niet. Probeer het nog eens, of zet hem in je agenda.';
+      });
+    });
+    if (D.herinnerd) klaar();
+    function dagen() { function kaal(x) { return x.toISOString().slice(0, 10).replace(/-/g, ''); } var d = new Date(D.datum + 'T12:00:00Z'); return [kaal(d), kaal(new Date(+d + 864e5))]; }
+    function knop(naam, doe) { var b = el('button', 'wj-tekst', naam); b.type = 'button'; b.addEventListener('click', doe); return b; }
+    var agenda = el('div', 'wj-knoppen', [el('span', '', 'Liever in je eigen agenda?'), knop('Zet in mijn agenda', function () {
+      var d = dagen(), ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Arko Hoondert//Weet jij wat je wil//NL', 'BEGIN:VEVENT', 'UID:' + d[0] + '-' + Date.now() + '@arkohoondert.nl', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]|\.\d+/g, ''), 'DTSTART;VALUE=DATE:' + d[0], 'DTEND;VALUE=DATE:' + d[1], 'SUMMARY:' + titel, 'DESCRIPTION:' + tekst, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + titel, 'TRIGGER:PT9H', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''];
+      var vouw = ics.map(function (r) { return r.replace(/(.{70})(?=.)/g, '$1\r\n '); }).join('\r\n'), a = el('a'), url = URL.createObjectURL(new Blob([vouw], { type: 'text/calendar' }));
+      a.href = url; a.download = 'lees-je-blad-terug.ics'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+      m.textContent = 'Open het bestand om de herinnering te bewaren. Gebeurt er niets, kies dan Google Agenda.';
+    }), knop('Google Agenda', function () {
+      var d = dagen(); window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(titel) + '&dates=' + d[0] + '/' + d[1] + '&details=' + encodeURIComponent(tekst), '_blank', 'noopener');
+    })]);
+    var pv = el('a', '', 'privacyverklaring'); pv.href = '/privacy/';
+    return el('fieldset', 'wj-veld wj-her', [el('legend', 'wj-label', 'Wanneer kijk je opnieuw?'), pillen, zeg, f, mm, el('p', 'klein', [uitleg, pv, '.']), agenda, m]);
   }
 
   // De vraag naar de nieuwsbrief staat onder de bewaarknoppen en houdt niets tegen. Aanmelden loopt via site.js naar /welkom/.
@@ -440,6 +502,7 @@
   function lezer() {
     nieuws.querySelector('h2').textContent = D.leest ? 'Mooi. Dan lees je zaterdag verder.' : 'Krijg je mijn nieuwsbrief al?';
     nieuws.querySelector('div').hidden = !!D.leest;
+    lezerHer();
   }
   nieuws.querySelector('#wj-heb').addEventListener('click', function () { D.leest = true; bewaar(); lezer(); nieuws.querySelector('h2').focus({ preventScroll: true }); });
 
@@ -527,7 +590,7 @@
   id('wj-begin').addEventListener('submit', function (e) { e.preventDefault(); naar(0); });
   id('wj-verder').addEventListener('click', function () { naar(D.stap); });
   id('wj-wis').addEventListener('click', function () { try { sessionStorage.removeItem(SL); } catch (e) {} D = nieuw(); naar(-1); });
-  try { var oud = JSON.parse(sessionStorage.getItem(SL)); if (oud && oud.k && oud.doe !== undefined) D = oud; } catch (e) {}
+  try { var oud = JSON.parse(sessionStorage.getItem(SL)); if (oud && oud.k && oud.doe !== undefined) { D = oud; D.over = D.over || 12; } } catch (e) {}
   hervat();
   // Wie zich hier aanmeldt, gaat naar /welkom/ en komt met "Terug naar je blad" weer hier.
   if (location.hash === '#blad' && D.stap === BLAD) naar(BLAD);
