@@ -206,12 +206,12 @@
       m: ['Ik ben iemand op wie je kunt rekenen', 'Ik ben iemand die de dagen zelf vult'] },
     { n: 'Zekerheid', s: 'veilig of vrij', k: ['veilig', 'vrij'],
       v: ['Stel je voor: er kan nooit meer iets misgaan, maar je mag ook niets nieuws meer beginnen. Wat mis je het eerst?', 'Stel je voor: je huis is leeg, je koffer staat klaar en niemand houdt je tegen. Waar ga je heen, en wie bel je als eerste?'],
-      z: ['Ik wil weten dat het goed zit', 'Ik wil kunnen gaan'], p: ['ik daarvoor iets laat lopen', 'ik niet weet hoe het afloopt'],
-      m: ['Ik ben iemand die eerst zorgt dat het goed zit', 'Ik ben iemand die durft te gaan'] },
+      z: ['Ik wil weten dat het goed zit', 'Ik wil iets nieuws kunnen beginnen'], p: ['ik daarvoor iets laat lopen', 'ik niet weet hoe het afloopt'],
+      m: ['Ik ben iemand die eerst zorgt dat het goed zit', 'Ik ben iemand die iets nieuws durft te beginnen'] },
     { n: 'Familie', s: 'ik of wij', k: ['ik', 'wij'],
       v: ['Stel je voor: een jaar lang hoef je met niemand rekening te houden. Wat doe je in de eerste week?', 'Stel je voor: een jaar lang mag je alleen dingen doen voor anderen. Voor wie, en wat?'],
       z: ['Ik wil mijn eigen plannen voor laten gaan', 'Ik wil er zijn voor mijn mensen'], p: ['ik iemand teleurstel', 'mijn eigen plannen wachten'],
-      m: ['Ik ben iemand die eigen plannen voor laat gaan', 'Ik ben iemand die er is voor mijn mensen'] },
+      m: ['Ik ben iemand die eerlijk zegt wat ik zelf wil', 'Ik ben iemand die er is voor mijn mensen'] },
     { n: 'Tijd', s: 'nu of later', k: ['nu', 'later'],
       v: ['Stel je voor: alles wat je voor je uit schuift, moet dit jaar gebeuren. Wat staat bovenaan?', 'Stel je voor: alles wat leuk is, moet tien jaar wachten. Wat kan echt niet wachten?'],
       z: ['Ik wil nu doen wat ik anders uitstel', 'Ik wil het later goed hebben'], p: ['er later minder is', 'ik nu dingen laat'],
@@ -403,7 +403,7 @@
     },
     manifest: function () {
       var velden = D.volg.map(function (i) { return gebied(manifestzin(i), T[i].n + ', ' + T[i].s, function (x) { D.m[i + '' + kant(D.k[i])] = x; }); });
-      zetIn(kop('Je manifest', 'Ik ben iemand die …', 'Dit zijn je vijf keuzes, in jouw volgorde. Maak er je eigen woorden van. Klopt een zin al, laat hem dan staan.').concat([
+      zetIn(kop('Je manifest', 'Ik ben iemand die …', 'Een belofte aan jezelf en aan je naasten. Je vijf keuzes staan klaar, in jouw volgorde. Maak er je eigen woorden van. Klopt een zin al, laat hem dan staan.').concat([
         el('div', 'wj-manifest', velden), knoppen('Maak mijn blad', volgende)]));
       velden.forEach(function (v) { v.rows = 1; function pas() { v.style.height = 'auto'; v.style.height = v.scrollHeight + 2 + 'px'; } pas(); v.addEventListener('input', pas); });
     },
@@ -445,7 +445,7 @@
     return [
       ['Ik leef voor', zinVoor(), 'groot'],
       ['Als ik vrij ben', schoon(D.l[0])], ['Als ik nog vijf tot tien jaar heb', schoon(D.l[1])], ['Als ik nog één dag heb', schoon(D.l[2])],
-      ['Mijn manifest', D.volg.map(function (j) { return punt(manifestzin(j)); }).filter(Boolean), 'manifest'],
+      ['Mijn manifest, een belofte aan mezelf en mijn naasten', D.volg.map(function (j) { return punt(manifestzin(j)); }).filter(Boolean), 'manifest'],
       ['De komende drie jaar gaat dit voor', (punt(D.zin) || T[i].z[kant(D.k[i])] + '.') + '\n' + kosten(i, D.k[i]), 'groot'],
       ['In mijn agenda staat daarvan nu', punt(D.agenda) || 'Nog niets.'],
       ['Weet ik wat ik wil?', weet],
