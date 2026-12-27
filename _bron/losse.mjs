@@ -96,11 +96,11 @@ export const LOSSE = [
   dl('/gratis/keuzes-die-standhouden/download/', 'Voorproefje Keuzes die standhouden', 'Hier is je voorproefje.',
     'Hoofdstuk 1 eindigt met een vraag: welke keuze ligt er bij jou op tafel? Schrijf die op voordat je begint. Dan lees je de vier poorten met je eigen keuze in je achterhoofd.',
     '/gratis/keuzes-die-standhouden/keuzes-die-standhouden-voorproefje-arko-hoondert.pdf', 'Lees het voorproefje (pdf, 24 pagina’s)',
-    'Weet je nog niet goed wat je wil? Begin met tien korte vragen.', ['Doe de scan Weet jij wat je wil?', '/weet-jij-wat-je-wil/']),
+    'Weet je nog niet goed wat je wil? Begin met tien korte vragen.', ['Doe de oefening Weet jij wat je wil?', '/weet-jij-wat-je-wil/']),
   dl('/gratis/lang-kort-rot/download/', 'Werkblad lang, kort, rot', 'Hier is je werkblad.',
     'Begin met de drie levensvragen en schrijf in één zin op waar je voor leeft. Leg daarna je keuze langs een lang, een kort en een rot leven. Doe je het samen? Vul het eerst ieder voor zich in en leg de bladen dan naast elkaar.',
     '/gratis/lang-kort-rot/lang-kort-rot-werkblad-arko-hoondert.pdf', 'Open het werkblad (pdf, 4 pagina’s)',
-    'Kom je niet uit op één zin? Tien korte vragen helpen je op weg.', ['Doe de scan Weet jij wat je wil?', '/weet-jij-wat-je-wil/']),
+    'Kom je niet uit op één zin? Tien korte vragen helpen je op weg.', ['Doe de oefening Weet jij wat je wil?', '/weet-jij-wat-je-wil/']),
   { lang: 'en', pad: '/en/guide/check-your-inbox/', titel: 'Check your inbox · Arko Hoondert', h: `
  <p class="lab">Staying for good · One more step</p>
  <h1>Check your inbox.</h1>

@@ -20,7 +20,7 @@
 <meta property="og:image" content="https://arkohoondert.nl/img/og/weet-jij-wat-je-wil.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="De scan Weet jij wat je wil? op een vel papier op een houten tafel">
+<meta property="og:image:alt" content="De oefening Weet jij wat je wil? op een vel papier op een houten tafel">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://arkohoondert.nl/img/og/weet-jij-wat-je-wil.jpg">
 <link rel="preload" href="/fonts/spectral-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -129,10 +129,10 @@
  <div id="wj-intro">
   <div class="wj-held">
    <div>
-    <p class="lab">Scan · gratis · ongeveer twintig minuten</p>
+    <p class="lab">Oefening · gratis · ongeveer twintig minuten</p>
     <h1 id="wj-kop">Weet jij wat je wil?</h1>
    </div>
-   <img src="/img/r-weet-jij-wat-je-wil.webp" alt="De scan Weet jij wat je wil? als vel papier" width="600" height="800">
+   <img src="/img/r-weet-jij-wat-je-wil.webp" alt="De oefening Weet jij wat je wil? als vel papier" width="600" height="800">
    <p class="intro" style="grid-column:1/-1">Je weet vaak precies wat je niet meer wil. Wat ervoor in de plaats komt, is lastiger te zeggen. Hier krijg je eerst tien vragen die met opzet te ver gaan. Daarna schrijf je in één zin op waar je voor leeft, en kies je wat voorgaat als twee goede dingen botsen. Je eindigt met een belofte.</p>
   </div>
   <div class="wj-krijgt">
@@ -141,18 +141,26 @@
     <li>Eén blad: waar je voor leeft, wat de komende drie jaar voorgaat, wat dat mag kosten en wat je er nu voor in je agenda zet.</li>
     <li>Je manifest op dat blad: een belofte aan jezelf en aan je naasten. Je krijgt het ook als afbeelding, voor op je telefoon of om te delen.</li>
    </ul>
-   <p class="klein" style="margin-top:14px">Je vult geen bedragen in. Het is geen test van je karakter en geen advies. Wat je opschrijft, blijft in je browser. Ik krijg het niet te zien. Sluit je de pagina, dan is het weg. Bewaar dus je blad.</p>
+   <p class="klein" style="margin-top:14px">Je vult geen bedragen in. Het is geen test van je karakter en geen advies. Wat je opschrijft, blijft in je browser. Ik krijg het niet te zien. Sluit je de pagina, dan is het weg. Bewaar dus je blad. Daar vraag ik je e-mailadres bij, voor mijn nieuwsbrief. Zonder nieuwsbrief bewaren kan ook.</p>
   </div>
   <form id="wj-begin">
    <p class="klein">Heb je een partner? Doe hem dan allebei, los van elkaar.</p>
    <div class="wj-knoppen"><button class="knop" type="submit">Begin met de eerste vraag</button><button class="wj-tekst" type="button" id="wj-verder" hidden>Ga verder waar ik was</button></div>
   </form>
-  <noscript><p class="klein" style="margin-top:20px">Voor deze scan moet JavaScript aanstaan. Liever op papier? Neem dan <a href="/resources/de-drie-levensvragen/">het werkblad De drie levensvragen</a>.</p></noscript>
+  <noscript><p class="klein" style="margin-top:20px">Voor deze oefening moet JavaScript aanstaan. Liever op papier? Neem dan <a href="/resources/de-drie-levensvragen/">het werkblad De drie levensvragen</a>.</p></noscript>
  </div>
 
  <div id="wj-scan" hidden>
   <div class="wj-gang wj-niet-af" id="wj-gang" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="100"><i></i></div>
   <div id="wj-stap" class="wj-stap"></div>
+ </div>
+
+ <div id="wj-poort" class="wj-niet-af blok stapel" style="margin-top:26px" hidden>
+  <h2>Bewaar je blad en je manifest</h2>
+  <p>Vul je e-mailadres in. Dan bewaar je het blad als pdf en zet je je manifest als afbeelding op je telefoon. Je krijgt ook mijn nieuwsbrief: elke zaterdag een kort essay over keuzes als deze.</p>
+  <form class="mail" action="https://app.kit.com/forms/10201840/subscriptions" method="post"><input type="hidden" name="tags[]" value="27917513"><label class="verborgen" for="m-wj-poort">E-mailadres</label><input id="m-wj-poort" name="email_address" type="email" required placeholder="E-mailadres" autocomplete="email"><button class="knop" type="submit">Bewaar en lees mee</button></form>
+  <p style="margin-top:14px"><button class="wj-tekst" type="button" id="wj-alleen" style="padding-left:0">Alleen mijn blad, zonder nieuwsbrief</button></p>
+  <p class="klein">Gratis. Afmelden kan altijd. Alleen je e-mailadres gaat mee, je antwoorden niet. Lees de <a href="/privacy/">privacyverklaring</a>.</p>
  </div>
 
  <div id="wj-brief" class="wj-niet-af" hidden>
@@ -161,7 +169,7 @@
    <p>Je weet nu wat voorgaat. Blijft dat staan als je ouder wordt dan gedacht, als er iemand wegvalt of als je ziek wordt? Daar is een werkblad voor.</p>
    <p><a class="pijl" href="/gratis/lang-kort-rot/download/">Open het werkblad lang, kort en rot →</a></p>
   </div>
-  <div class="blok stapel" style="margin-top:44px">
+  <div class="blok stapel" id="wj-later" style="margin-top:44px">
    <p class="lab">Keuzes die standhouden</p>
    <h2>Krijg elke zaterdag mijn essay in je mail.</h2>
    <p>Over keuzes als deze, met één vraag om die week zelf mee verder te gaan.</p>
@@ -178,7 +186,7 @@
  </div>
 
  <div class="wj-niet-af" style="margin-top:56px">
-  <p class="klein">Gemaakt door Arko Hoondert, financieel levensplanner in Amsterdam. De drie levensvragen zijn mijn versie van de vragen van George Kinder, de grondlegger van life planning. Deze scan is algemene informatie en geen persoonlijk advies.</p>
+  <p class="klein">Gemaakt door Arko Hoondert, financieel levensplanner in Amsterdam. De drie levensvragen zijn mijn versie van de vragen van George Kinder, de grondlegger van life planning. Deze oefening is algemene informatie en geen persoonlijk advies.</p>
  </div>
 </div></section>
 </div>
@@ -217,7 +225,7 @@
   var BLAD = S.length - 1;
 
   var D = nieuw(), SL = 'ah-weetjijwatjewil';
-  function nieuw() { return { stap: -1, a: {}, k: [0, 0, 0, 0, 0], l: ['', '', ''], geluk: '', voor: '', volg: [0, 1, 2, 3, 4], m: {}, midden: 'En ik doe wat ik zeg.', eigen: '', slot: 'En je mag me hieraan houden.', aan: '', eerst: -1, zin: '', agenda: '', doe: '', datum: overJaar() }; }
+  function nieuw() { return { stap: -1, a: {}, k: [0, 0, 0, 0, 0], l: ['', '', ''], geluk: '', voor: '', volg: [0, 1, 2, 3, 4], m: {}, midden: 'En ik doe wat ik zeg.', eigen: '', slot: 'En je mag me hieraan houden.', aan: '', eerst: -1, zin: '', agenda: '', doe: '', datum: overJaar(), bewaar: '' }; }
   function overJaar() { var d = new Date(); return (d.getFullYear() + 1) + '-' + twee(d.getMonth() + 1) + '-' + twee(d.getMonth() === 1 && d.getDate() === 29 ? 28 : d.getDate()); }
   function twee(n) { return (n < 10 ? '0' : '') + n; }
   function bewaar() { try { sessionStorage.setItem(SL, JSON.stringify(D)); } catch (e) {} }
@@ -452,16 +460,51 @@
     ];
   }
   function blad() {
-    zetIn([vel('Zo wil ik leven', delen(), vandaag()), bewaarknoppen(function () { return alsTekst('Zo wil ik leven', delen()); }, function () {
+    var open = !!D.bewaar;
+    zetIn([vel('Zo wil ik leven', delen(), vandaag()), open ? melding() : poort, open && bewaarknoppen(function () { return alsTekst('Zo wil ik leven', delen()); }, function () {
       return delen().filter(function (d) { return d[2] === 'manifest'; }).map(function (d) { return d[0] + '\n\n' + regels(d); })[0] || ''; })]);
     var dag = veld('Wanneer kijk je opnieuw?', '', D.datum, function (x) { D.datum = x; var p = vak.querySelectorAll('.wj-blad h3'); p[p.length - 1].nextSibling.textContent = datum(x); }, 'date');
     var terug = el('button', 'wj-tekst', 'Terug naar mijn antwoorden'); terug.type = 'button'; terug.style.paddingLeft = 0; terug.addEventListener('click', function () { naar(BLAD - 1); });
     vak.appendChild(el('div', 'wj-niet-af', [dag, terug]));
-    beelden();
+    if (open) beelden();
+    id('wj-later').hidden = D.bewaar !== 'alleen';
     vak.appendChild(el('div', 'wj-niet-af wj-deel', [el('h2', '', 'Heb je een partner?'),
-      el('p', '', 'Laat je partner deze scan ook doen, zonder te overleggen. Raad daarna eerst wat de ander koos. Leg dan jullie bladen naast elkaar, op tafel of als pdf.'),
+      el('p', '', 'Laat je partner deze oefening ook doen, zonder te overleggen. Raad daarna eerst wat de ander koos. Leg dan jullie bladen naast elkaar, op tafel of als pdf.'),
       el('p', '', 'Willen jullie iets anders? Dan zijn er drie wegen: om de beurt, ieder een eigen kant, of één gaat voor. Schrijf op wat jullie kiezen, en wat het de ander kost.')]));
   }
+
+  // ---------- e-mailadres vóór het bewaren ----------
+  // Bewaren kan ook zonder nieuwsbrief (AVG art. 7 lid 4). Laat die tweede knop daarom staan.
+  // D.bewaar: '' = nog niet gekozen, 'mail' = aangemeld, 'controle' = Kit wil nog iets zien, 'alleen' = zonder nieuwsbrief.
+  // Gaat er bij Kit iets mis, dan gaat het blad toch open: niemand raakt zijn antwoorden kwijt door een storing.
+  var poort = id('wj-poort'), pf = poort.querySelector('form');
+  poort.parentNode.removeChild(poort); poort.hidden = false;
+  function ontgrendel(hoe) { D.bewaar = hoe; bewaar(); blad(); var b = id('wj-mag'); b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'center' }); }
+  function melding() {
+    var b = el('div', 'wj-niet-af'); b.id = 'wj-mag'; b.tabIndex = -1; b.style.cssText = 'outline:none;margin-top:26px'; b.setAttribute('role', 'status');
+    if (D.bewaar === 'mail') {
+      var a = el('a', '', 'Vertel me in drie korte vragen wat er bij je speelt'); a.href = '/welkom/';
+      b.appendChild(el('p', '', ['Je bent aangemeld. Bewaar nu eerst je blad. ', a, '.']));
+    } else if (D.bewaar === 'controle') {
+      var k = el('button', 'wj-tekst', 'Rond je aanmelding af'); k.type = 'button'; k.style.paddingLeft = 0;
+      k.addEventListener('click', function () { pf.target = '_blank'; pf.hidden = true; document.body.appendChild(pf); HTMLFormElement.prototype.submit.call(pf); });
+      b.appendChild(el('p', '', 'Je blad staat klaar om te bewaren. Je aanmelding is nog niet rond.')); b.appendChild(k);
+    } else b.appendChild(el('p', '', 'Je blad staat klaar om te bewaren.'));
+    return b;
+  }
+  id('wj-stap').addEventListener('click', function (e) { if (e.target.id === 'wj-alleen') ontgrendel('alleen'); });
+  pf.addEventListener('submit', function (e) {
+    e.preventDefault(); e.stopPropagation();
+    var knop = pf.querySelector('button'), adres = pf.querySelector('[type=email]').value; knop.disabled = true;
+    function klaar(hoe) {
+      knop.disabled = false;
+      try { sessionStorage.setItem('ah-welkom', adres); sessionStorage.setItem('ah-welkom-t', String(Date.now())); } catch (x) {}
+      ontgrendel(hoe);
+    }
+    fetch(pf.action, { method: 'POST', body: new FormData(pf), headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (j) { return j.status === 'success' ? 'mail' : 'controle'; }, function () { return 'controle'; }).then(klaar);
+  });
 
   // ---------- het manifest als afbeelding ----------
   // Geschreven op een schrijfblok, in de browser zelf: er gaat niets naar een server. Aan wie iemand het belooft staat er bewust niet op, want de afbeelding is om te delen.
