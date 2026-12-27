@@ -235,7 +235,7 @@
   var BLAD = S.length - 1;
 
   var D = nieuw(), SL = 'ah-weetjijwatjewil';
-  function nieuw() { return { wie: 'alleen', stap: -1, a: {}, k: [0, 0, 0, 0, 0], l: ['', '', ''], geluk: '', voor: '', volg: [0, 1, 2, 3, 4], m: {}, eerst: -1, zin: '', agenda: '', datum: overJaar(), partner: '', gok: [-1, -1, -1, -1, -1], w: { uit: '', voor: '', zin: '', in: '', terug: '', agenda: '', datum: overJaar() } }; }
+  function nieuw() { return { wie: 'alleen', stap: -1, a: {}, k: [0, 0, 0, 0, 0], l: ['', '', ''], geluk: '', voor: '', volg: [0, 1, 2, 3, 4], m: {}, slot: 'Je mag me eraan houden.', aan: '', eerst: -1, zin: '', agenda: '', datum: overJaar(), partner: '', gok: [-1, -1, -1, -1, -1], w: { uit: '', voor: '', zin: '', in: '', terug: '', agenda: '', datum: overJaar() } }; }
   function overJaar() { var d = new Date(); return (d.getFullYear() + 1) + '-' + twee(d.getMonth() + 1) + '-' + twee(d.getMonth() === 1 && d.getDate() === 29 ? 28 : d.getDate()); }
   function twee(n) { return (n < 10 ? '0' : '') + n; }
   function bewaar() { try { sessionStorage.setItem(SL, JSON.stringify(D)); } catch (e) {} }
@@ -402,9 +402,9 @@
         gebied(D.agenda, 'Wat in je agenda van deze maand laat dat al zien?', function (x) { D.agenda = x; }), knoppen('Volgende', volgende)]));
     },
     manifest: function () {
-      var velden = D.volg.map(function (i) { return gebied(manifestzin(i), T[i].n + ', ' + T[i].s, function (x) { D.m[i + '' + kant(D.k[i])] = x; }); });
+      var velden = D.volg.map(function (i) { return gebied(manifestzin(i), T[i].n + ', ' + T[i].s, function (x) { D.m[i + '' + kant(D.k[i])] = x; }); }).concat(gebied(D.slot, 'Je slotzin', function (x) { D.slot = x; }));
       zetIn(kop('Je manifest', 'Ik ben iemand die …', 'Een belofte aan jezelf en aan je naasten. Je vijf keuzes staan klaar, in jouw volgorde. Maak er je eigen woorden van. Klopt een zin al, laat hem dan staan.').concat([
-        el('div', 'wj-manifest', velden), knoppen('Maak mijn blad', volgende)]));
+        el('div', 'wj-manifest', velden), veld('Aan wie beloof je dit, behalve aan jezelf?', 'De naam komt op je blad. Leeg laten mag.', D.aan, function (x) { D.aan = x; }, 'input'), knoppen('Maak mijn blad', volgende)]));
       velden.forEach(function (v) { v.rows = 1; function pas() { v.style.height = 'auto'; v.style.height = v.scrollHeight + 2 + 'px'; } pas(); v.addEventListener('input', pas); });
     },
     blad: blad
@@ -442,10 +442,11 @@
     T.forEach(function (t, j) { (sterk(D.k[j]) ? d : o).push(t.n.toLowerCase()); });
     var weet = !o.length ? 'Ja. Bij alle vijf de thema’s kies ik duidelijk.'
       : (d.length ? 'Bij ' + opsom(d) + ' kies ik duidelijk.' : 'Ik kies nog nergens duidelijk.') + ' Bij ' + opsom(o) + ' ben ik er nog niet helemaal uit.';
+    var aan = schoon(D.aan).replace(/\.$/, '') || 'mijn naasten';
     return [
       ['Ik leef voor', zinVoor(), 'groot'],
       ['Als ik vrij ben', schoon(D.l[0])], ['Als ik nog vijf tot tien jaar heb', schoon(D.l[1])], ['Als ik nog één dag heb', schoon(D.l[2])],
-      ['Mijn manifest, een belofte aan mezelf en mijn naasten', D.volg.map(function (j) { return punt(manifestzin(j)); }).filter(Boolean), 'manifest'],
+      ['Mijn manifest, een belofte aan mezelf' + (/ en /.test(aan) ? ', ' : ' en ') + aan, D.volg.map(manifestzin).concat(D.slot).map(punt).filter(Boolean), 'manifest'],
       ['De komende drie jaar gaat dit voor', (punt(D.zin) || T[i].z[kant(D.k[i])] + '.') + '\n' + kosten(i, D.k[i]), 'groot'],
       ['In mijn agenda staat daarvan nu', punt(D.agenda) || 'Nog niets.'],
       ['Weet ik wat ik wil?', weet],
@@ -564,7 +565,7 @@
   id('wj-begin').addEventListener('submit', function (e) { e.preventDefault(); D.wie = this.elements.wie.value; naar(0); });
   id('wj-verder').addEventListener('click', function () { D.wie = id('wj-begin').elements.wie.value; naar(D.stap); });
   id('wj-wis').addEventListener('click', function () { try { sessionStorage.removeItem(SL); } catch (e) {} D = nieuw(); id('wj-partnerklaar').hidden = true; id('wj-begin').reset(); naar(-1); });
-  try { var oud = JSON.parse(sessionStorage.getItem(SL)); if (oud && oud.k && oud.w && oud.m) D = oud; } catch (e) {}
+  try { var oud = JSON.parse(sessionStorage.getItem(SL)); if (oud && oud.k && oud.w && oud.slot !== undefined) D = oud; } catch (e) {}
   // Via de link van je partner: de code staat klaar voor na je eigen antwoorden.
   function vanPartner() {
     var c = leesCode((/partner=(\d{6})/.exec(location.hash) || [])[1]); if (!c) return;
