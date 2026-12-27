@@ -111,14 +111,14 @@ const P={};
 P.home={lang:'nl',t:'Home',bare:true,h:`
 <main class="thuis"><div class="kol stapel-l">
  <div class="kopfoto"><img class="rond" src="/img/vierkant.webp" alt="Arko Hoondert" width="112" height="112"><span class="nav">${taal('nl','home')}</span></div>
- <div class="hallo"><h1>Hoi, ik ben Arko Hoondert.</h1> <p class="lead">Ik ben financieel levensplanner, speelde rugby voor Nederland en hielp ruim 250 miljoen euro ophalen voor goede doelen. Ik woon in Amsterdam en bouw een huisje op het Zeeuwse platteland.</p></div>
+ <div class="hallo"><h1>Hoi, ik ben Arko Hoondert.</h1> <p class="lead">Ik ben financieel levensplanner, speelde rugby voor Nederland en haalde ruim 250 miljoen euro op voor goede doelen. Ik woon in Amsterdam en bouw een huisje op het Zeeuwse platteland.</p></div>
  ${nav('nl','home',1)}
 </div></main>`};
 
 P.over={lang:'nl',t:'Over',h:`
 <section class="sec"><div class="kol stapel-l">
  <h1>Hoi, ik ben Arko.</h1>
- <p class="intro">Ik help mensen grote levenskeuzes te maken die standhouden, ook financieel. Ik speelde rugby voor Nederland en hielp in mijn loopbaan ruim 250 miljoen euro ophalen voor goede doelen. Voor goede doelen werk ik nog steeds, nu bij Het Zeeuwse Landschap.</p>
+ <p class="intro">Ik help mensen grote levenskeuzes te maken die standhouden, ook financieel. Ik speelde rugby voor Nederland en haalde in mijn loopbaan ruim 250 miljoen euro op voor goede doelen. Voor goede doelen werk ik nog steeds, nu bij Het Zeeuwse Landschap.</p>
  <div class="duo"><figure class="pola"><img src="/img/portret3.webp" alt="Portret van Arko Hoondert in een grijs overhemd" width="1026" height="765"></figure><figure class="pola"><img src="/img/touch-rugby.webp" alt="Arko speelt touch rugby in een oranje shirt" width="900" height="600" style="object-position:35% 50%"></figure></div>
 </div></section>
 <section class="sec"><div class="kol stapel-l">
@@ -525,14 +525,14 @@ P.sponsoring={lang:'nl',t:'Sponsoring (nog niet in menu)',h:`
 P.en={lang:'en',t:'Home (English)',bare:true,h:`
 <main class="thuis"><div class="kol stapel-l">
  <div class="kopfoto"><img class="rond" src="/img/vierkant.webp" alt="Arko Hoondert" width="112" height="112"><span class="nav">${taal('en','en')}</span></div>
- <div class="hallo"><h1>Hi, I'm Arko Hoondert.</h1> <p class="lead">I'm a financial life planner, played rugby for the Netherlands and helped raise more than 250 million euros for charity. I live in Amsterdam and am building a cottage in the Zeeland countryside.</p></div>
+ <div class="hallo"><h1>Hi, I'm Arko Hoondert.</h1> <p class="lead">I'm a financial life planner, played rugby for the Netherlands and raised more than 250 million euros for charity. I live in Amsterdam and am building a cottage in the Zeeland countryside.</p></div>
  ${nav('en','en',1)}
 </div></main>`};
 
 P['en-about']={lang:'en',t:'About',h:`
 <section class="sec"><div class="kol stapel-l">
  <h1>Hi, I'm Arko.</h1>
- <p class="intro">I help people make big life decisions that last, and that work financially too. I played rugby for the Netherlands and, over my career, have helped raise more than 250 million euros for charity. I still work for a good cause today, at Het Zeeuwse Landschap.</p>
+ <p class="intro">I help people make big life decisions that last, and that work financially too. I played rugby for the Netherlands and, over my career, have raised more than 250 million euros for charity. I still work for a good cause today, at Het Zeeuwse Landschap.</p>
  <div class="duo"><figure class="pola"><img src="/img/portret3.webp" alt="Portrait of Arko Hoondert in a grey shirt" width="1026" height="765"></figure><figure class="pola"><img src="/img/touch-rugby.webp" alt="Arko playing touch rugby in an orange Dutch shirt" width="900" height="600" style="object-position:35% 50%"></figure></div>
 </div></section>
 <section class="sec"><div class="kol stapel-l">
