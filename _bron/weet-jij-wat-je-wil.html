@@ -1,4 +1,5 @@
 <style>
+@font-face{font-family:Handschrift;font-display:swap;src:url(/fonts/handschrift.woff2) format('woff2')}
 .wj .kol{max-width:760px}
 .wj-held{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:44px;align-items:center}
 .wj-held img{width:100%;height:auto}
@@ -424,58 +425,68 @@
   }
 
   // ---------- het manifest als afbeelding ----------
-  // Getekend in de browser zelf, er gaat niets naar een server. Aan wie iemand het belooft staat er bewust niet op, want de afbeelding is om te delen.
-  function teken(b, h, boven, onder, rand, grond, inkt, zacht, voet) {
-    var c = document.createElement('canvas'), x = c.getContext('2d'), stijl = getComputedStyle(document.documentElement), breed = b - 2 * rand, s, regels, hoog;
-    function letter(v, maat) { return '400 ' + maat + 'px ' + stijl.getPropertyValue(v); }
-    c.width = b; c.height = h;
-    // Zo groot als past: begin ruim en maak kleiner tot alles tussen boven en onder staat.
-    for (s = 54; s > 14; s--) {
-      regels = []; hoog = 0;
+  // Geschreven op een schrijfblok, in de browser zelf: er gaat niets naar een server. Aan wie iemand het belooft staat er bewust niet op, want de afbeelding is om te delen.
+  // Per beeld: de lege ondergrond en waar het papier ligt (links, boven, breed, hoog). De lijnen worden hier getekend, zodat de tekst er precies op staat.
+  var BEELD = [
+    { knop: 'Voor je telefoon', naam: 'mijn-manifest-telefoon.jpg', grond: '/img/manifest-telefoon.webp', papier: [84, 844, 1010, 1348] },
+    { knop: 'Om te delen', naam: 'mijn-manifest.jpg', grond: '/img/manifest-socials.webp', papier: [90, 87, 900, 1202], voet: 'arkohoondert.nl/weet-jij-wat-je-wil', bericht: 'Ik heb het blad Weet jij wat je wil? van arkohoondert.nl ingevuld en dit is mijn manifest.\n\nhttps://arkohoondert.nl/weet-jij-wat-je-wil/' }
+  ];
+  function schrijfOp(plaat, b) {
+    var c = el('canvas'), x = c.getContext('2d'), p = b.papier, marge = p[2] * .07, links = p[0] + marge, breed = p[2] - 2 * marge;
+    var boven = p[1] + p[2] * .085, onder = p[1] + p[3] - p[2] * (b.voet ? .075 : .045), rijen, r, y;
+    c.width = plaat.naturalWidth; c.height = plaat.naturalHeight; x.drawImage(plaat, 0, 0);
+    // De grootste regelhoogte waarbij alles op het blok past.
+    for (r = 80; r > 20; r--) {
+      x.font = Math.round(r * .8) + 'px Handschrift'; rijen = [];
       manifest().forEach(function (zin, i) {
-        var los = !/^… /.test(zin), maat = los ? Math.round(s * 1.14) : s, spring = los ? 0 : s * .9, rij = '', eerste = true;
-        x.font = letter(los ? '--ed' : '--rd', maat); hoog += i ? (los ? s * .95 : s * .3) : 0;
-        function zet() { hoog += maat * 1.34; regels.push([rij, rand + (eerste ? 0 : spring), hoog - maat * .34, x.font]); eerste = false; }
+        var in1 = /^… /.test(zin), rij = '', spring = 0;
+        if (i && !in1) rijen.push(['', 0]);
         zin.split(/\s+/).forEach(function (w) {
           var proef = rij ? rij + ' ' + w : w;
-          if (rij && x.measureText(proef).width > breed - (eerste ? 0 : spring)) { zet(); rij = w; } else rij = proef;
+          if (rij && x.measureText(proef).width > breed - spring) { rijen.push([rij, spring]); rij = w; spring = in1 ? r * .75 : 0; } else rij = proef;
         });
-        zet();
+        rijen.push([rij, spring]);
       });
-      if (hoog <= onder - boven) break;
+      if ((rijen.length + .4) * r <= onder - boven) break;
     }
-    x.fillStyle = grond; x.fillRect(0, 0, b, h);
-    x.fillStyle = inkt; var y = boven + (onder - boven - hoog) / 2;
-    regels.forEach(function (g) { x.font = g[3]; x.fillText(g[0], g[1], y + g[2]); });
-    x.font = letter('--ui', 24); x.fillStyle = zacht;
-    if (voet) x.fillText(voet, rand, h - rand * .8);
-    return c.toDataURL('image/png');
+    x.fillStyle = 'rgba(92,84,72,.32)';
+    for (y = boven + r; y < onder; y += r) x.fillRect(links - marge * .35, Math.round(y), breed + marge * .7, 1.5);
+    x.fillStyle = x.strokeStyle = '#1c2f45'; x.lineWidth = r * .012; x.lineJoin = 'round';
+    rijen.forEach(function (g, i) { var yy = boven + (i + 1) * r - r * .05; x.fillText(g[0], links + g[1], yy); x.strokeText(g[0], links + g[1], yy); });
+    if (b.voet) { x.font = '400 23px ' + getComputedStyle(document.documentElement).getPropertyValue('--ui'); x.fillStyle = '#6b6353'; x.textAlign = 'center'; x.fillText(b.voet, p[0] + p[2] / 2, p[1] + p[3] - p[2] * .03); }
+    return c.toDataURL('image/jpeg', .92);
   }
   function bestand(url, naam) {
     var d = atob(url.split(',')[1]), a = new Uint8Array(d.length); for (var i = 0; i < d.length; i++) a[i] = d.charCodeAt(i);
-    return new File([a], naam, { type: 'image/png' });
+    return new File([a], naam, { type: 'image/jpeg' });
   }
   function beelden() {
     if (!manifest().length) return;
-    var rij = el('div', 'wj-beelden'), m = el('p', 'klein'), tik = window.matchMedia('(pointer:coarse)').matches; m.setAttribute('role', 'status');
+    var rij = el('div', 'wj-beelden'), m = el('p', 'klein'), tik = window.matchMedia('(pointer:coarse)').matches; m.setAttribute('role', 'status'); m.style.marginTop = '12px';
     vak.appendChild(el('div', 'wj-niet-af wj-deel', [el('h2', '', 'Je manifest als afbeelding'),
-      el('p', '', 'Zet hem als achtergrond op je telefoon, dan zie je elke dag wat je beloofde. Of deel hem. De afbeelding wordt op je eigen toestel gemaakt. Aan wie je het belooft, staat er niet op.'), rij, m]));
-    function maak() {
-      rij.textContent = '';
-      [['Voor je telefoon', 'mijn-manifest-telefoon.png', teken(1179, 2556, 900, 2200, 120, '#183026', '#F6F2EA', '#F6F2EA', '')],
-        ['Om te delen', 'mijn-manifest.png', teken(1080, 1350, 110, 1180, 110, '#F6F2EA', '#183026', '#4E6256', 'arkohoondert.nl/weet-jij-wat-je-wil')]].forEach(function (b) {
-        var img = el('img'), k = el('button', 'knop rand', b[0]); img.src = b[2]; img.alt = b[0] + ': ' + manifest().join(' '); k.type = 'button';
+      el('p', '', 'Zet hem als achtergrond op je telefoon, dan zie je elke dag wat je beloofde. Of deel hem. De afbeelding wordt op je eigen toestel gemaakt. Aan wie je het belooft, staat er niet op.'), rij, m, el('p', 'klein', 'Bij het delen hoort deze tekst, die je kunt aanpassen: “' + BEELD[1].bericht.split('\n')[0] + '”')]));
+    var letter = document.fonts && document.fonts.load ? document.fonts.load('40px Handschrift') : Promise.resolve();
+    BEELD.forEach(function (b) {
+      var vlak = el('figure'), plaat = new Image(); rij.appendChild(vlak);
+      plaat.onload = function () { letter.then(toon, toon); };
+      plaat.src = b.grond;
+      function toon() {
+        var url = schrijfOp(plaat, b), img = el('img'), k = el('button', 'knop rand', b.knop); img.src = url; img.alt = b.knop + ': ' + manifest().join(' '); k.type = 'button';
+        vlak.appendChild(img); vlak.appendChild(k);
         k.addEventListener('click', function () {
-          var f = tik && navigator.canShare && bestand(b[2], b[1]);
-          if (f && navigator.canShare({ files: [f] })) { navigator.share({ files: [f] }).catch(function (e) { if (!e || e.name !== 'AbortError') m.textContent = 'Dat lukte niet. Houd de afbeelding ingedrukt om hem te bewaren.'; }); return; }
-          var a = el('a'); a.href = b[2]; a.download = b[1]; document.body.appendChild(a); a.click(); a.remove();
-          m.textContent = tik ? 'Gebeurt er niets? Houd de afbeelding ingedrukt om hem te bewaren.' : 'De afbeelding staat bij je downloads.';
+          var f = tik && navigator.canShare && bestand(url, b.naam), ook = '';
+          // De tekst bij het bericht gaat ook naar het klembord, want niet elke app neemt hem over.
+          if (b.bericht) { try { navigator.clipboard.writeText(b.bericht).catch(function () {}); ook = ' De tekst voor erbij is gekopieerd, die kun je plakken.'; } catch (e) {} }
+          if (f && navigator.canShare({ files: [f] })) {
+            m.textContent = ook.trim();
+            navigator.share(b.bericht ? { files: [f], text: b.bericht } : { files: [f] }).catch(function (e) { if (!e || e.name !== 'AbortError') m.textContent = 'Dat lukte niet. Houd de afbeelding ingedrukt om hem te bewaren.' + ook; });
+            return;
+          }
+          var a = el('a'); a.href = url; a.download = b.naam; document.body.appendChild(a); a.click(); a.remove();
+          m.textContent = (tik ? 'Gebeurt er niets? Houd de afbeelding ingedrukt om hem te bewaren.' : 'De afbeelding staat bij je downloads.') + ook;
         });
-        rij.appendChild(el('figure', '', [img, k]));
-      });
-    }
-    // Pas tekenen als de letters van de site er zijn, anders pakt de afbeelding een andere letter.
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(maak, maak); else maak();
+      }
+    });
   }
 
   // ---------- lopen ----------
