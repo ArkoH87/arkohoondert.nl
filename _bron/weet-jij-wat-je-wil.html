@@ -250,7 +250,7 @@
       f.appendChild(g);
       [0, 1].forEach(function (s) {
         var pil = el('div', 'wj-pillen');
-        (s ? [[4, 'Duidelijk dit'], [3, 'Eerder dit']] : [[1, 'Duidelijk dit'], [2, 'Eerder dit']]).forEach(function (o) {
+        (s ? [[3, 'Eerder dit'], [4, 'Duidelijk dit']] : [[1, 'Duidelijk dit'], [2, 'Eerder dit']]).forEach(function (o) {
           pil.appendChild(el('label', 'wj-pil', [radio('kant', o[0], D.k[i] === o[0], function () { D.k[i] = o[0]; }, o[1] + ': ' + t.z[s] + ', ook als ' + t.p[s]), el('span', '', o[1])]));
         });
         rij.appendChild(el('div', 'wj-kant', [el('p', '', [el('b', '', t.z[s]), ', ook als ' + t.p[s] + '.']), pil]));
