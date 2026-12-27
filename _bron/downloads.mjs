@@ -53,7 +53,7 @@ export const DOWNLOADS = [
     klein: kleinKeuzeNL, lezers: false,
     img: 'r-wanneer-kan-ik-stoppen.webp', imgAlt: 'De e-mailcursus Wanneer kan ik stoppen? als schrift', og: 'wanneer-kan-ik-stoppen.jpg',
     inhoudKop: 'Wat je krijgt',
-    inhoud: ['Vijf lessen per e-mail, elk tien tot vijftien minuten.', 'Eén werkblad van twee pagina’s dat je per les verder invult.', 'Het werkblad De drie levensvragen, bij les 1.'],
+    inhoud: ['Vijf lessen per e-mail, elk tien tot twintig minuten.', 'Eén werkblad van drie pagina’s dat je per les verder invult.', 'Een ruwe som voor de jaren tot je AOW.'],
     extra: [['Wat het niet is', 'Geen advies en geen rekentool. Ik bereken geen stopdatum voor je. Jij zoekt je eigen cijfers op en ik leg uit waar je op kunt letten.']],
     bio: bioMagneet,
     slotkop: 'Begin met les 1.',

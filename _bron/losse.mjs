@@ -64,11 +64,11 @@ export const LOSSE = [
   { lang: 'nl', pad: '/gratis/wanneer-kan-ik-stoppen/gestart/', titel: 'Je cursus is gestart · Arko Hoondert', h: `
  <p class="lab">Gelukt</p>
  <h1>Je doet mee.</h1>
- <p class="intro">Je krijgt vijf lessen in tien dagen: maandag, woensdag, vrijdag, maandag en woensdag. Les 1 komt op de eerstvolgende maandag. Elke les kost je tien tot vijftien minuten.</p>
- <p><a class="knop" href="/gratis/wanneer-kan-ik-stoppen/wanneer-kan-ik-stoppen-werkblad-arko-hoondert.pdf">Open het werkblad (pdf, 2 pagina’s)</a></p>
+ <p class="intro">Je krijgt vijf lessen in tien dagen: maandag, woensdag, vrijdag, maandag en woensdag. Les 1 komt op de eerstvolgende maandag. Elke les kost je tien tot twintig minuten.</p>
+ <p><a class="knop" href="/gratis/wanneer-kan-ik-stoppen/wanneer-kan-ik-stoppen-werkblad-arko-hoondert.pdf">Open het werkblad (pdf, 3 pagina’s)</a></p>
  <p class="klein">Open of print het werkblad nu vast. Dezelfde link staat in je welkomstmail. Heb je een partner? Doe het dan samen: eerst ieder apart, daarna naast elkaar.</p>
  <p class="klein">De cursus is uitleg en geen persoonlijk advies. Ik bereken geen stopdatum voor je.</p>` },
-  // De cursusmails linken hierheen: les 3 en 4 naar /gedaan/ (met ?les=3 of ?les=4), les 5 naar /klaar/.
+  // De cursusmails linken hierheen: les 1 tot en met 4 naar /gedaan/ (met ?les=1 tot ?les=4), les 5 naar /klaar/.
   // In Kit kan op die links een link trigger staan; de pagina's zelf leggen niets vast.
   { lang: 'nl', pad: '/gratis/wanneer-kan-ik-stoppen/gedaan/', titel: 'Opdracht gedaan · Arko Hoondert', h: `
  <p class="lab">Gedaan</p>
