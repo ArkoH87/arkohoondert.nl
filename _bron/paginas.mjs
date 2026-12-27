@@ -70,16 +70,16 @@ const ESSAYS=ctx.ESSAYS;
 // Zes onderwerpen voor de essays (besluit Arko 27 dec 2026, vervangt de set van 18 dec). Per onderwerp: adres, Engels woord, de spanning in NL en EN, de R eronder.
 // Oude adressen (?onderwerp=waarvoor, gewoonte, genoeg, samen, uitstel) blijven werken: zie OUD in _bron/site.js.
 const ONDERWERP={
- Ambitie:{id:'ambitie',en:'Ambition',nl_s:'Meer of genoeg.',en_s:'More, or enough.',r:'Richting'},
- Vrijheid:{id:'vrijheid',en:'Freedom',nl_s:'Moeten of mogen.',en_s:'Having to, or choosing to.',r:'Ruimte'},
- Zekerheid:{id:'zekerheid',en:'Security',nl_s:'Veilig of vrij.',en_s:'Safe, or free.',r:'Rust'},
- Gedrag:{id:'gedrag',en:'Behaviour',nl_s:'Willen of doen.',en_s:'Wanting, or doing.',r:'Ritme'},
- Familie:{id:'familie',en:'Family',nl_s:'Ik of wij.',en_s:'Me, or us.',r:'Regie'},
- Tijd:{id:'tijd',en:'Time',nl_s:'Nu of later.',en_s:'Now, or later.',r:''},
+ Ambitie:{id:'ambitie',en:'Ambition',nl_s:'Meer of genoeg.',en_s:'More or enough.',r:'Richting'},
+ Vrijheid:{id:'vrijheid',en:'Freedom',nl_s:'Moeten of mogen.',en_s:'Having to or choosing to.',r:'Ruimte'},
+ Zekerheid:{id:'zekerheid',en:'Security',nl_s:'Veilig of vrij.',en_s:'Safe or free.',r:'Rust'},
+ Gedrag:{id:'gedrag',en:'Behaviour',nl_s:'Willen of doen.',en_s:'Wanting or doing.',r:'Ritme'},
+ Familie:{id:'familie',en:'Family',nl_s:'Ik of wij.',en_s:'Me or us.',r:'Regie'},
+ Tijd:{id:'tijd',en:'Time',nl_s:'Nu of later.',en_s:'Now or later.',r:''},
 };
 const GT=slug=>`https://arkohoondert-nl.translate.goog/essays/${slug}/?_x_tr_sl=nl&_x_tr_tl=en&_x_tr_hl=en`;
 const MONTH=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const VERTAAL=`<p class="klein vertaal">The newsletter arrives in Dutch. Most email apps can translate it for you. In Gmail, click Translate at the top of the email. In Outlook, choose Translate message. On an iPhone or Mac, select the text and tap Translate.</p>`;
+const VERTAAL=`<p class="klein vertaal">The newsletter arrives in Dutch. Most email apps can translate it for you. In Gmail, click Translate at the top of the email. In Outlook, choose Translate message. On an iPhone or Mac, select the text and choose Translate.</p>`;
 const PERBLAD=10;
 const lijstkop=lang=>{const nl=lang=='nl';return `<div class="essaykop stapel">
   <h1>Essays</h1>
@@ -538,31 +538,31 @@ P.sponsoring={lang:'nl',t:'Sponsoring (nog niet in menu)',h:`
 P.en={lang:'en',t:'Home (English)',bare:true,h:`
 <main class="thuis"><div class="kol stapel-l">
  <div class="kopfoto"><img class="rond" src="/img/vierkant.webp" alt="Arko Hoondert" width="112" height="112"><span class="nav">${taal('en','en')}</span></div>
- <div class="hallo"><h1>Hi, I'm Arko Hoondert.</h1> <p class="lead">I'm a financial life planner, played rugby for the Netherlands and raised more than 250 million euros for charity. I live in Amsterdam and am building a cottage in the Zeeland countryside.</p></div>
+ <div class="hallo"><h1>Hi, I'm Arko Hoondert.</h1> <p class="lead">I'm a financial life planner. I played rugby for the Netherlands and raised more than 250 million euros for charity. I live in Amsterdam and I'm building a cottage in the Zeeland countryside.</p></div>
  ${nav('en','en',1)}
 </div></main>`};
 
 P['en-about']={lang:'en',t:'About',h:`
 <section class="sec"><div class="kol stapel-l">
  <h1>Hi, I'm Arko.</h1>
- <p class="intro">I help people make big life decisions that last, and that work financially too. I played rugby for the Netherlands and, over my career, have raised more than 250 million euros for charity. I still work for a good cause today, at Het Zeeuwse Landschap.</p>
+ <p class="intro">I help people make big life decisions that last, and that work financially too. I played rugby for the Netherlands, and over my career I have raised more than 250 million euros for charity. I still work for a good cause today, at Het Zeeuwse Landschap.</p>
  <div class="duo"><figure class="pola"><img src="/img/portret3.webp" alt="Portrait of Arko Hoondert in a grey shirt" width="1026" height="765"></figure><figure class="pola"><img src="/img/touch-rugby.webp" alt="Arko playing touch rugby in an orange Dutch shirt" width="900" height="600" style="object-position:35% 50%"></figure></div>
 </div></section>
 <section class="sec"><div class="kol stapel-l">
  <h2>The 20-second version</h2>
  <ul class="tijd">
-  <li><b>2005 to 2011</b><span>Played rugby for the Netherlands. Only just got my degree, and was always broke.</span></li>
+  <li><b>2005 to 2011</b><span>Played rugby for the Netherlands. Barely finished my degree and was always broke.</span></li>
   <li><b>2011 to 2021</b><span>Worked in fundraising for KiKa, PeerWorks and KWF.</span></li>
-  <li><b>2021 to 2025</b><span>Got my MBA, helped more than 80 organisations at a crowdfunding platform, played in the 2024 Touch Rugby World Cup and created courses.</span></li>
+  <li><b>2021 to 2025</b><span>Got my MBA, worked at a crowdfunding platform where I helped more than 80 organisations, played in the 2024 Touch Rugby World Cup and created courses.</span></li>
   <li><b>2025 to now</b><span>Working as a financial life planner.</span></li>
-  <li><b>2027</b><span>My book is published, in Dutch.</span></li>
+  <li><b>2027</b><span>My book comes out, in Dutch.</span></li>
  </ul>
 </div></section>
 <section class="sec"><div class="kol stapel-l">
  <h2>The 2-minute version</h2>
  <div class="essay">
- <p>From 2005 to 2011 I played for the Dutch national rugby team. I had plenty of talent but no plan. Then I spent ten years in fundraising: first at KiKa, a children’s cancer charity, then at my own consultancy, and finally on the management team of KWF, the Dutch Cancer Society. In 2021 I left. I wanted to work more closely with people and help them make choices that last. I didn’t leave charity work behind: in 2023 I helped more than 80 organisations at a crowdfunding platform.</p>
- <p>Today I help people plan their lives, usually couples. I’m writing a book, and I help out Het Zeeuwse Landschap, a nature conservation charity in Zeeland, two days a week. I have been in a relationship with an expat since 2015, so I have seen up close what it takes to build a life in a country that isn’t your own. I live in the Helmersbuurt in Amsterdam and am building a cottage in the Zeeland countryside.</p>
+ <p>From 2005 to 2011 I played for the Dutch national rugby team. I had plenty of talent but no plan. Then I spent ten years in fundraising: first at KiKa, a children’s cancer charity, then at my own consultancy, and finally on the management team of KWF, the Dutch Cancer Society. In 2021 I left. I wanted to work more closely with people and help them make choices that last. I didn’t leave charity work behind: in 2023 I worked at a crowdfunding platform, where I helped more than 80 organisations.</p>
+ <p>Today I help people, usually couples, plan their lives. I’m writing a book, and two days a week I work for Het Zeeuwse Landschap, a nature conservation charity in Zeeland. I have been in a relationship with an expat since 2015, so I have seen up close what it takes to build a life in a country that isn’t your own. I live in the Helmersbuurt in Amsterdam and I’m building a cottage in the Zeeland countryside.</p>
  </div>
  <div class="fotos">
   <figure class="pola"><img src="/img/coach-tovaal.webp" alt="Arko coaching his team in a shirt and tie" style="object-position:52% 40%"><figcaption>Coaching at Tovaal.</figcaption></figure>
@@ -584,7 +584,7 @@ P['en-resources']={lang:'en',t:'Resources',h:`
  <p class="intro">A free guide for internationals who came for a few years and are now here to stay.</p>
 </div></section>
 <section class="sec rblok"><div class="breed">
- <div class="c stapel"><h2>Start with a free guide.</h2><p class="mute">Something useful you can put to work today.</p></div>
+ <div class="c stapel"><h2>Start with a free guide.</h2><p class="mute">Something useful you can use today.</p></div>
  <ul class="rkaarten een">
   ${kaartje('Guide','For internationals','Staying for good','When a short stay turns into a long one, take a fresh look at your pension, your marriage, your will and your home. Nine short chapters, 23 pages.','Get the free guide','/en/guide/')}
  </ul>
@@ -597,7 +597,7 @@ P['en-resources']={lang:'en',t:'Resources',h:`
 
 P['en-life-planning']={lang:'en',t:'Life planning',h:`
 <section class="sec"><div class="kol stapel-l">
- <div class="stapel"><p class="lab">Life planning</p><h1>A life plan that lasts, made together with you.</h1><p class="intro">A plan for the next ten to twenty years. First how you want to live, then what that means for your money. And whether it still holds if life turns out differently. I usually work with couples, at the kitchen table or by video call, and everything can be in English.</p></div>
+ <div class="stapel"><p class="lab">Life planning</p><h1>A life plan that lasts, made with you.</h1><p class="intro">A plan for the next ten to twenty years. First how you want to live, then what that means for your money. We also check that it still works if life doesn’t go as planned. I usually work with couples, at the kitchen table or by video call, and everything can be in English.</p></div>
  <p><a class="knop" href="#begin">Book a free introductory call</a></p>
  <div class="cijfers"><span><b>20 min</b>introductory call, free</span><span><b>Fixed price</b>agreed in writing first</span><span><b>No commission</b>I work for you, always independent</span></div>
 </div></section>
@@ -606,8 +606,8 @@ P['en-life-planning']={lang:'en',t:'Life planning',h:`
  <ol class="stappen">
   <li><div><b>Introductory call.</b> Twenty minutes, free, by video call. You’ll find out whether a plan would help you and what it would cost.</div></li>
   <li><div><b>The full picture.</b> First what you want from life, then your income, savings, pension and home.</div></li>
-  <li><div><b>Choices.</b> We test every choice against a long life, a short life and a life that goes wrong. A choice only counts if it holds up in all three.</div></li>
-  <li><div><b>Your plan in writing.</b> Two weeks later we meet again to check that it holds. Anything that doesn’t, we change.</div></li>
+  <li><div><b>Choices.</b> We test every choice against a long life, a short life and a life that goes wrong. A choice only counts if it works in all three.</div></li>
+  <li><div><b>Your plan in writing.</b> Two weeks later we meet again to check that it still works for you. If something doesn’t, we change it.</div></li>
  </ol>
 </div></section>
 <section class="sec" id="fees"><div class="kol stapel-l">
@@ -620,45 +620,45 @@ P['en-life-planning']={lang:'en',t:'Life planning',h:`
    ${[['loon','I’m employed or retired'],['ez','As a sole trader'],['bv','Through a limited company (BV)']].map(([v,t],i)=>`<label><input type="radio" name="q2" id="q2-${v}" value="${v}"${i==0?' checked':''}><span>${t}</span></label>`).join('')}
   </div></fieldset>
   <fieldset id="f3"><legend>How complicated is it?</legend><div class="keuzes">
-   ${[['een','Straightforward: one household, one home, and an income and pension you can keep track of'],['meer','There’s more going on: a blended family, a divorce, more than one home, a holding company, money abroad, caring for a child or parent'],['weet','I don’t know']].map(([v,t],i)=>`<label><input type="radio" name="q3" id="q3-${v}" value="${v}"${i==0?' checked':''}><span>${t}</span></label>`).join('')}
+   ${[['een','Straightforward: one household, one home, and an income and pension that are easy to follow'],['meer','There’s more going on: a blended family, a divorce, more than one home, a holding company, money abroad, caring for a child or parent'],['weet','I don’t know']].map(([v,t],i)=>`<label><input type="radio" name="q3" id="q3-${v}" value="${v}"${i==0?' checked':''}><span>${t}</span></label>`).join('')}
   </div></fieldset>
   <div class="antwoord" id="antwoord" aria-live="polite"></div>
  </form>
  <details id="all-fees"><summary>All fees at a glance</summary><div class="stapel">
   <div class="tabel"><table><thead><tr><th>Plan</th><th class="n">Straightforward</th><th class="n">More going on</th></tr></thead><tbody>
-   <tr><td>Financial Life Plan, employed or retired</td><td class="n">€ 3,500<span class="ex">€ 2,893 excl. VAT</span></td><td class="n">€ 4,500<span class="ex">€ 3,719 excl. VAT</span></td></tr>
-   <tr><td>Financial Life Plan, sole trader</td><td class="n">€ 4,550<span class="ex">€ 3,760 excl. VAT</span></td><td class="n">€ 6,000<span class="ex">€ 4,959 excl. VAT</span></td></tr>
-   <tr><td>Financial Life Plan, limited company (BV)</td><td class="n">€ 5,450<span class="ex">€ 4,504 excl. VAT</span></td><td class="n">€ 7,850<span class="ex">€ 6,488 excl. VAT</span></td></tr>
-   <tr><td>Turning Point: one big decision, with the numbers worked out</td><td class="n">€ 2,250<span class="ex">€ 1,860 excl. VAT</span></td><td class="n">€ 2,950<span class="ex">€ 2,438 excl. VAT</span></td></tr>
-   <tr><td>Your estate in order (notary fees separate)</td><td class="n">€ 1,750<span class="ex">€ 1,446 excl. VAT</span></td><td class="n">€ 2,650<span class="ex">€ 2,190 excl. VAT</span></td></tr>
-   <tr><td>Giving to charity</td><td class="n">€ 1,350<span class="ex">€ 1,116 excl. VAT</span></td><td class="n">€ 1,950<span class="ex">€ 1,612 excl. VAT</span></td></tr>
-   <tr><td>Single session: 90 minutes on your own, 120 minutes together</td><td class="n">€ 450<span class="ex">€ 372 excl. btw</span></td><td class="n">€ 550 together<span class="ex">€ 455 excl. VAT</span></td></tr>
+   <tr><td>Financial Life Plan, employed or retired</td><td class="n">€3,500<span class="ex">€2,893 excl. VAT</span></td><td class="n">€4,500<span class="ex">€3,719 excl. VAT</span></td></tr>
+   <tr><td>Financial Life Plan, sole trader</td><td class="n">€4,550<span class="ex">€3,760 excl. VAT</span></td><td class="n">€6,000<span class="ex">€4,959 excl. VAT</span></td></tr>
+   <tr><td>Financial Life Plan, limited company (BV)</td><td class="n">€5,450<span class="ex">€4,504 excl. VAT</span></td><td class="n">€7,850<span class="ex">€6,488 excl. VAT</span></td></tr>
+   <tr><td>Turning Point: one big decision, with the numbers worked out</td><td class="n">€2,250<span class="ex">€1,860 excl. VAT</span></td><td class="n">€2,950<span class="ex">€2,438 excl. VAT</span></td></tr>
+   <tr><td>Your estate in order (notary fees separate)</td><td class="n">€1,750<span class="ex">€1,446 excl. VAT</span></td><td class="n">€2,650<span class="ex">€2,190 excl. VAT</span></td></tr>
+   <tr><td>Giving to charity</td><td class="n">€1,350<span class="ex">€1,116 excl. VAT</span></td><td class="n">€1,950<span class="ex">€1,612 excl. VAT</span></td></tr>
+   <tr><td>Single session: 90 minutes on your own, 120 minutes together</td><td class="n">€450<span class="ex">€372 excl. VAT</span></td><td class="n">€550 together<span class="ex">€455 excl. VAT</span></td></tr>
   </tbody></table></div>
-  <p>All fees include VAT. If you start a Financial Life Plan within three months, we deduct the cost of a single session or a Turning Point. Doesn’t your question fit any of these? See <a href="#custom">tailored work</a>.</p>
+  <p>All fees include VAT. Did you start with a single session or a Turning Point? If you begin a Financial Life Plan within three months, I take what you paid off the price. Is your question not on this list? See <a href="#custom">custom work</a>.</p>
  </div></details>
 </div></section>
 <section class="sec" id="staying-for-good"><div class="kol stapel-l">
- <div class="stapel"><p class="lab">For internationals</p><h2>Came for a few years, and stayed?</h2><p>The Staying for good review is one long conversation with you and your partner, prepared with a short questionnaire. Within a week you get a written overview: what to arrange, in which order, and with whom.</p></div>
- <div class="tabel"><table><tbody><tr><td>Staying for good review</td><td class="n">€ 1,250<span class="ex">€ 1,033 excl. VAT</span></td></tr></tbody></table></div>
+ <div class="stapel"><p class="lab">For internationals</p><h2>Came for a few years, and stayed?</h2><p>The Staying for good review is one long conversation with you and your partner. You fill in a short questionnaire first. Within a week you get a written overview: what to arrange, in which order, and with whom.</p></div>
+ <div class="tabel"><table><tbody><tr><td>Staying for good review</td><td class="n">€1,250<span class="ex">€1,033 excl. VAT</span></td></tr></tbody></table></div>
  <p><a class="pijl" href="/en/staying-for-good/">Read more about Staying for good →</a></p>
 </div></section>
 <section class="sec" id="custom"><div class="kol stapel-l">
- <div class="stapel"><p class="lab">Tailored work</p><h2>Doesn’t your question fit any of these?</h2><p>Not everything can be estimated in advance. In that case we first work out how big the job is, and then agree on a price.</p></div>
+ <div class="stapel"><p class="lab">Custom work</p><h2>Is your question not on the list?</h2><p>Some work is hard to estimate in advance. In that case we first work out how big the job is, and then agree on a price.</p></div>
  <ol class="stappen">
   <li><div><b>Introductory call.</b> Free. We look at what’s going on.</div></li>
-  <li><div><b>Proposal.</b> A fixed price, or a budget with a cap.</div></li>
-  <li><div><b>Hourly rate.</b> € 200 including VAT (€ 165 excl. VAT). I only go above the cap once you’ve agreed.</div></li>
+  <li><div><b>Proposal.</b> A fixed price, or a budget with a maximum.</div></li>
+  <li><div><b>Hourly rate.</b> €200 including VAT (€165 excl. VAT). I only go above the maximum if you agree.</div></li>
  </ol>
 </div></section>
 <section class="sec" id="after"><div class="kol stapel-l">
- <div class="stapel"><h2>After that: your own planner</h2><p>A plan is right on the day it’s finished. After that your life changes, and so do the rules. Once your first plan is ready, you can choose:</p></div>
+ <div class="stapel"><h2>After that: your own planner</h2><p>A plan is right on the day it’s finished. After that your life changes, and so do the rules. Once your first plan is ready, you can choose one of these:</p></div>
  <div class="tabel"><table><tbody>
-  <tr><td><b style="font-weight:500;color:var(--ink)">Annual review</b><br>One meeting a year, your plan updated with new numbers, and answers to your questions in between.</td><td class="n">€ 135 a month<span class="ex">€ 112 excl. VAT</span></td></tr>
-  <tr><td><b style="font-weight:500;color:var(--ink)">Personal planner</b><br>Two meetings a year, one big decision worked out, and I help you prepare for meetings with your notary, tax adviser and accountant.</td><td class="n">€ 345 a month<span class="ex">€ 285 excl. VAT</span></td></tr>
-  <tr><td><b style="font-weight:500;color:var(--ink)">Family planner</b><br>Four meetings a year, one family meeting with your children, and all your advisers on the same page. Help in an emergency for up to ten hours a year, then € 200 an hour. No more than six families at a time.</td><td class="n">€ 995 a month<span class="ex">€ 822 excl. VAT</span></td></tr>
+  <tr><td><b style="font-weight:500;color:var(--ink)">Annual review</b><br>One meeting a year, your plan updated with new numbers, and answers to your questions in between.</td><td class="n">€135 a month<span class="ex">€112 excl. VAT</span></td></tr>
+  <tr><td><b style="font-weight:500;color:var(--ink)">Personal planner</b><br>Two meetings a year, one big decision worked out, and I help you prepare for meetings with your notary, tax adviser and accountant.</td><td class="n">€345 a month<span class="ex">€285 excl. VAT</span></td></tr>
+  <tr><td><b style="font-weight:500;color:var(--ink)">Family planner</b><br>Four meetings a year, one family meeting with your children, and all your advisers working from the same plan. Help in an emergency for up to ten hours a year, then €200 an hour. No more than six families at a time.</td><td class="n">€995 a month<span class="ex">€822 excl. VAT</span></td></tr>
  </tbody></table></div>
- <p class="klein">The first year is fixed. After that you can cancel every month. You pay for ten months a year.</p>
- <details class="abon"><summary>What you get with each subscription</summary><div class="stapel"><div class="vt-wrap"><table class="vt"><thead><tr><th></th><th>Annual review</th><th>Personal planner</th><th>Family planner</th></tr></thead><tbody><tr class="g"><th colspan="4" scope="colgroup">Meetings</th></tr><tr><th scope="row">Meetings a year</th><td>1</td><td>2</td><td>4</td></tr><tr><th scope="row">Together with your partner</th><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td></tr><tr><th scope="row">Family meeting with your children</th><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td>1 a year</td></tr><tr><th scope="row">A meeting for your adult children</th><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td>1 per child a year, up to 3 children</td></tr><tr class="g"><th colspan="4" scope="colgroup">Your plan</th></tr><tr><th scope="row">Plan updated with new numbers</th><td>Every year</td><td>Every year</td><td>After every change</td></tr><tr><th scope="row">Reference file updated</th><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td></tr><tr><th scope="row">Big decisions worked out</th><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td>1 a year, up to 8 hours</td><td>Whenever they come up</td></tr><tr><th scope="row">A heads-up when new rules affect your plan</th><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td></tr><tr class="g"><th colspan="4" scope="colgroup">Getting things in order</th></tr><tr><th scope="row">Will and lasting power of attorney reviewed</th><td>Every three years</td><td>Every year</td><td>Every year</td></tr><tr><th scope="row">Charitable giving plan kept up to date</th><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td>On request</td><td><span class="v">✓<span class="verborgen"> Included</span></span></td></tr><tr><th scope="row">Your business and succession</th><td>Included</td><td>Included</td><td>Kept up to date and prepared</td></tr><tr><th scope="row">Gifts and passing on to the next generation</th><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td>Included</td><td>Worked out and kept up to date</td></tr><tr><th scope="row">Care for ageing parents</th><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td></tr><tr><th scope="row">In English, for internationals</th><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td></tr><tr class="g"><th colspan="4" scope="colgroup">Your advisers</th></tr><tr><th scope="row">Joining meetings with your notary, tax adviser or other adviser</th><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td>When needed</td><td>When needed</td></tr><tr><th scope="row">A sounding board for meetings with your advisers</th><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td></tr><tr><th scope="row">All your advisers on the same page as your plan</th><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td></tr><tr><th scope="row">Referral to a licensed adviser if you need a product</th><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td></tr><tr class="g"><th colspan="4" scope="colgroup">Getting hold of me</th></tr><tr><th scope="row">Questions in between by email, phone or app</th><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td></tr><tr><th scope="row">Help in an emergency, also when you are abroad</th><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td>Up to 4 hours a year</td><td>Up to 10 hours a year, then € 200 an hour</td></tr><tr><th scope="row">A sounding board for the executor after a death</th><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td></tr><tr><th scope="row">Reply within</th><td>A week</td><td>Three working days</td><td>One working day</td></tr><tr><th scope="row">In an emergency</th><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td>Within one working day</td><td>The same day, weekends included</td></tr></tbody></table></div><p class="klein">Need more, for example for several generations or a family business? Then we’ll put together a subscription that fits.</p></div></details>
+ <p class="klein">The first year is fixed. After that you can cancel in any month. You pay for ten months a year.</p>
+ <details class="abon"><summary>What you get with each subscription</summary><div class="stapel"><div class="vt-wrap"><table class="vt"><thead><tr><th></th><th>Annual review</th><th>Personal planner</th><th>Family planner</th></tr></thead><tbody><tr class="g"><th colspan="4" scope="colgroup">Meetings</th></tr><tr><th scope="row">Meetings a year</th><td>1</td><td>2</td><td>4</td></tr><tr><th scope="row">Together with your partner</th><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td></tr><tr><th scope="row">Family meeting with your children</th><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td>1 a year</td></tr><tr><th scope="row">A meeting for your adult children</th><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td>1 per child a year, up to 3 children</td></tr><tr class="g"><th colspan="4" scope="colgroup">Your plan</th></tr><tr><th scope="row">Plan updated with new numbers</th><td>Every year</td><td>Every year</td><td>After every change</td></tr><tr><th scope="row">Reference document updated</th><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td></tr><tr><th scope="row">Big decisions worked out</th><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td>1 a year, up to 8 hours</td><td>Whenever they come up</td></tr><tr><th scope="row">A message from me when new rules affect your plan</th><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td></tr><tr class="g"><th colspan="4" scope="colgroup">Getting things in order</th></tr><tr><th scope="row">Will and lasting power of attorney reviewed</th><td>Every three years</td><td>Every year</td><td>Every year</td></tr><tr><th scope="row">Charitable giving plan kept up to date</th><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td>On request</td><td><span class="v">✓<span class="verborgen"> Included</span></span></td></tr><tr><th scope="row">Your business and who takes it over</th><td>Included</td><td>Included</td><td>Kept up to date and prepared</td></tr><tr><th scope="row">Gifts and passing on to the next generation</th><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td>Included</td><td>Worked out and kept up to date</td></tr><tr><th scope="row">Care for ageing parents</th><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td></tr><tr><th scope="row">In English, for internationals</th><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td></tr><tr class="g"><th colspan="4" scope="colgroup">Your advisers</th></tr><tr><th scope="row">Joining meetings with your notary, tax adviser or other adviser</th><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td>When needed</td><td>When needed</td></tr><tr><th scope="row">Help preparing for meetings with your advisers</th><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td></tr><tr><th scope="row">All your advisers working from the same plan</th><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td></tr><tr><th scope="row">Referral to a licensed adviser if you need a product</th><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td></tr><tr class="g"><th colspan="4" scope="colgroup">How to reach me</th></tr><tr><th scope="row">Questions between meetings by email, phone or messaging app</th><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td></tr><tr><th scope="row">Help in an emergency, also when you are abroad</th><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td>Up to 4 hours a year</td><td>Up to 10 hours a year, then €200 an hour</td></tr><tr><th scope="row">Support for your executor after a death</th><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td><span class="v">✓<span class="verborgen"> Included</span></span></td></tr><tr><th scope="row">Reply within</th><td>A week</td><td>Three working days</td><td>One working day</td></tr><tr><th scope="row">In an emergency</th><td><span class="no">·<span class="verborgen"> Not included</span></span></td><td>Within one working day</td><td>The same day, weekends included</td></tr></tbody></table></div><p class="klein">Need more, for example for several generations or a family business? Then I’ll put together a subscription that fits.</p></div></details>
  <p><a class="pijl" href="/prijslijst-arko-hoondert.pdf" target="_blank" rel="noopener" lang="nl">Download the full price list (PDF, in Dutch) →</a></p>
 </div></section>
 <section class="sec"><div class="kol stapel">
@@ -679,10 +679,10 @@ P['en-staying']={lang:'en',t:'Staying for good',hoort:'en-life-planning',h:`
 <section class="sec"><div class="kol stapel-l">
  <div class="stapel"><p class="lab">For internationals in the Netherlands</p><h1>You came for a few years. Now you are here to stay.</h1><p class="intro">When temporary becomes permanent, your pension, your marriage, your will and your home deserve a second look.</p></div>
  <p><a class="knop" href="#begin">Book a free introductory call</a></p>
- <div class="cijfers"><span><b>€ 1,250</b>the review, one conversation</span><span><b>€ 4,500</b>the full plan, from</span><span><b>In English</b>fixed price, no commission</span></div>
+ <div class="cijfers"><span><b>€1,250</b>the review, one conversation</span><span><b>From €4,500</b>the full plan</span><span><b>In English</b>fixed price, no commission</span></div>
 </div></section>
 <section class="sec"><div class="kol stapel-l">
- <h2>The twenty-second version</h2>
+ <h2>The 20-second version</h2>
  <div class="tabel"><table class="sp-tabel"><tbody>
   ${regel('You came','For a job, a partner or an adventure. For a few years.')}
   ${regel('You stayed','Your children go to Dutch schools. You bought a bike, then a house.')}
@@ -693,23 +693,23 @@ P['en-staying']={lang:'en',t:'Staying for good',hoort:'en-life-planning',h:`
 <section class="sec rblok"><div class="breed">
  <div class="c stapel"><h2>Start with the free guide.</h2><p class="mute">Most people know after chapter 1 what they still need to arrange.</p></div>
  <ul class="rkaarten een">
-  ${kaartje('Guide','Guide · 31 pages · free','Staying for good','Nine short chapters, a decision log, a letter of wishes and a list of who to ask for what.','Get the free guide','/en/guide/')}
+  ${kaartje('Guide','Guide · 23 pages · free','Staying for good','Nine short chapters, a decision log, a letter of wishes and a list of who to ask for what.','Get the free guide','/en/guide/')}
  </ul>
 </div></section>
 <section class="sec"><div class="kol stapel-l">
  <div class="stapel"><p class="lab">What is in the plan</p><h2>Everything a life plan covers</h2><p>Every life plan I make answers four questions. They run through the guide too.</p></div>
  <ol class="stappen">
   <li><div><b>Reason. Where are you heading?</b> Your life goals first, in your own words. Then the numbers.</div></li>
-  <li><div><b>Resilience. Does it hold in all three lives?</b> A long life, a short life and a life that’s shitty, which includes illness and separation. Each one calculated, with what is still missing in your safety net.</div></li>
-  <li><div><b>Rhythm. Does it fit your month and your year?</b> A plan only works if it fits the life you already live, without willpower.</div></li>
-  <li><div><b>Room. What is enough?</b> Enough in an amount and a year. And what you no longer need to put off.</div></li>
+  <li><div><b>Resilience. Does it work in all three lives?</b> A long life, a short life and a shitty life, for example through illness or separation. I work out the numbers for each one and show what is still missing from your safety net.</div></li>
+  <li><div><b>Rhythm. Does it fit your month and your year?</b> A plan only works if it fits the life you already live, so that you don’t need willpower.</div></li>
+  <li><div><b>Room. What is enough?</b> You will know how much is enough, and from which year. And what you no longer need to put off.</div></li>
  </ol>
 </div></section>
 <section class="sec"><div class="kol stapel-l">
- <div class="stapel"><h2>Plus six deep dives for internationals</h2><p>On top of that, we go deeper into six topics that only come up when you came from somewhere else. Most of it was arranged for a stay, not for a life.</p></div>
- <div class="blok"><p>I plan from the Dutch side: Dutch rules, your Dutch pension, your life here. Where another country’s rules apply, I map what you have there and prepare your questions for an adviser who knows that country. I do not advise on foreign law or foreign tax.</p></div>
+ <div class="stapel"><h2>Plus six deep dives for internationals</h2><p>On top of that, we go deeper into six topics that only come up if you moved here from another country. Most of these things were arranged for a stay, not for a life.</p></div>
+ <div class="blok"><p>I plan from the Dutch side: Dutch rules, your Dutch pension, your life here. Where another country’s rules apply, I list what you have there and prepare your questions for an adviser who knows that country. I do not advise on foreign law or foreign tax.</p></div>
  <ol class="stappen">
-  <li><div><b>Your AOW gap and your pensions.</b> Every year you did not live here is missing from your Dutch state pension. Together with what you built up at home, that sets what you will really have. We put it all in one overview.</div></li>
+  <li><div><b>Your AOW gap and your pensions.</b> Every year you did not live here is missing from your Dutch state pension (AOW). Together with the pension you built up at home, that decides how much you will really have. We put it all in one overview.</div></li>
   <li><div><b>Your marriage and your property.</b> Where and how you married can change what is yours, what is shared, and what happens if you separate. You find out which questions to put to a notary.</div></li>
   <li><div><b>Your will and your children.</b> A will from home, a Dutch will, or both. And who looks after your children if you cannot.</div></li>
   <li><div><b>If you cannot decide for yourself.</b> A lasting power of attorney for when illness or an accident takes the decisions out of your hands.</div></li>
@@ -718,48 +718,48 @@ P['en-staying']={lang:'en',t:'Staying for good',hoort:'en-life-planning',h:`
  </ol>
 </div></section>
 <section class="sec" id="prices"><div class="kol stapel-l">
- <div class="stapel"><p class="lab">Work with me</p><h2>Two ways to start.</h2><p>Fixed prices, including VAT. Half at the start, half on delivery.</p></div>
+ <div class="stapel"><p class="lab">Work with me</p><h2>Two ways to start.</h2><p>Fixed prices, including VAT. For the plan, you pay half at the start and half when it is finished.</p></div>
  <div class="tabel"><table><tbody>
-  <tr><td><b style="font-weight:500;color:var(--ink)">Staying for good review</b><br>One long conversation with you and your partner, prepared with a short questionnaire. Within a week you get a written overview: what to arrange, in which order, and with whom.<span class="ex">Up to two hours · six topics checked · overview within a week · one round of questions by email afterwards · who to ask: notary, tax adviser or pension fund</span></td><td class="n">€ 1,250<span class="ex">€ 1,033 excl. VAT</span></td></tr>
-  <tr><td><b style="font-weight:500;color:var(--ink)">Staying for good plan</b><br>Your whole Dutch life plan. Three futures calculated: a long life, a short life and a life that’s shitty. Your choices written down and ready for the notary.<span class="ex">Income, pensions and savings here and abroad in one overview · hold check after two weeks · self-employed from € 6,000 · a BV, or savings, pensions or a home in two or more countries: custom, with a fixed ceiling</span></td><td class="n">from € 4,500<span class="ex">€ 3,719 excl. VAT</span></td></tr>
+  <tr><td><b style="font-weight:500;color:var(--ink)">Staying for good review</b><br>One long conversation with you and your partner. You fill in a short questionnaire first. Within a week you get a written overview: what to arrange, in which order, and with whom.<span class="ex">Up to two hours · six topics checked · overview within a week · one round of questions by email afterwards · who to ask: notary, tax adviser or pension fund</span></td><td class="n">€1,250<span class="ex">€1,033 excl. VAT</span></td></tr>
+  <tr><td><b style="font-weight:500;color:var(--ink)">Staying for good plan</b><br>Your whole Dutch life plan. The numbers worked out for three futures: a long life, a short life and a shitty life. Your choices written down and ready for the notary.<span class="ex">Income, pensions and savings here and abroad in one overview · follow-up meeting after two weeks · self-employed from €6,000 · a BV, or savings, pensions or a home in two or more countries: custom, with a fixed maximum</span></td><td class="n">from €4,500<span class="ex">€3,719 excl. VAT</span></td></tr>
  </tbody></table></div>
  <p><a class="knop" href="#begin">Book a free introductory call</a></p>
  <p class="klein">Already know you want a review? <a href="${SFG_REVIEW}">Book it straight away</a>, at least ten days ahead, so there is time for the <a href="/en/staying-for-good/before-your-review/">questionnaire</a>. You pay when you book.</p>
- <p>Before the review you fill in a short questionnaire about the six topics and gather a few papers: pension statements, your marriage or partnership papers, your will. That way the two hours go to choices, not to facts. The plan always includes this cross-border work, with the six deep dives. Afterwards you can keep me as your planner from € 135 a month.</p>
+ <p>Before the review you fill in a short questionnaire about the six topics and gather a few papers: pension statements, your marriage or partnership papers, your will. That way we spend the two hours on choices, not on facts. The plan always includes this cross-border work, with the six deep dives. Afterwards you can keep me as your planner from €135 a month.</p>
 </div></section>
 <section class="sec"><div class="kol stapel-l">
- <div class="stapel"><p class="lab">The Staying for good plan</p><h2>What happens, step by step.</h2><p>A few conversations, planned together. The planning and the fixed price are in the engagement letter before you decide anything.</p></div>
+ <div class="stapel"><p class="lab">The Staying for good plan</p><h2>What happens, step by step.</h2><p>A few conversations, planned together. You get the dates and the fixed price in writing, in an engagement letter, before you decide anything.</p></div>
  <ol class="stappen">
-  <li><div><b>The introduction.</b> Twenty minutes, free, by video. You tell me what is going on. You hear the fixed price for your situation, and whether a plan is worth it for you.</div></li>
-  <li><div><b>The inventory.</b> With your partner, as long as it takes. First what you want your life here to look like. Then your income, savings, pensions and home, here and abroad, and what is already arranged in each country. In between you gather your papers: pension statements, your will, your marriage or partnership papers.</div></li>
-  <li><div><b>The decision conversation.</b> I show you where you stand in each of the three lives. Together we make the choices: what is enough, what can happen now, and what you still need to arrange.</div></li>
-  <li><div><b>Your plan on paper.</b> You decide and carry it out. Where you need a notary, tax adviser or licensed adviser, you know exactly what to ask them.</div></li>
-  <li><div><b>The hold check.</b> Two weeks after delivery we meet again. We check whether your choices still hold now the dust has settled. What does not hold, we adjust.</div></li>
+  <li><div><b>The introduction.</b> Twenty minutes, free, by video call. You tell me what is going on. I tell you the fixed price for your situation, and whether a plan is worth it for you.</div></li>
+  <li><div><b>The full picture.</b> With your partner, and we take the time we need. First what you want your life here to look like. Then your income, savings, pensions and home, here and abroad, and what is already arranged in each country. In the meantime you collect your papers: pension statements, your will, your marriage or partnership papers.</div></li>
+  <li><div><b>The choices.</b> I show you where you stand in each of the three lives. Together we make the choices: what is enough, what can happen now, and what you still need to arrange.</div></li>
+  <li><div><b>Your plan on paper.</b> You decide, and you put the plan into action. Where you need a notary, tax adviser or licensed adviser, you know exactly what to ask them.</div></li>
+  <li><div><b>The follow-up meeting.</b> Two weeks after you get your plan, we meet again. You have had time to think, and we check whether your choices still feel right. If something does not work, we change it.</div></li>
  </ol>
 </div></section>
 <section class="sec"><div class="kol stapel-l">
  <h2>What you get: three documents</h2>
  <div class="tabel"><table class="sp-tabel"><tbody>
   ${regel('Your life map','One sheet. Where you stand in the three lives. Green is fine, orange needs attention, red is not arranged yet. With your next three steps.')}
-  ${regel('Your plan','One page. Your goal in one sentence, and the choices you made underneath it.')}
-  ${regel('Your reference document','Per choice the rule and the reason: your pensions, your marriage, your will, your home. For you, your family and your notary, so that later someone understands why you chose what you chose.')}
+  ${regel('Your plan','One page. Your goal in one sentence, with the choices you made below it.')}
+  ${regel('Your reference document','For each choice, the rule and the reason: your pensions, your marriage, your will, your home. For you, your family and your notary, so that they understand later why you made these choices.')}
  </tbody></table></div>
- <p class="klein">The review is the short version: one conversation of up to two hours and a written overview of what to arrange first, without the calculations in three lives and without the reference document.</p>
+ <p class="klein">The review is the short version: one conversation of up to two hours and a written overview of what to arrange first, without the numbers for the three lives and without the reference document.</p>
 </div></section>
 <section class="sec" id="begin"><div class="kol c stapel-l">
  <h2>One conversation, before you decide.</h2>
- <p>Twenty minutes, free, by video, in English.</p>
+ <p>Twenty minutes, free, by video call, in English.</p>
  <p><a class="knop" href="${BOOK}">Book a free introductory call</a></p>
  <p class="klein">Prefer to call? +31 6 51 73 97 14</p>
 </div></section>`};
 P['en-staying-review']={lang:'en',t:'Before your review',hoort:'en-life-planning',robots:'noindex, nofollow',h:`
 <section class="sec"><div class="kol stapel-l">
- <div class="stapel"><p class="lab">Staying for good · before your review</p><h1>Before your review</h1><p class="intro">Thank you for booking your review. To spend our two hours on choices rather than facts, I ask you to fill in a short questionnaire first. It takes about half an hour.</p></div>
+ <div class="stapel"><p class="lab">Staying for good · before your review</p><h1>Before your review</h1><p class="intro">Thank you for booking your review. Please fill in a short questionnaire first. It takes about half an hour. That way we can spend our two hours on choices, not on facts.</p></div>
  <p><a class="knop" href="/en/staying-for-good/before-your-review/before-your-review-arko-hoondert.pdf">Download the questionnaire (PDF)</a></p>
  <ol class="stappen">
   <li><div><b>Fill it in.</b> Type your answers on your screen in Adobe Acrobat Reader, Preview on a Mac or your browser, and save the file. Or print it. Living together? Fill it in once, together.</div></li>
   <li><div><b>Send it back.</b> Email the saved form to <a href="mailto:arko@arkohoondert.nl">arko@arkohoondert.nl</a> at least three working days before your review. That gives me time to prepare.</div></li>
-  <li><div><b>Have your papers at hand.</b> The last page lists the papers to have ready: pension statements, your marriage or partnership papers, your will. Bring them to the review or have them open on your screen. Please do not email them.</div></li>
+  <li><div><b>Have your papers ready.</b> The last page lists the papers you need: pension statements, your marriage or partnership papers, your will. Bring them to the review or have them open on your screen. Please do not email them.</div></li>
  </ol>
  <p class="klein">Reviews are booked at least ten days ahead, so there is time for this. Not sure about a question? Leave it open or write “not sure”: finding out is part of the review. Need to change the date? Email me. I use your answers only to prepare your review; see my <a href="#privacy" lang="nl">privacy statement</a>.</p>
 </div></section>`};
@@ -768,11 +768,11 @@ const FAQ_EN=[
  ['Which plan is right for me?','If you want the full picture, start with a Financial Life Plan. If one thing matters most, such as your will, a gift to charity or a big decision, one of the other options will suit you better. Not sure? We’ll work it out together in the introductory call.'],
  ['Can I bring my partner?','Yes, please do. You make many choices together, so I meet with both of you and you both receive all the documents.'],
  ['How is this different from a financial adviser or my bank?','An adviser or a bank usually helps you buy a product. I don’t sell products, I don’t act as an intermediary and I don’t take commission, not even when I refer you to someone. You are the only one who pays me, and you know what you’ll pay before we start.'],
- ['When is my situation more complicated?','When there’s a blended family, a divorce, more than one home, a holding company, savings or a pension abroad, or you care for a child or parent. In the introductory call you’ll hear which price applies, and it won’t change after that.'],
+ ['When does my situation count as more complicated?','When there’s a blended family, a divorce, more than one home, a holding company, savings or a pension abroad, or you care for a child or parent. In the introductory call you’ll hear which price applies, and it won’t change after that.'],
  ['How and when do I pay?','For a plan, you pay half when we start and half when your plan is finished. A planner subscription is paid monthly or yearly.'],
  ['Do you draw up my will?','No. The notary draws up the deed and charges for it separately. I make sure you’ve already made your choices and know exactly what to ask the notary.'],
  ['Do you give advice on insurance, mortgages or investments?','No. I don’t have a licence under the Dutch Financial Supervision Act (Wft). If a product is needed, I’ll refer you to a licensed adviser.'],
- ['Can we work in English?','Yes. Our conversations, your plan and your reference file can all be in English.'],
+ ['Can we work in English?','Yes. Our conversations, your plan and your reference document can all be in English.'],
  ['Where do you work?','In Amsterdam, in Zeeland and by video call, so anywhere in the Netherlands.'],
  ['What happens to my information?','I treat everything as confidential and only use what I need. I never process your citizen service number (BSN).']];
 
@@ -780,7 +780,7 @@ P['en-my-book']={lang:'en',t:'My book',h:`
 <section class="sec"><div class="kol c stapel-l">
  <img class="boekfoto" src="/img/boek-en.webp" alt="The book Keuzes die standhouden (Choices that last) by Arko Hoondert, with a green cover" width="936" height="1240">
  <div class="stapel"><h1>Keuzes die standhouden</h1><p class="dek">Why choices that make sense on paper often fail in real life, and the four tests every big choice has to pass. In Dutch, out in 2027.</p></div>
- <p style="text-align:left">Until then, every Saturday I send an essay in my newsletter, which has the same name. The book is not a collection of those essays. They do share the same question: what makes a choice hold?</p>
+ <p style="text-align:left">Until then, every Saturday I send an essay in my newsletter, which has the same name. The book is not a collection of those essays. They do share the same question: what makes a choice last?</p>
  <div class="stapel">${mail('m-en-boek','Join 700+ readers','en')}<p class="klein">One essay every Saturday, in Dutch for now, and you’ll be the first to hear when the book is out. You can unsubscribe at any time.</p></div>
 </div></section>`};
 
@@ -842,7 +842,7 @@ P['en-sponsorship']={lang:'en',t:'Sponsorship (not in menu yet)',h:`
 
 P['en-contact']={lang:'en',t:'Contact',h:`
 <section class="sec"><div class="kol stapel-l">
- <div class="stapel"><h1>Get in touch</h1><p class="intro">Would you like to meet? Book a time in my calendar. Twenty minutes, free, by video, in English.</p></div>
+ <div class="stapel"><h1>Get in touch</h1><p class="intro">Would you like to meet? Book a time in my calendar. Twenty minutes, free, by video call, in English.</p></div>
  <p><a class="knop" href="${BOOK}">Book a free introductory call</a></p>
  <ul class="routes">
   <li><span class="lab">Phone</span><a href="tel:+31651739714">+31 6 51 73 97 14</a></li>
