@@ -195,7 +195,8 @@ function kopHtml({ lang, titel, beschrijving, pad, og = OG.portret, alt = null, 
 <a class="sr" href="#inhoud">${lang === 'nl' ? 'Naar de inhoud' : 'Skip to content'}</a>
 `;
 }
-const BEACON = `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "ac8f6780d19e4f298a1befed05f4281c"}'></script>`;
+// Bezoekmeting van Cloudflare. ?meting=uit zet haar uit in deze browser (eigen bezoek), ?meting=aan weer aan.
+const BEACON = `<script>(function(){try{var m=new URLSearchParams(location.search).get('meting');if(m==='uit'){localStorage.setItem('meting','uit');alert('Je bezoek telt in deze browser niet meer mee.')}if(m==='aan'){localStorage.removeItem('meting');alert('Je bezoek telt in deze browser weer mee.')}if(localStorage.getItem('meting')==='uit')return}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "ac8f6780d19e4f298a1befed05f4281c"}');document.head.appendChild(s)})()</script>`;
 const staart = () => `${BEACON}\n</body>\n</html>\n`;
 
 // Romp zoals in het voorbeeld: menu, inhoud, voet. 'kaal' = alleen naam bovenaan en een korte voet.

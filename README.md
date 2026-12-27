@@ -66,6 +66,10 @@ De workflow `.github/workflows/archief.yml` haalt op zaterdag en zondag nieuwe e
 
 Sinds 27 december 2026 (wens Arko, naar Justin Welsh) zet de bouw in elk essay een aanmeldformulier rond het midden: `metFormulier` in `scripts/bouw-site.mjs` kiest de alineagrens, `tussenform` in `_bron/paginas.mjs` is de tekst. Komt het in beeld, dan dimt de rest van de pagina (`_bron/site.js`, klasse `licht`). Verder lezen of Escape zet dat uit. In de essaytekst zelf hoef je niets te zetten. Het formulier onderaan blijft.
 
+## Bezoekmeting (Cloudflare)
+
+Het meetscript staat als `BEACON` in `scripts/bouw-site.mjs`. Je eigen bezoek telt niet mee nadat je in een browser één keer `https://arkohoondert.nl/?meting=uit` hebt geopend; `?meting=aan` zet de meting weer aan. De keuze staat alleen in die browser. Safari en andere browsers op de iPhone kunnen haar wissen na zeven dagen zonder gebruik van de site; open de link dan opnieuw.
+
 ## Formulieren (Kit)
 
 Formulieren posten rechtstreeks naar `https://app.kit.com/forms/<id>/subscriptions`.
