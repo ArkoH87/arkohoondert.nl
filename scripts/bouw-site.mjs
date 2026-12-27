@@ -209,7 +209,7 @@ const INFO = {
   home: ['Arko Hoondert · Financieel levensplanner', 'Ik help mensen grote levenskeuzes te maken die standhouden, ook financieel. Financieel levensplanner in Amsterdam, Zeeland en online.'],
   over: ['Over Arko Hoondert', 'Rugbyinternational, fondsenwerver en financieel levensplanner. Het verhaal achter Keuzes die standhouden.'],
   essays: ['Essays · Arko Hoondert', 'Elke zaterdag één essay over keuzes die standhouden: over je leven, je geld en de grote beslissingen daartussen.'],
-  resources: ['Resources · Arko Hoondert', 'Gratis hulpmiddelen, de scan Weet jij wat je wil? en de online cursus Jouw Financieel Levensplan.'],
+  resources: ['Resources · Arko Hoondert', 'Gratis hulpmiddelen, de oefening Weet jij wat je wil? en de online cursus Jouw Financieel Levensplan.'],
   levensplanning: ['Levensplanning, werkwijze en prijzen · Arko Hoondert', 'Een levensplan voor de komende tien tot twintig jaar, gemaakt met jou aan tafel. Vaste prijs vooraf, geen provisie. Gratis kennismaking van twintig minuten.'],
   cursus: ['Jouw Financieel Levensplan, online cursus · Arko Hoondert', 'Maak je eigen levensplan in je eigen tempo: vijftien workshops op video en een werkboek dat meerekent. Alleen of samen.'],
   boek: ['Keuzes die standhouden, het boek · Arko Hoondert', 'Ik schrijf het boek Keuzes die standhouden in het openbaar. Elke zaterdag een essay in mijn nieuwsbrief. Het boek verschijnt in 2027.'],
@@ -445,7 +445,7 @@ function bouw() {
     .replaceAll('{{KIT_NIEUWS}}', String(KIT.nieuws)).replaceAll('{{TAG_WJ}}', String(TAG.weetJijWatJeWil));
   schrijf('/weet-jij-wat-je-wil/index.html', kopHtml({ lang: 'nl', titel: 'Weet jij wat je wil? · Arko Hoondert',
     beschrijving: 'Tien vragen die met opzet te ver gaan, drie grote vragen en één blad in je eigen woorden: waar je voor leeft, wat voorgaat en wat je belooft. Gratis, ongeveer twintig minuten.',
-    pad: '/weet-jij-wat-je-wil/', og: { src: '/img/og/weet-jij-wat-je-wil.jpg', alt: 'De scan Weet jij wat je wil? op een vel papier op een houten tafel' } })
+    pad: '/weet-jij-wat-je-wil/', og: { src: '/img/og/weet-jij-wat-je-wil.jpg', alt: 'De oefening Weet jij wat je wil? op een vel papier op een houten tafel' } })
     + S.kop('nl', 'resources') + `<main id="inhoud">${wil}</main>` + S.voet('nl') + staart());
   BRONNEN.push(['/weet-jij-wat-je-wil/', null]);
   for (const [van, naar] of DOOR) doorverwijzing(van, naar);
