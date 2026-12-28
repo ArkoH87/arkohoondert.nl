@@ -24,7 +24,7 @@ export const VRAGEN = `${vraag(1, 'keuze', 'Welke keuze speelt er nu bij jou?', 
     optie('keuze', 'kinderen', 'De kinderen helpen'),
     optie('keuze', 'geregeld', 'Goed regelen voor als mij iets overkomt'),
     optie('keuze', 'nalaten', 'Wat ik nalaat'),
-    optie('keuze', 'alles', 'Alles goed geregeld: mijn leven en mijn geld in één plan'),
+    optie('keuze', 'alles', 'Een financieel plan, voor mijn leven en mijn geld één overzicht'),
     optie('keuze', 'open', 'Iets anders, of nog niets bepaalds')])}${vraag(2, 'drempel', 'Wat maakt die keuze lastig?', [
     optie('drempel', 'richting', 'Ik weet niet goed wat ik wil'),
     optie('drempel', 'rust', 'Ik ben bang dat het tegenzit'),
