@@ -355,7 +355,7 @@ P.levensplanning={lang:'nl',t:'Levensplanning',h:`
  </div></details>
  <details id="ander-aanbod"><summary>Heb je geen heel plan nodig?</summary><div class="stapel">
   <p>Vaak is het Levensplan de basis die je nodig hebt. Wil je toch eerst één vraag of één keuze uitzoeken, dan kan dat bij uitzondering, in overleg.</p>
-  <p>Begin met een gratis kennismaking van twintig minuten. We kijken samen wat er speelt en wat je nodig hebt. Daarna krijg je een voorstel met een vaste prijs, of een budget met een plafond. Mijn uurtarief is € 200 inclusief btw (€ 165 exclusief btw).</p>
+  <p>Begin met een gratis kennismaking van twintig minuten. We kijken samen wat er speelt en wat je nodig hebt. Daarna krijg je een voorstel met een vaste prijs, of een budget met een plafond. Mijn uurtarief is €&nbsp;200 inclusief btw (€&nbsp;165 exclusief btw).</p>
   <p><a class="knop" href="${BOOK}">Plan een gratis kennismaking</a></p>
  </div></details>
  <details id="daarna"><summary>Na je plan: een vaste planner, vanaf €&nbsp;135 per maand</summary><div class="stapel">
