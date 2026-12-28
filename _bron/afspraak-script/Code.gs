@@ -7,7 +7,7 @@ const REGELS = {
   // Dag (1 = maandag ... 7 = zondag) en begintijden, zoals nu in Google Agenda.
   tijden: { 1: ['09:00', '10:00', '11:00'], 4: ['13:00', '14:00', '15:00'] },
   minuten: 20,
-  urenVooraf: 14 * 24,  // minstens twee weken van tevoren boeken (Arko, 28 dec 2026)
+  werkdagenVooraf: 6,   // zoveel volle werkdagen zitten er minstens tussen boeken en gesprek (Arko, 28 dec 2026)
   dagenVooruit: 75,
   maxPerDag: 5,         // rem op misbruik: zoveel nieuwe boekingen per kalenderdag
   // In al deze agenda's mag niets staan op dat tijdstip. In Arko's account staat hier ook zijn privéagenda;
@@ -72,12 +72,13 @@ function doPost(e) {
 
 /** Alle begintijden uit REGELS die nog vrij zijn. De tijdzone van dit script is Europe/Amsterdam (appsscript.json). */
 function vrijeTijden_(nu) {
-  const van = new Date(nu.getTime() + REGELS.urenVooraf * 3600000), lijst = [];
+  const van = naWerkdagen_(nu, REGELS.werkdagenVooraf), lijst = [];
   for (let i = 0; i <= REGELS.dagenVooruit; i++) {
     const dag = new Date(nu.getFullYear(), nu.getMonth(), nu.getDate() + i);
+    if (dag < van || feestdag_(dag)) continue;
     for (const t of REGELS.tijden[dag.getDay() || 7] || []) {
-      const [u, m] = t.split(':').map(Number), d = new Date(dag.getFullYear(), dag.getMonth(), dag.getDate(), u, m);
-      if (d >= van) lijst.push(d);
+      const [u, m] = t.split(':').map(Number);
+      lijst.push(new Date(dag.getFullYear(), dag.getMonth(), dag.getDate(), u, m));
     }
   }
   if (!lijst.length) return [];
@@ -90,6 +91,24 @@ function vrijeTijden_(nu) {
     for (const b of a.busy || []) bezet.push([new Date(b.start).getTime(), new Date(b.end).getTime()]);
   }
   return lijst.filter((d) => !bezet.some(([a, b]) => d.getTime() < b && d.getTime() + REGELS.minuten * 60000 > a));
+}
+
+/** De eerste dag waarop een gesprek kan: morgen is de eerste dag die meetelt, weekend en feestdagen tellen niet mee. */
+function naWerkdagen_(nu, aantal) {
+  const d = new Date(nu.getFullYear(), nu.getMonth(), nu.getDate() + 1);
+  for (let n = 0; n < aantal; d.setDate(d.getDate() + 1)) if (d.getDay() % 6 && !feestdag_(d)) n++;
+  return d;
+}
+
+/** De officiële feestdagen uit de Nederlandse feestdagenkalender van Google. Ze tellen niet als werkdag en niemand kan erop boeken. */
+function feestdag_(d) {
+  const j = d.getFullYear(), m = d.getMonth() + 1, dag = d.getDate();
+  const koning = new Date(j, 3, 27).getDay() ? 27 : 26;
+  if ((m === 1 && dag === 1) || (m === 4 && dag === koning) || (m === 5 && dag === 5) || (m === 12 && (dag === 25 || dag === 26))) return true;
+  // Eerste paasdag (Gauss/Butcher), daarna goede vrijdag, tweede paasdag, Hemelvaart en tweede pinksterdag.
+  const a = j % 19, b = Math.floor(j / 100), c = j % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7, q = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
+  return [-2, 1, 39, 50].some((n) => { const p = new Date(j, Math.floor(q / 31) - 1, (q % 31) + 1 + n); return p.getMonth() + 1 === m && p.getDate() === dag; });
 }
 
 function schoon_(s, max) { return String(s == null ? '' : s).replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, max); }
