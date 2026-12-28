@@ -7,10 +7,12 @@ const REGELS = {
   // Dag (1 = maandag ... 7 = zondag) en begintijden, zoals nu in Google Agenda.
   tijden: { 1: ['09:00', '10:00', '11:00'], 4: ['13:00', '14:00', '15:00'] },
   minuten: 20,
-  urenVooraf: 24,       // zo lang van tevoren moet iemand boeken
-  dagenVooruit: 60,
+  urenVooraf: 14 * 24,  // minstens twee weken van tevoren boeken (Arko, 28 dec 2026)
+  dagenVooruit: 75,
   maxPerDag: 5,         // rem op misbruik: zoveel nieuwe boekingen per kalenderdag
-  agendas: ['primary'], // hier mag niets anders staan op dat tijdstip; voeg eventueel je privéagenda toe
+  // In al deze agenda's mag niets staan op dat tijdstip. In Arko's account staat hier ook zijn privéagenda;
+  // dat adres hoort niet in deze openbare broncode.
+  agendas: ['primary'],
   melding: 'info@arkohoondert.nl',
 };
 
