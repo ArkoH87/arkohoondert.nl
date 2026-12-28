@@ -304,7 +304,7 @@ td.n,th.n{text-align:right;white-space:nowrap;padding-right:0}
 .lpster{display:inline-flex;gap:2px}
 .lpster svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
 .lpster .vol{fill:var(--ink)}
-.lpvolg{display:flex;gap:4px;margin:12px 0 0 -11px}
+.lpvolg{display:flex;flex-wrap:wrap;gap:0 4px;margin:12px 0 0 -11px}
 .lpvolg a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--ink)}
 .lpvolg a:hover{color:var(--muted)}
 .lpvolg svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
