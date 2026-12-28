@@ -268,7 +268,7 @@ P.download={lang:'nl',t:'Downloadpagina',kaal:true,hoort:'resources',h:`
 // Bewust zonder links naar gratis hulpmiddelen, essays of nieuwsbrief: wie hier is, moet een kennismaking plannen (Arko 28 dec 2026).
 // Kort en bondig (Arko 28 dec 2026).
 const WEL=['Stoppen of minder werken','Je kinderen helpen','Je huis aflossen, of toch die camper','Nalaten en je testament voorbereiden','Uit elkaar gaan'];
-const NIET=['Hypotheekadviseur','Notaris','Boekhouder','Vermogensbeheerder','Executeur'];
+const NIET=['Boekhouder','Hypotheekadviseur','Vermogensbeheerder','Notaris','Executeur'];
 // Ervaringen van klanten: [tekst, naam zoals de klant hem wil, maand en jaar]. Alleen echte, met toestemming via vertel.arkohoondert.nl.
 // Zolang de lijst leeg is, staat het blok niet op de pagina.
 const ERVARINGEN=[];
