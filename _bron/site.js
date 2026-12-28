@@ -36,7 +36,7 @@
     b.addEventListener('click', (e) => { const a = e.target.closest('a[data-b]'); if (!a) return; e.preventDefault(); blad = +a.dataset.b; teken(); l.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   }
 
-  // De uitkomst van de keuzehulp. Gebruikt door hulp() (Engels, alles tegelijk) en prijshulp() (Nederlands, vraag voor vraag).
+  // De uitkomst van de keuzehulp. Gebruikt door hulp().
   function uitkomst(q1, q2, q3, boek) {
     const en = document.documentElement.lang === 'en';
     const PR = { loon: [3500, 4500], ez: [4550, 6000], bv: [5808, 9075], keuze: [2250, 2950], nalaten: [1750, 2650], geven: [1350, 1950] };
@@ -83,34 +83,6 @@
     f.addEventListener('change', upd); upd();
   }
 
-  // Levensplanning: de prijs van het Levensplan, één vraag tegelijk. Gegeven antwoorden blijven erboven staan en kun je wijzigen.
-  function prijshulp() {
-    const vak = document.getElementById('prijshulp'); if (!vak) return;
-    const keus = document.getElementById('hkeus'), uit = document.getElementById('huitslag');
-    const pad = ['q2', 'q3'], gekozen = {};
-    const teken = (focus) => {
-      const nu = pad.find((q) => !gekozen[q]);
-      vak.querySelectorAll('.hstap').forEach((s) => { s.hidden = s.id !== 'h-' + nu; });
-      const klaar = pad.filter((q) => gekozen[q]);
-      keus.hidden = !klaar.length;
-      keus.innerHTML = klaar.map((q) => `<li><span>${vak.querySelector(`button[data-q="${q}"][value="${gekozen[q]}"]`).textContent.split(':')[0]}</span> <button type="button" data-terug="${q}" aria-label="Wijzig: ${document.getElementById('hv-' + q).textContent}">Wijzig</button></li>`).join('');
-      uit.hidden = !!nu;
-      uit.innerHTML = nu ? '' : uitkomst('heel', gekozen.q2, gekozen.q3, vak.dataset.boek);
-      if (!focus) return;
-      (nu ? document.getElementById('hv-' + nu) : uit).focus({ preventScroll: true });
-      if (vak.getBoundingClientRect().top < 0) vak.scrollIntoView({ block: 'start' });
-    };
-    vak.addEventListener('click', (e) => {
-      const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.q) gekozen[b.dataset.q] = b.value;
-      // Wijzigen: dit antwoord en alles daarna opnieuw.
-      else if (b.dataset.terug) pad.filter((q) => q >= b.dataset.terug).forEach((q) => { delete gekozen[q]; });
-      else return;
-      teken(true);
-    });
-    teken(false);
-  }
-
   // Ingrid en Paul: kies een leven en zie wat er gebeurt. Zonder JavaScript staan de drie levens onder elkaar.
   function levens() {
     const vak = document.getElementById('levens'); if (!vak) return;
@@ -140,7 +112,7 @@
     if (blok) { blok.open = true; d.scrollIntoView(); }
   }
 
-  function start() { essays(); hulp(); prijshulp(); levens(); openBlok(); window.addEventListener('hashchange', openBlok); }
+  function start() { essays(); hulp(); levens(); openBlok(); window.addEventListener('hashchange', openBlok); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 
