@@ -28,7 +28,7 @@ export const NIET_IN_OVERZICHT=['drieLevensvragen',...GEPARKEERD];
 // form: eigen Kit-formulier voor de antwoorden, zonder mail. De getallen daaronder zijn de Kit-tags per antwoord.
 // Kennismaking boeken. link = de pagina van Google Agenda; api = het adres van het script in Arko's Google-account (zie _bron/afspraak-script/LEESMIJ.md).
 // Zolang api leeg is, opent elke knop gewoon de link.
-export const BOEKEN={link:'https://calendar.app.google/uK1NGzYM1U4datPM6',api:''};
+export const BOEKEN={link:'https://calendar.app.google/uK1NGzYM1U4datPM6',api:'https://script.google.com/macros/s/AKfycbwxxda5rkr2o_bbEhMurJZpidxUTcZV2Vqvh-cWWuDbdjc6phTvF-mD18j8QPXS7Qaz2A/exec'};
 const BOOK=BOEKEN.link;
 export const WELKOM={direct:true,form:10349943,
  keuze:{stoppen:27519835,kinderen:27519836,huis:27519837,nalaten:27519838,geregeld:27891924,alles:27892012,open:27519839},

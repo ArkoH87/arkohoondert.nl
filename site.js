@@ -196,7 +196,7 @@
 // De vrije tijden komen uit Arko's agenda via een klein script in zijn Google-account (BOEKEN in _bron/paginas.mjs; broncode in _bron/afspraak-script/).
 // Er gaat pas iets naar Google als iemand op de knop klikt. Zonder JavaScript, zonder adres of bij een storing werkt de gewone link naar Google Agenda.
 (function () {
-  const API = '', LINK = 'https://calendar.app.google/uK1NGzYM1U4datPM6', MINUTEN = 20, ZONE = 'Europe/Amsterdam';
+  const API = 'https://script.google.com/macros/s/AKfycbwxxda5rkr2o_bbEhMurJZpidxUTcZV2Vqvh-cWWuDbdjc6phTvF-mD18j8QPXS7Qaz2A/exec', LINK = 'https://calendar.app.google/uK1NGzYM1U4datPM6', MINUTEN = 20, ZONE = 'Europe/Amsterdam';
   if (!API || document.documentElement.lang !== 'nl' || typeof HTMLDialogElement === 'undefined') return;
   const nl = (opties) => new Intl.DateTimeFormat('nl-NL', { timeZone: ZONE, ...opties });
   const MAAND = nl({ month: 'long', year: 'numeric' }), LANG = nl({ weekday: 'long', day: 'numeric', month: 'long' }), KLOK = nl({ hour: '2-digit', minute: '2-digit' });
