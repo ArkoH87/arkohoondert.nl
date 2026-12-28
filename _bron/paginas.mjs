@@ -346,7 +346,7 @@ P.levensplanning={lang:'nl',t:'Levensplanning',h:`
  </div>
  <div class="vragen">
  <details><summary>Alle prijzen van het Levensplan</summary><div class="stapel">
-  <div class="tabel"><table class="ptab"><thead><tr><th>Traject</th><th class="n">Overzichtelijk</th><th class="n">Er speelt meer</th></tr></thead><tbody>
+  <div class="tabel"><table class="ptab"><thead><tr><th>Je inkomen</th><th class="n">Overzichtelijk</th><th class="n">Er speelt meer</th></tr></thead><tbody>
    <tr><td>In loondienst of met pensioen</td><td class="n" data-l="Overzichtelijk">€ 3.500<span class="ex">€ 2.893 excl. btw</span></td><td class="n" data-l="Er speelt meer">€ 4.500<span class="ex">€ 3.719 excl. btw</span></td></tr>
    <tr><td>Met een eenmanszaak</td><td class="n" data-l="Overzichtelijk">€ 4.550<span class="ex">€ 3.760 excl. btw</span></td><td class="n" data-l="Er speelt meer">€ 6.000<span class="ex">€ 4.959 excl. btw</span></td></tr>
    <tr><td>Met een bv</td><td class="n" data-l="Overzichtelijk">€ 5.808<span class="ex">€ 4.800 excl. btw</span></td><td class="n" data-l="Er speelt meer">€ 9.075<span class="ex">€ 7.500 excl. btw</span></td></tr>
@@ -385,15 +385,15 @@ P.levensplanning={lang:'nl',t:'Levensplanning',h:`
 </div></section>`};
 
 const FAQ=[
- ['Wat kost een financieel planner?','Dat verschilt per planner en per vraag. Bij mij kost een Financieel Levensplan in loondienst of met pensioen € 3.500, of € 4.500 als er meer speelt. Voor ondernemers begint het bij € 4.550. Alle prijzen zijn inclusief btw en staan vooraf vast.'],
+ ['Wat kost een financieel planner?','Dat verschilt per planner en per vraag. Bij mij kost een Financieel Levensplan in loondienst of met pensioen € 3.500, of € 4.500 als er meer speelt. Met een eenmanszaak begint het bij € 4.550 en met een bv bij € 5.808. Alle prijzen zijn inclusief btw en staan vooraf vast.'],
  ['Kan ik zelf een financiële planning maken?','Ja, een heel eind. Zet op een rij wat er binnenkomt, wat eruit gaat, wat je hebt en wat je later krijgt. Op <a href="https://www.mijnpensioenoverzicht.nl/" target="_blank" rel="noopener">mijnpensioenoverzicht.nl</a> zie je je AOW en je pensioen. Lastiger is de vraag erachter: wat wil je ermee, en houdt het stand als het anders loopt? Daar helpt een gesprek.'],
  ['Is financiële levensplanning alleen voor mensen met veel geld?','Nee. Het gaat om de keuzes die voor je liggen. Voor wie weinig te kiezen of te regelen heeft, is een heel plan vaak te veel. Dat zeg ik dan ook in de kennismaking.'],
  ['Kan ik samen met mijn partner komen?','Graag zelfs. Veel keuzes maak je samen, dus voer ik de gesprekken met jullie allebei en krijgen jullie allebei alle stukken.'],
  ['Wat is het verschil met een financieel adviseur of mijn bank?','Een adviseur of bank helpt je meestal aan een product. Ik verkoop geen producten, bemiddel niet en ontvang geen provisie, ook niet als ik je doorverwijs. Jij bent de enige die mij betaalt, en wat je betaalt weet je vooraf.'],
- ['Hoe en wanneer betaal ik?','Bij een starttraject betaal je de helft bij de start en de helft als je plan af is. Een abonnement betaal je per maand of per jaar.'],
+ ['Hoe en wanneer betaal ik?','Voor een Levensplan betaal je de helft bij de start en de helft als je plan af is. Kies je daarna een vaste planner, dan betaal je per maand of per jaar.'],
  ['Stel je ook mijn testament op?','Nee. De notaris stelt de akte op en rekent daar zelf voor. Ik zorg dat je de keuzes al gemaakt hebt en precies weet wat je de notaris vraagt.'],
  ['Adviseer je over verzekeringen, hypotheken of beleggingen?','Nee. Ik heb geen vergunning op grond van de Wet op het financieel toezicht. Komt een product aan de orde, dan verwijs ik naar een adviseur met vergunning.'],
- ['Kan het in het Engels?','Ja. De gesprekken, je plan en je naslaggids kunnen allemaal in het Engels.'],
+ ['Kan het in het Engels?','Ja. De gesprekken, je plan, je to-do-lijst en je naslaggids kunnen allemaal in het Engels.'],
  ['Waar werk je?','In Amsterdam, in Zeeland en via video, dus overal in Nederland.'],
  ['Wat gebeurt er met mijn gegevens?','Ik behandel alles vertrouwelijk en verwerk niet meer dan nodig is. Een burgerservicenummer verwerk ik nooit.']];
 
