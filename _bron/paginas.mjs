@@ -360,6 +360,17 @@ ${ERVARINGEN.length?`<section class="sec lps" id="ervaringen"><div class="breed 
 </div></section>`};
 
 // Het voorbeeld van Ingrid en Paul (wens Arko 28 dec 2026: eigen pagina, zodat Levensplanning korter wordt).
+// Voor mensen die Arko via LinkedIn kent: veertig minuten kennismaken. Alleen via de link die hij deelt, dus niet in het menu, de sitemap of Google.
+P.chat={lang:'nl',t:'Kennismaken',kaal:true,robots:'noindex, follow',h:`
+<section class="sec lpboven"><div class="breed lptwee">
+ <div class="lpprofiel"><img src="/img/vierkant.webp" alt="Arko Hoondert" width="800" height="800"><div><p class="lpnaam">Arko Hoondert</p><p class="lprol">Financieel levensplanner</p></div>${volglinks}</div>
+ <div class="lprechts"><div class="lpkaart"><p class="lab">Via LinkedIn</p><h1>Laten we kennismaken.</h1>
+  <p>Op LinkedIn lees je vooral mijn verhaal. Ik ben benieuwd naar dat van jou.</p>
+  <p>Jij kiest waar het over gaat: je werk, een keuze waar je over twijfelt, of iets wat we samen kunnen doen.</p>
+  <dl class="lpprijs"><div><dt>Gesprek</dt><dd>40 minuten, gratis</dd></div><div><dt>Waar</dt><dd>Google Meet</dd></div></dl>
+  <a class="knop lpbreed" href="/contact/" data-afs="chat"><span>Kies een moment</span><span aria-hidden="true">→</span></a></div></div>
+</div></section>`};
+
 P['levensplan-voorbeeld']={lang:'nl',t:'Voorbeeld van een levensplan',hoort:'levensplanning',h:`
 <section class="sec"><div class="kol stapel-l">
  <a class="terug" href="#levensplanning">← Levensplanning</a>
