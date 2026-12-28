@@ -339,9 +339,9 @@ P.levensplanning={lang:'nl',t:'Levensplanning',h:`
 <section class="sec" id="tarieven"><div class="kol stapel-l">
  <div class="stapel"><h2>Wat kost het?</h2><p>Je betaalt een vaste prijs die je vooraf op papier krijgt. Daarin zitten alle gesprekken, het rekenwerk en je plan op papier.</p></div>
  <div class="tabel"><table class="lpprijs"><tbody>
-  <tr><td><b class="vet">Financieel Levensplan</b><br>Je leven en je geld in één plan.</td><td class="n">€ 3.500 tot € 7.850<span class="ex">€ 2.893 tot € 6.488 excl. btw</span></td></tr>
-  <tr><td><b class="vet">Kantelmoment</b><br>Eén grote keuze doorgerekend.</td><td class="n">€ 2.250 tot € 2.950<span class="ex">€ 1.860 tot € 2.438 excl. btw</span></td></tr>
-  <tr><td><b class="vet">Het gesprek</b><br>90 minuten alleen of 120 minuten samen.</td><td class="n">€ 450 of € 550<span class="ex">€ 372 of € 455 excl. btw</span></td></tr>
+  <tr><td><b class="vet">Financieel Levensplan</b><br>Past als je je leven en je geld in één plan wilt.</td><td class="n">€ 3.500 tot € 7.850<span class="ex">€ 2.893 tot € 6.488 excl. btw</span></td></tr>
+  <tr><td><b class="vet">Kantelmoment</b><br>Past als er één grote keuze voor je ligt.</td><td class="n">€ 2.250 tot € 2.950<span class="ex">€ 1.860 tot € 2.438 excl. btw</span></td></tr>
+  <tr><td><b class="vet">Het gesprek</b><br>Past als je eerst één vraag wilt uitzoeken. 90 minuten alleen, 120 minuten samen.</td><td class="n">€ 450 of € 550<span class="ex">€ 372 of € 455 excl. btw</span></td></tr>
  </tbody></table></div>
  <p class="klein">Inclusief btw. Het gesprek en een Kantelmoment trekken we af als je binnen drie maanden een Levensplan start.</p>
  <div class="kaart hulpkaart" id="prijshulp" data-boek="${BOOK}">
@@ -388,7 +388,11 @@ P.levensplanning={lang:'nl',t:'Levensplanning',h:`
 <section class="sec" id="vragen"><div class="kol vragen"><h2>Veelgestelde vragen</h2><div id="faq"></div></div></section>
 <section class="sec" id="begin"><div class="kol c stapel-l">
  <h2>Begin met twintig minuten.</h2>
- <p>Je vertelt wat er speelt, ik stel vooral vragen. Aan het eind zeg ik eerlijk of een plan je verder helpt.</p>
+ <ol class="stappen lpbegin">
+  <li><div><b>Kies een moment.</b> Je ziet meteen in mijn agenda wanneer ik kan. Het is gratis en via video.</div></li>
+  <li><div><b>Neem je vraag mee.</b> Je vertelt wat er speelt, ik stel vooral vragen.</div></li>
+  <li><div><b>Hoor of een plan je helpt.</b> Dat zeg ik eerlijk, ook als het niet zo is.</div></li>
+ </ol>
  <p><a class="knop" href="${BOOK}">Plan een gratis kennismaking</a></p>
  <p class="klein">Liever bellen? <a href="tel:+31651739714">06 51 73 97 14</a></p>
 </div></section>`};

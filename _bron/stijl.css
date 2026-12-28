@@ -282,6 +282,7 @@ td.n,th.n{text-align:right;white-space:nowrap;padding-right:0}
 /* levensplanning */
 .vet{font-weight:500;color:var(--ink)}
 @media(max-width:480px){#wie .bio{grid-template-columns:1fr;gap:16px}}
+.lpbegin{text-align:left}
 .lpstart{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
 .lpwie{display:flex;align-items:center;gap:14px}
 .lpwie img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
