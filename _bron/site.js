@@ -56,7 +56,7 @@
     } : {
       naam: { heel: 'een Financieel Levensplan', keuze: 'een Kantelmoment', nalaten: 'Nalaten geregeld', geven: 'Geven aan het goede doel' },
       wat: {
-        heel: 'Je krijgt een inventarisatie, een keuzegesprek, je drie levens doorgerekend, je plan en naslagwerk op papier en een standhoudgesprek.',
+        heel: 'Je krijgt een inventarisatie, een keuzegesprek, je drie levens doorgerekend, je plan, to-do-lijst en naslaggids op papier en een standhoudgesprek.',
         keuze: 'Eén grote keuze uitgezocht en doorgerekend in een lang, een kort en een rot leven, met je plan op papier.',
         nalaten: 'Je keuzes voor je testament en levenstestament uitgezocht, zodat je precies weet wat je de notaris vraagt. De notaris rekent apart.',
         geven: 'Je gift of nalatenschap aan een goed doel uitgezocht, met het belastingvoordeel doorgerekend. Jij kiest het doel.' },
