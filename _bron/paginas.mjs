@@ -291,49 +291,53 @@ const DRIELEVENS=[
  ['rot','Rot leven','Een van de twee wordt langdurig ziek.','Ingrid is verzekerd via haar werk. Voor Paul is niets geregeld. Valt hij uit, dan moet het geld uit de bv en hun spaargeld komen.','Ze bespreken hun vangnet met een adviseur met vergunning.']];
 
 P.levensplanning={lang:'nl',t:'Levensplanning',h:`
-<section class="sec"><div class="kol stapel-l">
- <div class="lpkop"><img src="/img/vierkant.webp" alt="Arko Hoondert" width="120" height="120"><div class="stapel"><h1>Financiële levensplanning</h1><p class="intro">Loop je rond met een grote keuze over je werk, je huis, je kinderen of wat je nalaat? Samen maken we één plan: eerst hoe je wilt leven, daarna wat dat betekent voor je geld.</p></div></div>
- <div class="kaart lpaanbod"><div><p class="lab">Kennismaking</p><p class="lpgroot">20 minuten, gratis</p><p class="klein">Via video. Je ziet meteen wanneer ik kan.</p></div><div><p class="lab">Financieel Levensplan</p><p class="lpgroot">Vanaf € 3.500</p><p class="klein">Inclusief btw (€ 2.893 exclusief). <a href="#tarieven">Alle prijzen</a></p></div><p class="lpknop"><a class="knop" href="${BOOK}">Plan een gratis kennismaking</a></p></div>
-</div></section>
-<section class="sec" id="verwachten"><div class="kol stapel">
- <h2>Wat je kunt verwachten</h2>
- <p>Neem je vraag mee. Je vertelt wat er speelt, ik stel vooral vragen.</p>
- <p><b class="vet">In de kennismaking</b> hoor je of een plan je verder helpt en wat het kost. Dat zeg ik eerlijk, ook als het niet zo is.</p>
- <p><b class="vet">Met een Financieel Levensplan</b> weet je wat je wilt, wat er kan en wat je als eerste regelt. Je krijgt je plan in het kort, een to-do-lijst en een naslaggids voor jou, je naasten, je notaris en je vermogensbeheerder.</p>
- <p><a class="pijl" href="#levensplan-voorbeeld">Bekijk het voorbeeld van Ingrid en Paul →</a></p>
-</div></section>
-<section class="sec" id="wie"><div class="kol stapel-l">
- <div class="stapel"><h2>Over mij</h2>
- <p>Ik ben Arko Hoondert, financieel levensplanner. Ik werkte jaren in de fondsenwerving, onder meer bij KWF, en zat aan veel keukentafels waar het ging over onmacht. In 2021 stopte ik met een baan waarin van buiten alles klopte.</p>
- <p>Nu help ik mensen hun eigen keuzes te maken, meestal samen met hun partner. Twee dagen per week werk ik voor Het Zeeuwse Landschap.</p></div>
- <div class="lpdoen">
-  <div><h3>Wat ik doe</h3><ul>${WEL.map(z=>`<li>${z}</li>`).join('')}</ul></div>
-  <div><h3>Wat ik niet doe</h3><ul>${NIET.map(z=>`<li>${z}</li>`).join('')}</ul></div>
+<section class="sec lpboven"><div class="breed lptwee">
+ <div class="lpprofiel"><img src="/img/vierkant.webp" alt="Arko Hoondert" width="800" height="800"><div><p class="lpnaam">Arko Hoondert</p><p class="lprol">Financieel levensplanner</p></div></div>
+ <div class="lprechts">
+  <div class="lpkaart" id="kennismaking"><p class="lab">Aan tafel of via video</p><h1>Financiële levensplanning</h1><p>Loop je rond met een grote keuze over je werk, je huis, je kinderen of wat je nalaat? Samen maken we één plan: eerst hoe je wilt leven, daarna wat dat betekent voor je geld.</p>
+   <dl class="lpprijs"><div><dt>Kennismaking</dt><dd>20 minuten, gratis</dd></div><div><dt>Financieel Levensplan</dt><dd>Vanaf € 3.500 <span>incl. btw</span></dd></div></dl>
+   <a class="knop lpbreed" href="${BOOK}"><span>Plan een gratis kennismaking</span><span aria-hidden="true">→</span></a></div>
+  <div class="stapel" id="verwachten"><h2>Wat je kunt verwachten</h2>
+   <p>Neem je vraag mee. Je vertelt wat er speelt, ik stel vooral vragen.</p>
+   <p><b class="vet">In de kennismaking</b> hoor je of een plan je verder helpt en wat het kost. Dat zeg ik eerlijk, ook als het niet zo is.</p>
+   <p><b class="vet">Met een Financieel Levensplan</b> weet je wat je wilt, wat er kan en wat je als eerste regelt. Je krijgt je plan in het kort, een to-do-lijst en een naslaggids voor jou, je naasten, je notaris en je vermogensbeheerder.</p>
+   <p><a class="pijl" href="#levensplan-voorbeeld">Bekijk het voorbeeld van Ingrid en Paul →</a></p></div>
  </div>
 </div></section>
-${ERVARINGEN.length?`<section class="sec" id="ervaringen"><div class="kol stapel-l">
+<section class="sec lps" id="wie"><div class="breed">
+ <h2>Over mij</h2>
+ <div class="lptwee">
+  <p>Ik ben Arko Hoondert, financieel levensplanner. Ik werkte jaren in de fondsenwerving, onder meer bij KWF, en zat aan veel keukentafels waar het ging over onmacht. In 2021 stopte ik met een baan waarin van buiten alles klopte.</p>
+  <p>Nu help ik mensen hun eigen keuzes te maken, meestal samen met hun partner. Twee dagen per week werk ik voor Het Zeeuwse Landschap.</p>
+  <div class="lpdoen"><h3>Wat ik doe</h3><ul>${WEL.map(z=>`<li>${z}</li>`).join('')}</ul></div>
+  <div class="lpdoen"><h3>Wat ik niet doe</h3><ul>${NIET.map(z=>`<li>${z}</li>`).join('')}</ul></div>
+ </div>
+</div></section>
+${ERVARINGEN.length?`<section class="sec lps" id="ervaringen"><div class="breed stapel-l">
  <h2>Wat mensen over mij zeggen</h2>
  ${ERVARINGEN.map(([z,n,d])=>`<figure class="sp-quote"><blockquote>${z}</blockquote><figcaption class="klein">${n}, ${d}</figcaption></figure>`).join('\n ')}
  <p class="klein">Gedeeld met toestemming.</p>
 </div></section>
-`:''}<section class="sec" id="werkwijze"><div class="kol stapel-l">
+`:''}<section class="sec lps" id="werkwijze"><div class="breed">
  <h2>Hoe het werkt</h2>
  <ol class="lpstappen">
   <li><h3>Kennismaking</h3><p>Twintig minuten via video. Je kiest zelf een moment.</p></li>
   <li><h3>Inventarisatie</h3><p>Eerst wat je wilt met je leven, daarna je geld. Bij jou thuis of via video.</p></li>
-  <li><h3>Keuzegesprek</h3><p>Elke keuze leggen we naast een lang, een kort en een rot leven.</p></li>
-  <li><h3>Je plan</h3><p>Op papier. Twee weken later kijken we samen of het standhoudt. Zo niet, dan passen we het aan.</p></li>
+  <li><h3>Keuzegesprek</h3><p>Elke keuze leggen we naast een lang, een kort en een rot leven. Hij mag je in geen van de drie breken.</p></li>
+  <li><h3>Je plan op papier</h3><p>Twee weken later kijken we samen of het standhoudt. Zo niet, dan passen we het aan.</p></li>
  </ol>
- <p>Een keuze hoeft niet in alle drie de levens te winnen. Hij mag je in geen van de drie breken.</p>
 </div></section>
-<section class="sec" id="tarieven"><div class="kol stapel-l">
- <div class="stapel"><h2>Wat het kost</h2><p>Een vaste prijs, die je vooraf op papier krijgt. Daarin zitten alle gesprekken, het rekenwerk en je plan op papier.</p></div>
- <div><p class="prijs">€ 3.500 tot € 9.075</p><p class="klein">Inclusief btw. Dat is € 2.893 tot € 7.500 exclusief btw.</p></div>
+<section class="sec lps" id="tarieven"><div class="breed stapel-l">
+ <h2>Wat het kost</h2>
+ <div class="lptwee">
+  <div class="stapel"><p class="prijs">€ 3.500 tot € 9.075</p><p class="klein">Inclusief btw. Dat is € 2.893 tot € 7.500 exclusief btw.</p><p>Een vaste prijs, die je vooraf op papier krijgt. Daarin zitten alle gesprekken, het rekenwerk en je plan op papier.</p>
+   <p><a class="pijl" href="/prijslijst-arko-hoondert.pdf" target="_blank" rel="noopener">Download alle prijzen (pdf, 3 pagina’s) →</a></p></div>
  <div class="kaart hulpkaart" id="prijshulp" data-boek="${BOOK}">
   <h3>Wat kost het voor jou?</h3>
   <ul class="hkeus" id="hkeus" hidden></ul>
   ${HULPVRAGEN.map(([q,v,o],i)=>`<div class="hstap" id="h-${q}"${i?' hidden':''}><p class="hvraag" id="hv-${q}" tabindex="-1">${v}</p><div class="w-opties" role="group" aria-labelledby="hv-${q}">${o.map(([w,z])=>`<button type="button" data-q="${q}" value="${w}">${z}</button>`).join('')}</div></div>`).join('\n  ')}
   <div id="huitslag" tabindex="-1" hidden></div>
+ </div>
  </div>
  <div class="vragen">
  <details><summary>Alle prijzen van het Levensplan</summary><div class="stapel">
@@ -361,11 +365,10 @@ ${ERVARINGEN.length?`<section class="sec" id="ervaringen"><div class="kol stapel
   <div class="vt-wrap"><table class="vt"><thead><tr><th></th><th>Jaarbegeleiding</th><th>Huisplanner</th><th>Familieplanner</th></tr></thead><tbody><tr class="g"><th colspan="4" scope="colgroup">Gesprekken</th></tr><tr><th scope="row">Gesprekken per jaar</th><td>1</td><td>2</td><td>4</td></tr><tr><th scope="row">Samen met je partner</th><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr><th scope="row">Familiegesprek met je kinderen</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td>1 per jaar</td></tr><tr><th scope="row">Gesprek voor je volwassen kinderen</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td>1 per kind per jaar, tot 3 kinderen</td></tr><tr class="g"><th colspan="4" scope="colgroup">Je plan</th></tr><tr><th scope="row">Plan opnieuw doorgerekend</th><td>Elk jaar</td><td>Elk jaar</td><td>Na elke wijziging</td></tr><tr><th scope="row">Naslaggids bijgewerkt</th><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr><th scope="row">Kantelmomenten doorgerekend</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td>1 per jaar, tot 8 uur</td><td>Zodra ze spelen</td></tr><tr><th scope="row">Seintje als nieuwe regels je plan raken</th><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr class="g"><th colspan="4" scope="colgroup">Regelen</th></tr><tr><th scope="row">Testament en levenstestament nagelopen</th><td>Om de drie jaar</td><td>Elk jaar</td><td>Elk jaar</td></tr><tr><th scope="row">Geefplan voor het goede doel bijgehouden</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td>Op verzoek</td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr><th scope="row">Bedrijf en opvolging</th><td>Meegenomen</td><td>Meegenomen</td><td>Bijgehouden en voorbereid</td></tr><tr><th scope="row">Schenken en overdragen aan de volgende generatie</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td>Meegenomen</td><td>Uitgewerkt en bijgehouden</td></tr><tr><th scope="row">Zorg voor ouders die ouder worden</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr><th scope="row">Ook in het Engels, voor internationals</th><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr class="g"><th colspan="4" scope="colgroup">Je adviseurs</th></tr><tr><th scope="row">Aanschuiven bij notaris, fiscalist of adviseur</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td>Wanneer nodig</td><td>Wanneer nodig</td></tr><tr><th scope="row">Sparringpartner bij gesprekken met je adviseurs</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr><th scope="row">Je adviseurs op één lijn met je plan</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr><th scope="row">Verwijzing naar een adviseur met vergunning als een product nodig is</th><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr class="g"><th colspan="4" scope="colgroup">Bereikbaar</th></tr><tr><th scope="row">Vragen tussendoor via mail, telefoon en app</th><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr><th scope="row">Hulp bij calamiteiten, ook als jij in het buitenland zit</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td>Tot 4 uur per jaar</td><td>Tot 10 uur per jaar, daarna € 200 per uur</td></tr><tr><th scope="row">Sparringpartner voor de executeur bij overlijden</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr><th scope="row">Antwoord binnen</th><td>Een week</td><td>Drie werkdagen</td><td>Eén werkdag</td></tr><tr><th scope="row">Bij een calamiteit</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td>Binnen één werkdag</td><td>Dezelfde dag, ook in het weekend</td></tr></tbody></table></div><p class="klein">Meer nodig, bijvoorbeeld voor meerdere generaties of een familiebedrijf? Dan maken we een abonnement op maat.</p>
  </div></details>
  </div>
- <p><a class="pijl" href="/prijslijst-arko-hoondert.pdf" target="_blank" rel="noopener">Download alle prijzen en abonnementen (pdf, 3 pagina’s) →</a></p>
 </div></section>
-<section class="sec" id="vragen"><div class="kol stapel-l"><div class="vragen"><h2>Veelgestelde vragen</h2><div id="faq"></div></div>
- <p><a class="knop" href="${BOOK}">Plan een gratis kennismaking</a></p>
- <p class="klein">Liever bellen? <a href="tel:+31651739714">06 51 73 97 14</a></p>
+<section class="sec lps" id="vragen"><div class="breed stapel-l"><div class="vragen"><h2>Veelgestelde vragen</h2><div id="faq"></div></div>
+ <div class="stapel"><p><a class="knop" href="${BOOK}">Plan een gratis kennismaking</a></p>
+ <p class="klein">Liever bellen? <a href="tel:+31651739714">06 51 73 97 14</a></p></div>
 </div></section>`};
 
 // Het voorbeeld van Ingrid en Paul (wens Arko 28 dec 2026: eigen pagina, zodat Levensplanning korter wordt).
