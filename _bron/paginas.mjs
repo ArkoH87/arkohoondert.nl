@@ -354,7 +354,7 @@ P.levensplanning={lang:'nl',t:'Levensplanning',h:`
   <p>Alle prijzen inclusief btw.</p>
  </div></details>
  <details id="ander-aanbod"><summary>Heb je geen heel plan nodig?</summary><div class="stapel">
-  <p>Vaak is het Levensplan de basis die je nodig hebt. Wil je toch eerst één vraag of één keuze uitzoeken, dan kan dat ook.</p>
+  <p>Vaak is het Levensplan de basis die je nodig hebt. Wil je toch eerst één vraag of één keuze uitzoeken, dan kan dat bij uitzondering, in overleg.</p>
   <div class="tabel"><table class="ptab"><thead><tr><th>Traject</th><th class="n">Overzichtelijk</th><th class="n">Er speelt meer</th></tr></thead><tbody>
    <tr><td>Kantelmoment: één grote keuze doorgerekend</td><td class="n" data-l="Overzichtelijk">€ 2.250<span class="ex">€ 1.860 excl. btw</span></td><td class="n" data-l="Er speelt meer">€ 2.950<span class="ex">€ 2.438 excl. btw</span></td></tr>
    <tr><td>Nalaten geregeld, notaris apart</td><td class="n" data-l="Overzichtelijk">€ 1.750<span class="ex">€ 1.446 excl. btw</span></td><td class="n" data-l="Er speelt meer">€ 2.650<span class="ex">€ 2.190 excl. btw</span></td></tr>
