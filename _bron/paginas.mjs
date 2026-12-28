@@ -292,10 +292,10 @@ P.levensplanning={lang:'nl',t:'Levensplanning',h:`
 </div></section>
 <section class="sec lps" id="wie"><div class="breed">
  <h2>Over mij</h2>
- <div class="lpdrie">
+ <div class="lpover">
   <div class="stapel"><p>Ik ben financieel levensplanner. Ik reken je plannen door en leg elke grote keuze langs drie levens: een lang, een kort en een rot leven. Over die manier van kiezen schrijf ik het boek Keuzes die standhouden, dat in 2027 verschijnt.</p><p>Ik heb een MBA en zat in het managementteam van KWF. In mijn loopbaan haalde ik ruim 250 miljoen euro op voor goede doelen. Twee dagen per week ben ik adviseur grote giften en nalatenschappen bij Het Zeeuwse Landschap.</p><p>In 2021 stopte ik zelf met een baan waarin van buiten alles klopte. Ik weet dus hoe zo’n keuze voelt.</p><p>Ik speelde rugby voor Nederland en was daarna coach. Zo zit ik ook aan tafel: ik vraag door, ik zeg eerlijk wat ik zie, en jij kiest.</p></div>
-  <div class="lpdoen"><h3>Wat ik doe</h3><p class="klein">Dingen waar ik over adviseer:</p><ul>${WEL.map(z=>`<li>${z}</li>`).join('')}</ul></div>
-  <div class="lpdoen"><h3>Wat ik niet doe</h3><p class="klein">Hiervoor ga je naar een ander:</p><ul>${NIET.map(z=>`<li>${z}</li>`).join('')}</ul></div>
+  <div class="lprij"><div class="lpdoen"><h3>Wat ik doe</h3><p class="klein">Dingen waar ik over adviseer:</p><ul>${WEL.map(z=>`<li>${z}</li>`).join('')}</ul></div>
+  <div class="lpdoen"><h3>Wat ik niet doe</h3><p class="klein">Hiervoor ga je naar een ander:</p><ul>${NIET.map(z=>`<li>${z}</li>`).join('')}</ul></div></div>
  </div>
  <p class="klein lpwft">Ik verkoop geen producten en krijg geen provisie. Ik heb geen vergunning op grond van de Wft. Heb je een product nodig, dan verwijs ik je naar een adviseur die de vergunning wel heeft.</p>
 </div></section>
