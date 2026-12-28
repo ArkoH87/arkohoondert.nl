@@ -1,4 +1,4 @@
-// arkohoondert.nl: zoeken in de essays, de keuzehulp bij de prijzen en het voorbeeld op Levensplanning.
+// arkohoondert.nl: zoeken in de essays, de keuzehulp bij de prijzen en het voorbeeld van Ingrid en Paul.
 (function () {
   const PERBLAD = 10;
 

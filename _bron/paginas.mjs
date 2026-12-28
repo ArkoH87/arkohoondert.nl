@@ -41,7 +41,7 @@ export function maak(ctx){
 const NAV={nl:[['home','Home'],['over','Over'],['essays','Essays'],['resources','Resources'],['levensplanning','Levensplanning']],
  en:[['en','Home'],['en-about','About'],['en-essays','Essays'],['en-resources','Resources'],['en-life-planning','Life planning']]};
 const BOEK={nl:['boek','Mijn boek'],en:['en-my-book','My book']};
-const PAAR={home:'en',over:'en-about',essays:'en-essays',essay:'en-essays',resources:'en-resources',download:'en-resources',levensplanning:'en-life-planning',boek:'en-my-book',contact:'en-contact',cursus:'en-resources'};
+const PAAR={home:'en',over:'en-about',essays:'en-essays',essay:'en-essays',resources:'en-resources',download:'en-resources',levensplanning:'en-life-planning','levensplan-voorbeeld':'en-life-planning',boek:'en-my-book',contact:'en-contact',cursus:'en-resources'};
 const TERUG={en:'home','en-about':'over','en-essays':'essays','en-resources':'resources','en-life-planning':'levensplanning','en-my-book':'boek','en-contact':'contact'};
 const BOOK='https://calendar.app.google/uK1NGzYM1U4datPM6';
 
@@ -263,7 +263,7 @@ P.download={lang:'nl',t:'Downloadpagina',kaal:true,hoort:'resources',h:`
  ${mail('m-dl2','Stuur mij het gratis werkblad')}
 </div></section>`};
 
-// Levensplanning: eerst de vraag van de lezer, dan de uitleg, dan de prijs. De keuzehulp en de drie levens van Ingrid en Paul staan in site.js.
+// Levensplanning: eerst de vraag van de lezer, dan de uitleg, dan de prijs. De keuzehulp staat in site.js.
 const LEVENSVRAGEN=[
  ['Wanneer kan ik stoppen of minder werken?','Dat hangt af van wat je per jaar wilt uitgeven, wat je hebt en wanneer je AOW en je pensioen beginnen. We rekenen uit vanaf welk jaar het kan. En of het standhoudt als je ziek wordt, of veel ouder dan je denkt.',
   [['/resources/wanneer-kan-ik-stoppen/','Begin met de gratis e-mailcursus'],['/essays/nog-een-jaar/','Lees het essay Nog één jaar']]],
@@ -318,17 +318,10 @@ P.levensplanning={lang:'nl',t:'Levensplanning',h:`
   <li><b>Je naslaggids.</b> Wat er geregeld is, welke keuzes je hebt en waarom je koos wat je koos. Voor jou, je naasten, je notaris en je vermogensbeheerder.</li>
  </ul>
 </div></section>
-<section class="sec" id="voorbeeld"><div class="kol stapel-l">
- <div class="stapel"><h2>Een voorbeeld: Ingrid en Paul</h2><p>Paul heeft een eigen bedrijf met een bv. Ingrid is ontwerper en werkt vier dagen in loondienst. Ze zijn getrouwd sinds 1998 en hebben een dochter van 24 die een huis zoekt. Paul wil over vijf jaar een dag minder werken. Ingrid wil hun dochter helpen, maar is bang dat ze dan zelf tekortkomen.</p>
- <p>We vragen eerst waar ze voor leven. Ieder apart, daarna leggen ze hun zinnen naast elkaar. Er blijft er één over: “Wij leven voor tijd met elkaar en een deur die openstaat.”</p>
- <p>Daarna kijken we of hun plannen standhouden, in drie levens.</p></div>
- <div class="kaart levens" id="levens">
-  <div class="lvkeuze" role="tablist" aria-label="Kies een leven">${DRIELEVENS.map(([k,n],i)=>`<button type="button" role="tab" id="lvt-${k}" aria-controls="lv-${k}" aria-selected="${!i}"${i?' tabindex="-1"':''}>${n}</button>`).join('')}</div>
-  ${DRIELEVENS.map(([k,n,w,z,d])=>`<div class="lvpaneel" role="tabpanel" id="lv-${k}" aria-labelledby="lvt-${k}"><h3>${n}: ${w[0].toLowerCase()+w.slice(1)}</h3><dl><dt>Wat we zien</dt><dd>${z}</dd><dt>Wat ze doen</dt><dd>${d}</dd></dl></div>`).join('\n  ')}
- </div>
- <div class="stapel"><p><b class="vet">En als ze uit elkaar gaan?</b> Ze trouwden voor 2018 zonder huwelijkse voorwaarden. Dan deel je in principe alles, ook de bv. Ze vinden het allebei goed, en dat hebben ze nu ook tegen elkaar gezegd.</p>
- <p><b class="vet">Hun keuzes.</b> Paul gaat over vijf jaar vier dagen werken. Hun dochter krijgt een bedrag dat binnen het plan past. Testament en vangnet regelen ze voor de zomer.</p></div>
- <p class="klein">Ingrid en Paul bestaan niet. Hun verhaal is samengesteld uit situaties die vaak voorkomen. Bedragen en regels verschillen per situatie.</p>
+<section class="sec" id="voorbeeld"><div class="kol stapel">
+ <h2>Een voorbeeld: Ingrid en Paul</h2>
+ <p>Paul heeft een bv en wil over vijf jaar een dag minder werken. Ingrid wil hun dochter helpen aan een huis, maar is bang dat ze dan zelf tekortkomen. Bekijk hoe zij kiezen, en of hun keuzes standhouden in een lang, een kort en een rot leven.</p>
+ <p><a class="pijl" href="#levensplan-voorbeeld">Bekijk het voorbeeld van Ingrid en Paul →</a></p>
 </div></section>
 <section class="sec" id="wie"><div class="kol stapel-l">
  <h2>Wie er aan tafel zit</h2>
@@ -382,6 +375,50 @@ P.levensplanning={lang:'nl',t:'Levensplanning',h:`
  </ol>
  <p><a class="knop" href="${BOOK}">Plan een gratis kennismaking</a></p>
  <p class="klein">Liever bellen? <a href="tel:+31651739714">06 51 73 97 14</a></p>
+</div></section>`};
+
+// Het voorbeeld van Ingrid en Paul (wens Arko 28 dec 2026: eigen pagina, zodat Levensplanning korter wordt).
+P['levensplan-voorbeeld']={lang:'nl',t:'Voorbeeld van een levensplan',hoort:'levensplanning',h:`
+<section class="sec"><div class="kol stapel-l">
+ <a class="terug" href="#levensplanning">← Levensplanning</a>
+ <div class="stapel"><h1>Voorbeeld van een financieel levensplan</h1><p class="intro">Zo gaat het bij Ingrid en Paul: van de vraag waarmee ze komen tot de keuzes die ze maken.</p>
+ <p class="klein">Ingrid en Paul bestaan niet. Hun verhaal is samengesteld uit situaties die vaak voorkomen. Regels en uitkomsten verschillen per situatie.</p></div>
+</div></section>
+<section class="sec" id="vraag"><div class="kol stapel">
+ <h2>Waarmee ze komen</h2>
+ <p>Paul heeft een eigen bedrijf met een bv. Ingrid is ontwerper en werkt vier dagen in loondienst. Ze zijn getrouwd sinds 1998 en hebben een dochter van 24 die een huis zoekt.</p>
+ <p>Paul wil over vijf jaar een dag minder werken. Ingrid wil hun dochter helpen, maar is bang dat ze dan zelf tekortkomen.</p>
+</div></section>
+<section class="sec" id="richting"><div class="kol stapel">
+ <h2>Eerst: waar leven ze voor?</h2>
+ <p>Ze schrijven het ieder apart op. Daarna leggen ze hun zinnen naast elkaar. Er blijft er één over: “Wij leven voor tijd met elkaar en een deur die openstaat.”</p>
+</div></section>
+<section class="sec" id="drie-levens"><div class="kol stapel-l">
+ <div class="stapel"><h2>Dan: houdt het stand?</h2><p>We leggen hun plannen naast drie levens. Kies er een.</p></div>
+ <div class="kaart levens" id="levens">
+  <div class="lvkeuze" role="tablist" aria-label="Kies een leven">${DRIELEVENS.map(([k,n],i)=>`<button type="button" role="tab" id="lvt-${k}" aria-controls="lv-${k}" aria-selected="${!i}"${i?' tabindex="-1"':''}>${n}</button>`).join('')}</div>
+  ${DRIELEVENS.map(([k,n,w,z,d])=>`<div class="lvpaneel" role="tabpanel" id="lv-${k}" aria-labelledby="lvt-${k}"><h3>${n}: ${w[0].toLowerCase()+w.slice(1)}</h3><dl><dt>Wat we zien</dt><dd>${z}</dd><dt>Wat ze doen</dt><dd>${d}</dd></dl></div>`).join('\n  ')}
+ </div>
+</div></section>
+<section class="sec" id="uit-elkaar"><div class="kol stapel">
+ <h2>En als ze uit elkaar gaan?</h2>
+ <p>Ze trouwden voor 2018 zonder huwelijkse voorwaarden. Dan deel je in principe alles, ook de bv. Ze vinden het allebei goed, en dat hebben ze nu ook tegen elkaar gezegd.</p>
+</div></section>
+<section class="sec" id="keuzes"><div class="kol stapel-l">
+ <div class="stapel"><h2>Wat ze kiezen</h2>
+ <p>Paul gaat over vijf jaar vier dagen werken. Hun dochter krijgt een bedrag dat binnen het plan past. Testament en vangnet regelen ze voor de zomer.</p></div>
+ <h3>Wat ze in handen krijgen</h3>
+ <ul class="lvragen">
+  <li><b>Hun plan in het kort.</b> De zin waar ze voor leven, hun keuzes en wat die betekenen in de drie levens.</li>
+  <li><b>Hun to-do-lijst.</b> Eerst de notaris en het vangnet van Paul. Daarna alle papieren op één plek.</li>
+  <li><b>Hun naslaggids.</b> Wat er geregeld is, ook met de bv, en waarom ze kozen wat ze kozen. Voor henzelf, hun dochter en de notaris.</li>
+ </ul>
+</div></section>
+<section class="sec" id="jouw-plan"><div class="kol stapel">
+ <h2>Hoe zou dat van jou eruitzien?</h2>
+ <p>Dat hangt af van jouw vraag. In twintig minuten hoor je of een plan je verder helpt en wat het kost. Gratis en via video.</p>
+ <p><a class="knop" href="${BOOK}">Plan een gratis kennismaking</a></p>
+ <p><a class="pijl" href="/levensplanning/#tarieven">Bekijk eerst de prijzen →</a></p>
 </div></section>`};
 
 const FAQ=[
