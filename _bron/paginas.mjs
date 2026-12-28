@@ -26,6 +26,10 @@ export const NIET_IN_OVERZICHT=['drieLevensvragen',...GEPARKEERD];
 // Welkom na aanmelden voor de nieuwsbrief (/welkom/, zie _bron/welkom.mjs en _bron/site.js).
 // direct: de site verstuurt het nieuwsbriefformulier zelf en gaat door naar /welkom/ (in Kit staat het formulier op Auto-confirm).
 // form: eigen Kit-formulier voor de antwoorden, zonder mail. De getallen daaronder zijn de Kit-tags per antwoord.
+// Kennismaking boeken. link = de pagina van Google Agenda; api = het adres van het script in Arko's Google-account (zie _bron/afspraak-script/LEESMIJ.md).
+// Zolang api leeg is, opent elke knop gewoon de link.
+export const BOEKEN={link:'https://calendar.app.google/uK1NGzYM1U4datPM6',api:''};
+const BOOK=BOEKEN.link;
 export const WELKOM={direct:true,form:10349943,
  keuze:{stoppen:27519835,kinderen:27519836,huis:27519837,nalaten:27519838,geregeld:27891924,alles:27892012,open:27519839},
  drempel:{richting:27519840,rust:27519841,ritme:27519842,ruimte:27519843},
@@ -43,7 +47,7 @@ const NAV={nl:[['home','Home'],['over','Over'],['essays','Essays'],['resources',
 const BOEK={nl:['boek','Mijn boek'],en:['en-my-book','My book']};
 const PAAR={home:'en',over:'en-about',essays:'en-essays',essay:'en-essays',resources:'en-resources',download:'en-resources',levensplanning:'en-life-planning','levensplan-voorbeeld':'en-life-planning',boek:'en-my-book',contact:'en-contact',cursus:'en-resources'};
 const TERUG={en:'home','en-about':'over','en-essays':'essays','en-resources':'resources','en-life-planning':'levensplanning','en-my-book':'boek','en-contact':'contact'};
-const BOOK='https://calendar.app.google/uK1NGzYM1U4datPM6';
+
 
 const nav=(lang,cur,zonder)=>`<nav class="nav" aria-label="Menu">${NAV[lang].map(([h,t])=>`<a href="#${h}"${h==cur?' aria-current="page"':''}>${t}</a>`).join('')}<a class="knop boekknop" href="#${BOEK[lang][0]}"${BOEK[lang][0]==cur?' aria-current="page"':''}>${BOEK[lang][1]}</a>${zonder?taal(lang,cur).replace('class="taal"','class="taal mob"'):taal(lang,cur)}</nav>`;
 const taal=(lang,cur)=>`<a class="taal" href="#${lang=='nl'?(PAAR[cur]||'en'):(TERUG[cur]||'home')}" lang="${lang=='nl'?'en':'nl'}">${lang=='nl'?'English':'Nederlands'}</a>`;

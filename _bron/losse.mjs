@@ -2,7 +2,8 @@
 // De adressen blijven gelijk, omdat ze in Kit en in de mails staan.
 import { WELKOMPAGINA } from './welkom.mjs';
 import { WACHTLIJSTPAGINA } from './wachtlijst.mjs';
-const BOOK = 'https://calendar.app.google/uK1NGzYM1U4datPM6';
+import { BOEKEN } from './paginas.mjs';
+const BOOK = BOEKEN.link;
 const wekelijks = 'Dezelfde link staat in je mail, zodat je hem later terugvindt. Heb je ook voor mijn nieuwsbrief gekozen, dan krijg je die elke zaterdag. Afmelden kan onder elke mail, met één klik.';
 const dl = (pad, titel, kop, intro, pdf, knop, vraag, ga = ['Plan een gratis kennismaking', BOOK]) => ({
   lang: 'nl', pad, titel: `${titel} · Arko Hoondert`, h: `

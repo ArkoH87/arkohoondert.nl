@@ -14,7 +14,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, rmSync
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { maak, KIT, TAG, TAG_SCAN, SCAN_OP_MAAT, WELKOM, WACHTLIJST, GEPARKEERD } from '../_bron/paginas.mjs';
+import { maak, KIT, TAG, TAG_SCAN, SCAN_OP_MAAT, WELKOM, WACHTLIJST, GEPARKEERD, BOEKEN } from '../_bron/paginas.mjs';
 // Geparkeerd hulpmiddel (zie GEPARKEERD in _bron/paginas.mjs): de pagina blijft werken, maar krijgt noindex en staat niet in de sitemap.
 const geparkeerd = (d) => GEPARKEERD.some((k) => KIT[k] && d.form === KIT[k]);
 import { DOWNLOADS } from '../_bron/downloads.mjs';
@@ -439,7 +439,8 @@ function bouw() {
   // {{WELKOM_DIRECT}} en {{KIT_NIEUWS}}: of de site het nieuwsbriefformulier zelf verstuurt en doorgaat naar /welkom/ (zie WELKOM in _bron/paginas.mjs)
   writeFileSync(join(ROOT, 'site.js'), readFileSync(join(ROOT, '_bron', 'site.js'), 'utf8')
     .replace('{{WELKOM_DIRECT}}', String(WELKOM.direct === true)).replace('{{KIT_NIEUWS}}', String(KIT.nieuws))
-    .replace('{{WACHTLIJST_DIRECT}}', String(WACHTLIJST.direct === true)).replace('{{KIT_WACHTLIJST}}', String(KIT.wachtlijst)));
+    .replace('{{WACHTLIJST_DIRECT}}', String(WACHTLIJST.direct === true)).replace('{{KIT_WACHTLIJST}}', String(KIT.wachtlijst))
+    .replace('{{BOEK_API}}', BOEKEN.api).replace('{{BOOK}}', BOEKEN.link));
   for (const k of GEBOUWD) bouwVast(k);
   edities.forEach(essayPagina);
   for (const d of DOWNLOADS) downloadPagina(d);
