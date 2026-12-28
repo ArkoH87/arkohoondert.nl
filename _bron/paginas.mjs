@@ -263,19 +263,24 @@ P.download={lang:'nl',t:'Downloadpagina',kaal:true,hoort:'resources',h:`
  ${mail('m-dl2','Stuur mij het gratis werkblad')}
 </div></section>`};
 
-// Levensplanning: eerst de vraag van de lezer, dan de uitleg, dan de prijs. De keuzehulp staat in site.js.
-const LEVENSVRAGEN=[
- ['Wanneer kan ik stoppen of minder werken?','Dat hangt af van wat je per jaar wilt uitgeven, wat je hebt en wanneer je AOW en je pensioen beginnen. We rekenen uit vanaf welk jaar het kan. En of het standhoudt als je ziek wordt, of veel ouder dan je denkt.',
-  [['/resources/wanneer-kan-ik-stoppen/','Begin met de gratis e-mailcursus'],['/essays/nog-een-jaar/','Lees het essay Nog één jaar']]],
- ['Kunnen we de kinderen helpen zonder zelf tekort te komen?','We kijken eerst wat je zelf nodig hebt, ook als je heel oud wordt of zorg nodig hebt. Wat dan overblijft, kun je missen. Daarna gaat het pas over schenken of lenen, en over wat eerlijk voelt tegenover je andere kinderen.',
-  [['/essays/bij-leven/','Lees het essay Bij leven']]],
- ['Eerst het huis aflossen, of die camper om door Europa te reizen?','Aflossen geeft lagere maandlasten, maar je geld zit daarna vast in je huis. De camper geeft je een reis die later misschien niet meer kan. We rekenen ze allebei door en kijken met welke keuze je over tien jaar nog blij bent.',
-  [['/essays/vrijheid-is-het-hoogste-dividend/','Lees het essay over geld en tijd']]],
- ['Wat laat ik na, en weet iemand waar alles ligt?','We zetten op een rij wie er nu erft, wat er in je testament staat en wat je naasten moeten weten. Daarna ga je met duidelijke keuzes naar de notaris.',
-  [['/resources/als-ik-er-niet-meer-ben/','Bekijk het gratis werkblad'],['/essays/wat-je-niet-kiest/','Lees het essay Wat je niet kiest']]],
- ['Gaan we samen verder of uit elkaar, en kan ieder dan door?','We rekenen door wat ieder overhoudt: om te wonen, om van te leven en voor later. Dan kies je met de cijfers erbij. De afspraken zelf maak je met een mediator of advocaat.',[]],
- ['Wanneer is het genoeg?','Genoeg is een besluit en geen bedrag. We zoeken uit wat het leven kost dat je wilt. Dan zie je ook wat je niet meer hoeft te verdienen, en wat je kunt weggeven.',
-  [['/essays/wanneer-is-het-genoeg/','Lees het essay'],['/weet-jij-wat-je-wil/','Doe de gratis oefening']]]];
+// Levensplanning: opbouw naar justinwelsh.me/chat (wens Arko 28 dec 2026). Wat je kunt verwachten, over mij, wat ik doe en niet doe,
+// ervaringen, hoe het werkt, wat het kost en veelgestelde vragen. De prijshulp staat in site.js.
+const WEL=[
+ ['Uitrekenen wanneer je kunt stoppen of minder werken.','/resources/wanneer-kan-ik-stoppen/','Gratis e-mailcursus'],
+ ['Nagaan of je je kinderen kunt helpen zonder zelf tekort te komen.','/essays/bij-leven/','Essay Bij leven'],
+ ['Naast elkaar zetten: eerst het huis aflossen, of die camper om door Europa te reizen.','/essays/vrijheid-is-het-hoogste-dividend/','Essay over geld en tijd'],
+ ['Op een rij zetten wat je nalaat, zodat je bij de notaris weet wat je wilt.','/resources/als-ik-er-niet-meer-ben/','Gratis werkblad'],
+ ['Doorrekenen wat ieder overhoudt als jullie uit elkaar gaan.'],
+ ['Uitzoeken wat voor jou genoeg is, en wat je kunt weggeven.','/essays/wanneer-is-het-genoeg/','Essay over genoeg']];
+const NIET=[
+ 'Adviseren over een hypotheek, verzekering of belegging. Daarvoor heb ik geen vergunning op grond van de Wft. Heb je er een nodig, dan verwijs ik je naar een adviseur die de vergunning wel heeft.',
+ 'Producten verkopen of provisie krijgen. Ook niet als ik je doorverwijs.',
+ 'Je vermogen beheren.',
+ 'Je testament opstellen. Dat doet de notaris.',
+ 'Je belastingaangifte doen. Dat doet je fiscalist of accountant.'];
+// Ervaringen van klanten: [tekst, naam zoals de klant hem wil, maand en jaar]. Alleen echte, met toestemming via vertel.arkohoondert.nl.
+// Zolang de lijst leeg is, staat het blok niet op de pagina.
+const ERVARINGEN=[];
 const HULPVRAGEN=[
  ['q2','Hoe verdien je je geld?',[['loon','In loondienst of met pensioen'],['ez','Met een eenmanszaak'],['bv','Met een bv']]],
  ['q3','Hoe ingewikkeld is het?',[['een','Overzichtelijk: één huishouden, één woning, inkomen en pensioen die je kunt overzien'],['meer','Er speelt meer: samengesteld gezin, scheiding, meer woningen, een holding, geld in het buitenland, zorg voor een kind of ouder'],['weet','Weet ik niet']]]];
@@ -286,50 +291,41 @@ const DRIELEVENS=[
 
 P.levensplanning={lang:'nl',t:'Levensplanning',h:`
 <section class="sec"><div class="kol stapel-l">
- <div class="stapel"><p class="lab">Levensplanning</p><h1>Financiële levensplanning: een plan dat standhoudt</h1><p class="intro">Financiële levensplanning begint bij hoe je wilt leven en kijkt daarna wat dat betekent voor je geld. Je werk, je huis, je kinderen en wat je nalaat komen samen in één plan. Ik maak het met jou aan tafel, meestal met stellen, thuis of via video.</p></div>
- <div class="lpstart"><a class="knop" href="${BOOK}">Plan een gratis kennismaking</a><div class="lpwie"><img src="/img/vierkant.webp" alt="Arko Hoondert" width="56" height="56"><p class="klein">Twintig minuten met mij, via video.<br>Ik verkoop geen producten en krijg geen provisie.</p></div></div>
- <nav class="lpinhoud" aria-label="Op deze pagina"><a href="#levensvragen">Jouw vraag</a><a href="#werkwijze">Zo werkt het</a><a href="#voorbeeld">Een voorbeeld</a><a href="#tarieven">Wat het kost</a><a href="#vragen">Veelgestelde vragen</a></nav>
+ <div class="lpkop"><img src="/img/vierkant.webp" alt="Arko Hoondert" width="120" height="120"><div class="stapel"><h1>Financiële levensplanning</h1><p class="intro">Loop je rond met een grote keuze over je werk, je huis, je kinderen of wat je nalaat? Samen maken we één plan: eerst hoe je wilt leven, daarna wat dat betekent voor je geld.</p></div></div>
+ <div class="kaart lpaanbod"><div><p class="lab">Kennismaking</p><p class="lpgroot">20 minuten, gratis</p><p class="klein">Via video. Je ziet meteen wanneer ik kan.</p></div><div><p class="lab">Financieel Levensplan</p><p class="lpgroot">Vanaf € 3.500</p><p class="klein">Inclusief btw (€ 2.893 exclusief). <a href="#tarieven">Alle prijzen</a></p></div><p class="lpknop"><a class="knop" href="${BOOK}">Plan een gratis kennismaking</a></p></div>
 </div></section>
-<section class="sec" id="levensvragen"><div class="kol stapel-l">
- <h2>Welke vraag ligt er bij jou?</h2>
- <div class="vragen">${LEVENSVRAGEN.map(([v,a,l],i)=>`<details${i?'':' open'}><summary>${v}</summary><div class="stapel"><p>${a}</p>${l.length?`<p class="lplinks">${l.map(([h,z])=>`<a href="${h}">${z}</a>`).join('')}</p>`:''}</div></details>`).join('')}</div>
- <p class="klein">Staat jouw vraag er niet bij? <a href="${BOOK}">Neem hem mee naar de kennismaking</a>.</p>
-</div></section>
-<section class="sec" id="wat-is-het"><div class="kol stapel-l">
- <div class="stapel"><h2>Wat is financiële levensplanning?</h2><p>Een gewone financiële planning begint bij wat je hebt. Financiële levensplanning begint een stap eerder: waarvoor wil je het? In het Engels heet dat financial life planning. De cijfers komen net zo goed op tafel, alleen niet als eerste. Het plan kijkt tien tot twintig jaar vooruit.</p></div>
- <div class="tabel"><table class="vgl"><thead><tr><td></td><th scope="col">Financiële planning</th><th scope="col">Financiële levensplanning</th></tr></thead><tbody>
-  <tr><th scope="row">Begint bij</th><td>Je cijfers</td><td>Je leven</td></tr>
-  <tr><th scope="row">De vraag</th><td>Hoeveel heb je?</td><td>Waarvoor wil je het, en is het genoeg?</td></tr>
-  <tr><th scope="row">Je krijgt</th><td>Een overzicht</td><td>Keuzes die standhouden, ook als het leven anders loopt</td></tr>
- </tbody></table></div>
-</div></section>
-<section class="sec" id="werkwijze"><div class="kol stapel-l">
- <h2>Zo werkt het</h2>
- <ol class="stappen">
-  <li><div><b>Kennismaking.</b> Twintig minuten, gratis, via video. Je hoort of een plan je verder helpt en wat het kost.</div></li>
-  <li><div><b>Inventarisatie.</b> Eerst wat je wilt met je leven, daarna je inkomen, vermogen, pensioen en wonen.</div></li>
-  <li><div><b>Keuzegesprek.</b> Elke keuze leggen we naast een lang, een kort en een rot leven. Hij hoeft niet in alle drie te winnen. Hij mag je in geen van de drie breken.</div></li>
-  <li><div><b>Je plan op papier.</b> Twee weken later volgt het standhoudgesprek. Wat niet standhoudt, passen we aan.</div></li>
- </ol>
- <h3>Wat je in handen krijgt</h3>
- <ul class="lvragen">
-  <li><b>Je plan in het kort.</b> Wat je wilt, wat je hebt besloten en wat dat betekent.</li>
-  <li><b>Je to-do-lijst.</b> Wat je nog regelt, de belangrijkste dingen eerst.</li>
-  <li><b>Je naslaggids.</b> Wat er geregeld is, welke keuzes je hebt en waarom je koos wat je koos. Voor jou, je naasten, je notaris en je vermogensbeheerder.</li>
- </ul>
-</div></section>
-<section class="sec" id="voorbeeld"><div class="kol stapel">
- <h2>Een voorbeeld: Ingrid en Paul</h2>
- <p>Paul heeft een bv en wil over vijf jaar een dag minder werken. Ingrid wil hun dochter helpen aan een huis, maar is bang dat ze dan zelf tekortkomen. Bekijk hoe zij kiezen, en of hun keuzes standhouden in een lang, een kort en een rot leven.</p>
+<section class="sec" id="verwachten"><div class="kol stapel">
+ <h2>Wat je kunt verwachten</h2>
+ <p>Neem je vraag mee. Je vertelt wat er speelt, ik stel vooral vragen.</p>
+ <p><b class="vet">In de kennismaking</b> hoor je of een plan je verder helpt en wat het kost. Dat zeg ik eerlijk, ook als het niet zo is.</p>
+ <p><b class="vet">Met een Financieel Levensplan</b> weet je wat je wilt, wat er kan en wat je als eerste regelt. Je krijgt je plan in het kort, een to-do-lijst en een naslaggids voor jou, je naasten, je notaris en je vermogensbeheerder.</p>
  <p><a class="pijl" href="#levensplan-voorbeeld">Bekijk het voorbeeld van Ingrid en Paul →</a></p>
 </div></section>
 <section class="sec" id="wie"><div class="kol stapel-l">
- <h2>Wie er aan tafel zit</h2>
- <div class="bio"><img src="/img/vierkant.webp" alt="Arko Hoondert" width="90" height="90" loading="lazy"><div class="stapel"><p>Ik ben Arko Hoondert, financieel levensplanner. Ik werkte jaren in de fondsenwerving, onder meer bij KWF, en zat aan veel keukentafels waar het ging over onmacht. In 2021 stopte ik met een baan waarin van buiten alles klopte. Nu help ik mensen hun eigen keuzes te maken, meestal samen met hun partner. Twee dagen per week werk ik voor Het Zeeuwse Landschap. <a href="#over">Lees mijn verhaal</a></p></div></div>
- <div class="stapel"><h3>Wat ik niet doe</h3><p>Ik verkoop geen producten, bemiddel niet en ontvang geen provisie, ook niet als ik je doorverwijs. Zoek je alleen een hypotheek, een belegging of iemand die je aangifte doet, dan ben je bij een ander sneller klaar. Wil je het liever zelf uitzoeken, begin dan met de <a href="#resources">gratis hulpmiddelen</a> of de <a href="#cursus">online cursus</a>.</p></div>
+ <div class="stapel"><h2>Over mij</h2>
+ <p>Ik ben Arko Hoondert, financieel levensplanner. Ik werkte jaren in de fondsenwerving, onder meer bij KWF, en zat aan veel keukentafels waar het ging over onmacht. In 2021 stopte ik met een baan waarin van buiten alles klopte.</p>
+ <p>Nu help ik mensen hun eigen keuzes te maken, meestal samen met hun partner. Twee dagen per week werk ik voor Het Zeeuwse Landschap. <a href="#over">Lees mijn verhaal</a></p></div>
+ <div class="lpdoen">
+  <div><h3>Wat ik doe</h3><ul>${WEL.map(([z,h,l])=>`<li>${z}${h?` <a href="${h}">${l}</a>`:''}</li>`).join('')}</ul></div>
+  <div><h3>Wat ik niet doe</h3><ul>${NIET.map(z=>`<li>${z}</li>`).join('')}</ul></div>
+ </div>
+</div></section>
+${ERVARINGEN.length?`<section class="sec" id="ervaringen"><div class="kol stapel-l">
+ <h2>Wat mensen over mij zeggen</h2>
+ ${ERVARINGEN.map(([z,n,d])=>`<figure class="sp-quote"><blockquote>${z}</blockquote><figcaption class="klein">${n}, ${d}</figcaption></figure>`).join('\n ')}
+ <p class="klein">Gedeeld met toestemming.</p>
+</div></section>
+`:''}<section class="sec" id="werkwijze"><div class="kol stapel-l">
+ <h2>Hoe het werkt</h2>
+ <ol class="stappen">
+  <li><div><b>Kennismaking.</b> Twintig minuten via video. Kies zelf een moment in mijn agenda.</div></li>
+  <li><div><b>Inventarisatie.</b> Eerst wat je wilt met je leven, daarna je inkomen, vermogen, pensioen en wonen. Bij jou thuis of via video.</div></li>
+  <li><div><b>Keuzegesprek.</b> Elke keuze leggen we naast een lang, een kort en een rot leven. Hij hoeft niet in alle drie te winnen. Hij mag je in geen van de drie breken.</div></li>
+  <li><div><b>Je plan op papier.</b> Twee weken later volgt het standhoudgesprek. Wat niet standhoudt, passen we aan.</div></li>
+ </ol>
 </div></section>
 <section class="sec" id="tarieven"><div class="kol stapel-l">
- <div class="stapel"><h2>Wat kost het?</h2><p>Een Financieel Levensplan brengt je leven en je geld samen in één plan. Dat is de basis. Als die er ligt, kun je ook de andere vragen goed beantwoorden: stoppen, helpen, aflossen of nalaten.</p><p>Je betaalt een vaste prijs die je vooraf op papier krijgt. Daarin zitten alle gesprekken, het rekenwerk en je plan op papier.</p></div>
+ <div class="stapel"><h2>Wat het kost</h2><p>Een vaste prijs, die je vooraf op papier krijgt. Daarin zitten alle gesprekken, het rekenwerk en je plan op papier.</p></div>
  <div><p class="prijs">€ 3.500 tot € 9.075</p><p class="klein">Inclusief btw. Dat is € 2.893 tot € 7.500 exclusief btw.</p></div>
  <div class="kaart hulpkaart" id="prijshulp" data-boek="${BOOK}">
   <h3>Wat kost het voor jou?</h3>
@@ -365,14 +361,7 @@ P.levensplanning={lang:'nl',t:'Levensplanning',h:`
  </div>
  <p><a class="pijl" href="/prijslijst-arko-hoondert.pdf" target="_blank" rel="noopener">Download alle prijzen en abonnementen (pdf, 3 pagina’s) →</a></p>
 </div></section>
-<section class="sec" id="vragen"><div class="kol vragen"><h2>Veelgestelde vragen</h2><div id="faq"></div></div></section>
-<section class="sec" id="begin"><div class="kol c stapel-l">
- <h2>Begin met twintig minuten.</h2>
- <ol class="stappen lpbegin">
-  <li><div><b>Kies een moment.</b> Je ziet meteen in mijn agenda wanneer ik kan. Het is gratis en via video.</div></li>
-  <li><div><b>Neem je vraag mee.</b> Je vertelt wat er speelt, ik stel vooral vragen.</div></li>
-  <li><div><b>Hoor of een plan je helpt.</b> Dat zeg ik eerlijk, ook als het niet zo is.</div></li>
- </ol>
+<section class="sec" id="vragen"><div class="kol stapel-l"><div class="vragen"><h2>Veelgestelde vragen</h2><div id="faq"></div></div>
  <p><a class="knop" href="${BOOK}">Plan een gratis kennismaking</a></p>
  <p class="klein">Liever bellen? <a href="tel:+31651739714">06 51 73 97 14</a></p>
 </div></section>`};
@@ -422,14 +411,13 @@ P['levensplan-voorbeeld']={lang:'nl',t:'Voorbeeld van een levensplan',hoort:'lev
 </div></section>`};
 
 const FAQ=[
+ ['Wat is financiële levensplanning?','Een gewone financiële planning begint bij wat je hebt. Financiële levensplanning begint een stap eerder: waarvoor wil je het? De cijfers komen net zo goed op tafel, alleen niet als eerste. Het plan kijkt tien tot twintig jaar vooruit.'],
  ['Wat kost een financieel planner?','Dat verschilt per planner en per vraag. Bij mij kost een Financieel Levensplan in loondienst of met pensioen € 3.500, of € 4.500 als er meer speelt. Met een eenmanszaak begint het bij € 4.550 en met een bv bij € 5.808. Alle prijzen zijn inclusief btw en staan vooraf vast.'],
  ['Kan ik zelf een financiële planning maken?','Ja, een heel eind. Zet op een rij wat er binnenkomt, wat eruit gaat, wat je hebt en wat je later krijgt. Op <a href="https://www.mijnpensioenoverzicht.nl/" target="_blank" rel="noopener">mijnpensioenoverzicht.nl</a> zie je je AOW en je pensioen. Lastiger is de vraag erachter: wat wil je ermee, en houdt het stand als het anders loopt? Daar helpt een gesprek.'],
  ['Is financiële levensplanning alleen voor mensen met veel geld?','Nee. Het gaat om de keuzes die voor je liggen. Voor wie weinig te kiezen of te regelen heeft, is een heel plan vaak te veel. Dat zeg ik dan ook in de kennismaking.'],
  ['Kan ik samen met mijn partner komen?','Graag zelfs. Veel keuzes maak je samen, dus voer ik de gesprekken met jullie allebei en krijgen jullie allebei alle stukken.'],
  ['Wat is het verschil met een financieel adviseur of mijn bank?','Een adviseur of bank helpt je meestal aan een product. Ik verkoop geen producten, bemiddel niet en ontvang geen provisie, ook niet als ik je doorverwijs. Jij bent de enige die mij betaalt, en wat je betaalt weet je vooraf.'],
  ['Hoe en wanneer betaal ik?','Voor een Levensplan betaal je de helft bij de start en de helft als je plan af is. Kies je daarna een vaste planner, dan betaal je per maand of per jaar.'],
- ['Stel je ook mijn testament op?','Nee. De notaris stelt de akte op en rekent daar zelf voor. Ik zorg dat je de keuzes al gemaakt hebt en precies weet wat je de notaris vraagt.'],
- ['Adviseer je over verzekeringen, hypotheken of beleggingen?','Nee. Ik heb geen vergunning op grond van de Wet op het financieel toezicht. Komt een product aan de orde, dan verwijs ik naar een adviseur met vergunning.'],
  ['Kan het in het Engels?','Ja. De gesprekken, je plan, je to-do-lijst en je naslaggids kunnen allemaal in het Engels.'],
  ['Waar werk je?','In Amsterdam, in Zeeland en via video, dus overal in Nederland.'],
  ['Wat gebeurt er met mijn gegevens?','Ik behandel alles vertrouwelijk en verwerk niet meer dan nodig is. Een burgerservicenummer verwerk ik nooit.']];
