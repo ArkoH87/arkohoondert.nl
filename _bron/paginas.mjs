@@ -361,7 +361,7 @@ ${ERVARINGEN.length?`<section class="sec lps" id="ervaringen"><div class="breed 
 
 // Het voorbeeld van Ingrid en Paul (wens Arko 28 dec 2026: eigen pagina, zodat Levensplanning korter wordt).
 // Voor mensen die Arko via LinkedIn kent: veertig minuten kennismaken. Alleen via de link die hij deelt, dus niet in het menu, de sitemap of Google.
-P.chat={lang:'nl',t:'Kennismaken',kaal:true,robots:'noindex, follow',h:`
+P.chat={lang:'nl',t:'Kennismaken',robots:'noindex, follow',h:`
 <section class="sec lpboven"><div class="breed lptwee">
  <div class="lpprofiel"><img src="/img/vierkant.webp" alt="Arko Hoondert" width="800" height="800"><div><p class="lpnaam">Arko Hoondert</p><p class="lprol">Financieel levensplanner</p></div>${volglinks}</div>
  <div class="lprechts"><div class="lpkaart"><p class="lab">Via LinkedIn</p><h1>Laten we kennismaken.</h1>
