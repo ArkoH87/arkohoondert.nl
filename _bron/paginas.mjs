@@ -288,7 +288,7 @@ const DRIELEVENS=[
 P.levensplanning={lang:'nl',t:'Levensplanning',h:`
 <section class="sec"><div class="kol stapel-l">
  <div class="stapel"><p class="lab">Levensplanning</p><h1>Financiële levensplanning: een plan dat standhoudt</h1><p class="intro">Financiële levensplanning begint bij hoe je wilt leven en kijkt daarna wat dat betekent voor je geld. Je werk, je huis, je kinderen en wat je nalaat komen samen in één plan. Ik maak het met jou aan tafel, meestal met stellen, thuis of via video.</p></div>
- <div class="lpstart"><a class="knop" href="${BOOK}">Plan een gratis kennismaking</a><div class="lpwie"><img src="/img/vierkant.webp" alt="Arko Hoondert" width="56" height="56"><p class="klein">Twintig minuten met mij, via video.<br>Vaste prijs vooraf. Geen producten, geen provisie.</p></div></div>
+ <div class="lpstart"><a class="knop" href="${BOOK}">Plan een gratis kennismaking</a><div class="lpwie"><img src="/img/vierkant.webp" alt="Arko Hoondert" width="56" height="56"><p class="klein">Twintig minuten met mij, via video.<br>Ik verkoop geen producten en krijg geen provisie.</p></div></div>
  <nav class="lpinhoud" aria-label="Op deze pagina"><a href="#levensvragen">Jouw vraag</a><a href="#werkwijze">Zo werkt het</a><a href="#voorbeeld">Een voorbeeld</a><a href="#tarieven">Wat het kost</a><a href="#vragen">Veelgestelde vragen</a></nav>
 </div></section>
 <section class="sec" id="levensvragen"><div class="kol stapel-l">
