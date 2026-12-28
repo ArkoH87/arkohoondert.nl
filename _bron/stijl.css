@@ -283,6 +283,9 @@ td.n,th.n{text-align:right;white-space:nowrap;padding-right:0}
 .vet{font-weight:500;color:var(--ink)}
 @media(max-width:480px){#wie .bio{grid-template-columns:1fr;gap:16px}}
 .lpbegin{text-align:left}
+.stapel>.stappen{margin-top:16px}
+/* prijstabel op de telefoon: naam boven, de twee prijzen eronder */
+@media(max-width:600px){.ptab thead{display:none}.ptab tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;padding:14px 0;border-bottom:1px solid var(--rule)}.ptab td,.ptab td.n{display:block;padding:0;border:0;text-align:left}.ptab td:first-child{grid-column:1 / -1;color:var(--ink)}.ptab td.n::before{content:attr(data-l);display:block;font:400 14px/1.5 var(--ui);color:var(--muted)}}
 .lpstart{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
 .lpwie{display:flex;align-items:center;gap:14px}
 .lpwie img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}

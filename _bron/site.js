@@ -54,15 +54,10 @@
       vast: 'Including VAT. Fixed, even if it takes more time.',
       betaal: 'Half when we start, half when your plan is finished.', loc: 'en-GB', xl: ' excl. VAT',
     } : {
-      naam: { heel: 'een Financieel Levensplan', keuze: 'een Kantelmoment', nalaten: 'Nalaten geregeld', geven: 'Geven aan het goede doel' },
-      wat: {
-        heel: 'Je krijgt een inventarisatie, een keuzegesprek, je drie levens doorgerekend, je plan, to-do-lijst en naslaggids op papier en een standhoudgesprek.',
-        keuze: 'Eén grote keuze uitgezocht en doorgerekend in een lang, een kort en een rot leven, met je plan op papier.',
-        nalaten: 'Je keuzes voor je testament en levenstestament uitgezocht, zodat je precies weet wat je de notaris vraagt. De notaris rekent apart.',
-        geven: 'Je gift of nalatenschap aan een goed doel uitgezocht, met het belastingvoordeel doorgerekend. Jij kiest het doel.' },
+      naam: { heel: 'een Financieel Levensplan' },
+      wat: { heel: 'Je krijgt een inventarisatie, een keuzegesprek, je drie levens doorgerekend, je plan, to-do-lijst en naslaggids op papier en een standhoudgesprek.' },
       knop: 'Plan een gratis kennismaking',
-      weet: '<h3>Begin met de kennismaking of met Het gesprek.</h3><p style="margin-top:8px">In twintig minuten hoor je wat past. Wil je eerst één vraag uitzoeken, dan is Het gesprek een goede start: € 450 alleen, € 550 samen, inclusief btw (€ 372 en € 455 excl. btw).</p>',
-      tot: ' tot ', past: 'Voor jou past ',
+      tot: ' tot ', past: 'Jouw prijs voor ',
       open: 'In de kennismaking hoor je welke het is, en die verandert daarna niet.',
       vast: 'Inclusief btw. Vast, ook als het meer tijd kost.',
       betaal: 'De helft bij de start, de helft als je plan af is.', loc: 'nl-NL', xl: ' excl. btw',
@@ -88,20 +83,19 @@
     f.addEventListener('change', upd); upd();
   }
 
-  // Levensplanning: één vraag tegelijk. Gegeven antwoorden blijven erboven staan en kun je wijzigen.
+  // Levensplanning: de prijs van het Levensplan, één vraag tegelijk. Gegeven antwoorden blijven erboven staan en kun je wijzigen.
   function prijshulp() {
     const vak = document.getElementById('prijshulp'); if (!vak) return;
     const keus = document.getElementById('hkeus'), uit = document.getElementById('huitslag');
-    const gekozen = {};
-    const route = () => (gekozen.q1 === 'weet' ? ['q1'] : !gekozen.q1 || gekozen.q1 === 'heel' ? ['q1', 'q2', 'q3'] : ['q1', 'q3']);
+    const pad = ['q2', 'q3'], gekozen = {};
     const teken = (focus) => {
-      const pad = route(), nu = pad.find((q) => !gekozen[q]);
+      const nu = pad.find((q) => !gekozen[q]);
       vak.querySelectorAll('.hstap').forEach((s) => { s.hidden = s.id !== 'h-' + nu; });
       const klaar = pad.filter((q) => gekozen[q]);
       keus.hidden = !klaar.length;
       keus.innerHTML = klaar.map((q) => `<li><span>${vak.querySelector(`button[data-q="${q}"][value="${gekozen[q]}"]`).textContent.split(':')[0]}</span> <button type="button" data-terug="${q}" aria-label="Wijzig: ${document.getElementById('hv-' + q).textContent}">Wijzig</button></li>`).join('');
       uit.hidden = !!nu;
-      uit.innerHTML = nu ? '' : uitkomst(gekozen.q1, gekozen.q2, gekozen.q3, vak.dataset.boek);
+      uit.innerHTML = nu ? '' : uitkomst('heel', gekozen.q2, gekozen.q3, vak.dataset.boek);
       if (!focus) return;
       (nu ? document.getElementById('hv-' + nu) : uit).focus({ preventScroll: true });
       if (vak.getBoundingClientRect().top < 0) vak.scrollIntoView({ block: 'start' });
@@ -110,7 +104,7 @@
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.q) gekozen[b.dataset.q] = b.value;
       // Wijzigen: dit antwoord en alles daarna opnieuw.
-      else if (b.dataset.terug) ['q1', 'q2', 'q3'].filter((q) => q >= b.dataset.terug).forEach((q) => { delete gekozen[q]; });
+      else if (b.dataset.terug) pad.filter((q) => q >= b.dataset.terug).forEach((q) => { delete gekozen[q]; });
       else return;
       teken(true);
     });
@@ -139,10 +133,11 @@
     kies(tabs[0]);
   }
 
-  // Een link naar een uitklapblok (zoals #maatwerk) zet het ook open.
+  // Een link naar een uitklapblok (zoals #ander-aanbod of #maatwerk) zet het ook open.
   function openBlok() {
     const d = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); }
+    const blok = d && d.closest('details');
+    if (blok) { blok.open = true; d.scrollIntoView(); }
   }
 
   function start() { essays(); hulp(); prijshulp(); levens(); openBlok(); window.addEventListener('hashchange', openBlok); }

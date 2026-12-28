@@ -277,7 +277,6 @@ const LEVENSVRAGEN=[
  ['Wanneer is het genoeg?','Genoeg is een besluit en geen bedrag. We zoeken uit wat het leven kost dat je wilt. Dan zie je ook wat je niet meer hoeft te verdienen, en wat je kunt weggeven.',
   [['/essays/wanneer-is-het-genoeg/','Lees het essay'],['/weet-jij-wat-je-wil/','Doe de gratis oefening']]]];
 const HULPVRAGEN=[
- ['q1','Waar gaat het je om?',[['heel','Het hele plaatje: mijn leven en mijn geld in één plan'],['keuze','Eén grote keuze: stoppen, verkopen, scheiden, de kinderen helpen, een tweede huis'],['nalaten','Mijn testament en levenstestament'],['geven','Geven aan een goed doel'],['weet','Ik weet het nog niet']]],
  ['q2','Hoe verdien je je geld?',[['loon','In loondienst of met pensioen'],['ez','Met een eenmanszaak'],['bv','Met een bv']]],
  ['q3','Hoe ingewikkeld is het?',[['een','Overzichtelijk: één huishouden, één woning, inkomen en pensioen die je kunt overzien'],['meer','Er speelt meer: samengesteld gezin, scheiding, meer woningen, een holding, geld in het buitenland, zorg voor een kind of ouder'],['weet','Weet ik niet']]]];
 const DRIELEVENS=[
@@ -337,13 +336,8 @@ P.levensplanning={lang:'nl',t:'Levensplanning',h:`
  <div class="stapel"><h3>Wat ik niet doe</h3><p>Ik verkoop geen producten, bemiddel niet en ontvang geen provisie, ook niet als ik je doorverwijs. Zoek je alleen een hypotheek, een belegging of iemand die je aangifte doet, dan ben je bij een ander sneller klaar. Wil je het liever zelf uitzoeken, begin dan met de <a href="#resources">gratis hulpmiddelen</a> of de <a href="#cursus">online cursus</a>.</p></div>
 </div></section>
 <section class="sec" id="tarieven"><div class="kol stapel-l">
- <div class="stapel"><h2>Wat kost het?</h2><p>Je betaalt een vaste prijs die je vooraf op papier krijgt. Daarin zitten alle gesprekken, het rekenwerk en je plan op papier.</p></div>
- <div class="tabel"><table class="lpprijs"><tbody>
-  <tr><td><b class="vet">Financieel Levensplan</b><br>Past als je je leven en je geld in één plan wilt.</td><td class="n">€ 3.500 tot € 7.850<span class="ex">€ 2.893 tot € 6.488 excl. btw</span></td></tr>
-  <tr><td><b class="vet">Kantelmoment</b><br>Past als er één grote keuze voor je ligt.</td><td class="n">€ 2.250 tot € 2.950<span class="ex">€ 1.860 tot € 2.438 excl. btw</span></td></tr>
-  <tr><td><b class="vet">Het gesprek</b><br>Past als je eerst één vraag wilt uitzoeken. 90 minuten alleen, 120 minuten samen.</td><td class="n">€ 450 of € 550<span class="ex">€ 372 of € 455 excl. btw</span></td></tr>
- </tbody></table></div>
- <p class="klein">Inclusief btw. Het gesprek en een Kantelmoment trekken we af als je binnen drie maanden een Levensplan start.</p>
+ <div class="stapel"><h2>Wat kost het?</h2><p>Een Financieel Levensplan brengt je leven en je geld samen in één plan. Je betaalt een vaste prijs die je vooraf op papier krijgt. Daarin zitten alle gesprekken, het rekenwerk en je plan op papier.</p></div>
+ <div><p class="prijs">€ 3.500 tot € 7.850</p><p class="klein">Inclusief btw. Dat is € 2.893 tot € 6.488 exclusief btw.</p></div>
  <div class="kaart hulpkaart" id="prijshulp" data-boek="${BOOK}">
   <h3>Wat kost het voor jou?</h3>
   <ul class="hkeus" id="hkeus" hidden></ul>
@@ -351,19 +345,24 @@ P.levensplanning={lang:'nl',t:'Levensplanning',h:`
   <div id="huitslag" tabindex="-1" hidden></div>
  </div>
  <div class="vragen">
- <details><summary>Alle prijzen op een rij</summary><div class="stapel">
-  <div class="tabel"><table><thead><tr><th>Traject</th><th class="n">Overzichtelijk</th><th class="n">Er speelt meer</th></tr></thead><tbody>
-   <tr><td>Financieel Levensplan, in loondienst of met pensioen</td><td class="n">€ 3.500<span class="ex">€ 2.893 excl. btw</span></td><td class="n">€ 4.500<span class="ex">€ 3.719 excl. btw</span></td></tr>
-   <tr><td>Financieel Levensplan, met een eenmanszaak</td><td class="n">€ 4.550<span class="ex">€ 3.760 excl. btw</span></td><td class="n">€ 6.000<span class="ex">€ 4.959 excl. btw</span></td></tr>
-   <tr><td>Financieel Levensplan, met een bv</td><td class="n">€ 5.450<span class="ex">€ 4.504 excl. btw</span></td><td class="n">€ 7.850<span class="ex">€ 6.488 excl. btw</span></td></tr>
-   <tr><td>Kantelmoment: één grote keuze doorgerekend</td><td class="n">€ 2.250<span class="ex">€ 1.860 excl. btw</span></td><td class="n">€ 2.950<span class="ex">€ 2.438 excl. btw</span></td></tr>
-   <tr><td>Nalaten geregeld, notaris apart</td><td class="n">€ 1.750<span class="ex">€ 1.446 excl. btw</span></td><td class="n">€ 2.650<span class="ex">€ 2.190 excl. btw</span></td></tr>
-   <tr><td>Geven aan het goede doel</td><td class="n">€ 1.350<span class="ex">€ 1.116 excl. btw</span></td><td class="n">€ 1.950<span class="ex">€ 1.612 excl. btw</span></td></tr>
-   <tr><td>Het gesprek: 90 minuten alleen, 120 minuten samen</td><td class="n">€ 450<span class="ex">€ 372 excl. btw</span></td><td class="n">€ 550 samen<span class="ex">€ 455 excl. btw</span></td></tr>
+ <details><summary>Alle prijzen van het Levensplan</summary><div class="stapel">
+  <div class="tabel"><table class="ptab"><thead><tr><th>Traject</th><th class="n">Overzichtelijk</th><th class="n">Er speelt meer</th></tr></thead><tbody>
+   <tr><td>In loondienst of met pensioen</td><td class="n" data-l="Overzichtelijk">€ 3.500<span class="ex">€ 2.893 excl. btw</span></td><td class="n" data-l="Er speelt meer">€ 4.500<span class="ex">€ 3.719 excl. btw</span></td></tr>
+   <tr><td>Met een eenmanszaak</td><td class="n" data-l="Overzichtelijk">€ 4.550<span class="ex">€ 3.760 excl. btw</span></td><td class="n" data-l="Er speelt meer">€ 6.000<span class="ex">€ 4.959 excl. btw</span></td></tr>
+   <tr><td>Met een bv</td><td class="n" data-l="Overzichtelijk">€ 5.450<span class="ex">€ 4.504 excl. btw</span></td><td class="n" data-l="Er speelt meer">€ 7.850<span class="ex">€ 6.488 excl. btw</span></td></tr>
+  </tbody></table></div>
+  <p>Alle prijzen inclusief btw.</p>
+ </div></details>
+ <details id="ander-aanbod"><summary>Heb je geen heel plan nodig?</summary><div class="stapel">
+  <p>Soms ligt er één keuze voor je, of wil je eerst één vraag uitzoeken. Dat kan ook.</p>
+  <div class="tabel"><table class="ptab"><thead><tr><th>Traject</th><th class="n">Overzichtelijk</th><th class="n">Er speelt meer</th></tr></thead><tbody>
+   <tr><td>Kantelmoment: één grote keuze doorgerekend</td><td class="n" data-l="Overzichtelijk">€ 2.250<span class="ex">€ 1.860 excl. btw</span></td><td class="n" data-l="Er speelt meer">€ 2.950<span class="ex">€ 2.438 excl. btw</span></td></tr>
+   <tr><td>Nalaten geregeld, notaris apart</td><td class="n" data-l="Overzichtelijk">€ 1.750<span class="ex">€ 1.446 excl. btw</span></td><td class="n" data-l="Er speelt meer">€ 2.650<span class="ex">€ 2.190 excl. btw</span></td></tr>
+   <tr><td>Geven aan het goede doel</td><td class="n" data-l="Overzichtelijk">€ 1.350<span class="ex">€ 1.116 excl. btw</span></td><td class="n" data-l="Er speelt meer">€ 1.950<span class="ex">€ 1.612 excl. btw</span></td></tr>
+   <tr><td>Het gesprek: 90 minuten alleen, 120 minuten samen</td><td class="n" data-l="Alleen">€ 450<span class="ex">€ 372 excl. btw</span></td><td class="n" data-l="Samen">€ 550 samen<span class="ex">€ 455 excl. btw</span></td></tr>
   </tbody></table></div>
   <p>Alle prijzen inclusief btw. Het gesprek en een Kantelmoment trekken we af als je binnen drie maanden een Levensplan start.</p>
- </div></details>
- <details id="maatwerk"><summary>Past je vraag nergens in?</summary><div class="stapel">
+  <h3 id="maatwerk">Past je vraag nergens in?</h3>
   <p>Niet alles is vooraf in te schatten. Dan zoeken we eerst uit hoe groot het is, en spreken daarna een prijs af.</p>
   <ol class="stappen">
   <li><div><b>Kennismaking.</b> Kosteloos. We kijken wat er speelt.</div></li>
