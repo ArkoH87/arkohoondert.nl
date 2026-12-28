@@ -4,8 +4,8 @@
  * Naar buiten gaan alleen vrije tijden, nooit wat er in de agenda staat.
  */
 const REGELS = {
-  // Begintijden op elke werkdag (Arko, 28 dec 2026). Wat in de agenda staat, valt vanzelf af.
-  tijden: ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00'],
+  // Begintijden op elke werkdag (Arko, 28 dec 2026). Wat in de agenda staat, valt vanzelf af. Nooit om 9 uur.
+  tijden: ['10:00', '11:00', '13:00', '14:00', '15:00'],
   minuten: 20,
   minutenChat: 40,       // via arkohoondert.nl/chat/, voor mensen van LinkedIn (Arko, 28 dec 2026)
   werkdagenVooraf: 6,   // zoveel volle werkdagen zitten er minstens tussen boeken en gesprek (Arko, 28 dec 2026)
