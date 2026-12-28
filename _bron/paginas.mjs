@@ -317,12 +317,13 @@ ${ERVARINGEN.length?`<section class="sec" id="ervaringen"><div class="kol stapel
 </div></section>
 `:''}<section class="sec" id="werkwijze"><div class="kol stapel-l">
  <h2>Hoe het werkt</h2>
- <ol class="stappen">
-  <li><div><b>Kennismaking.</b> Twintig minuten via video. Kies zelf een moment in mijn agenda.</div></li>
-  <li><div><b>Inventarisatie.</b> Eerst wat je wilt met je leven, daarna je inkomen, vermogen, pensioen en wonen. Bij jou thuis of via video.</div></li>
-  <li><div><b>Keuzegesprek.</b> Elke keuze leggen we naast een lang, een kort en een rot leven. Hij hoeft niet in alle drie te winnen. Hij mag je in geen van de drie breken.</div></li>
-  <li><div><b>Je plan op papier.</b> Twee weken later volgt het standhoudgesprek. Wat niet standhoudt, passen we aan.</div></li>
+ <ol class="lpstappen">
+  <li><h3>Kennismaking</h3><p>Twintig minuten via video. Je kiest zelf een moment.</p></li>
+  <li><h3>Inventarisatie</h3><p>Eerst wat je wilt met je leven, daarna je geld. Bij jou thuis of via video.</p></li>
+  <li><h3>Keuzegesprek</h3><p>Elke keuze leggen we naast een lang, een kort en een rot leven.</p></li>
+  <li><h3>Je plan</h3><p>Op papier. Twee weken later kijken we samen of het standhoudt. Zo niet, dan passen we het aan.</p></li>
  </ol>
+ <p>Een keuze hoeft niet in alle drie de levens te winnen. Hij mag je in geen van de drie breken.</p>
 </div></section>
 <section class="sec" id="tarieven"><div class="kol stapel-l">
  <div class="stapel"><h2>Wat het kost</h2><p>Een vaste prijs, die je vooraf op papier krijgt. Daarin zitten alle gesprekken, het rekenwerk en je plan op papier.</p></div>

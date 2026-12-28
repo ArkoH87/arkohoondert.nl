@@ -296,6 +296,14 @@ td.n,th.n{text-align:right;white-space:nowrap;padding-right:0}
 .lpdoen li{padding:12px 0;border-top:1px solid var(--rule);line-height:1.5}
 .lpdoen li a{white-space:nowrap}
 @media(max-width:600px){.lpkop,.lpaanbod,.lpdoen{grid-template-columns:minmax(0,1fr)}.lpkop img{width:96px;height:96px}}
+#vragen h2{margin-bottom:20px}
+.lpstappen{list-style:none;margin:22px 0 0;padding:0;counter-reset:s;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 22px}
+.lpstappen li{counter-increment:s;border-top:1px solid var(--rule);padding-top:14px}
+.lpstappen li::before{content:counter(s);font:400 24px/1.25 var(--ed);color:var(--muted)}
+.lpstappen h3{font-size:19px;margin:8px 0 6px}
+.lpstappen p{font-size:16px;line-height:1.5}
+@media(max-width:760px){.lpstappen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.lpstappen{grid-template-columns:minmax(0,1fr);gap:20px}.lpstappen li{display:grid;grid-template-columns:44px minmax(0,1fr)}.lpstappen li::before{grid-row:1 / 3}.lpstappen h3{margin-top:2px}}
 .lpstart{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
 .lpwie{display:flex;align-items:center;gap:14px}
 .lpwie img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
