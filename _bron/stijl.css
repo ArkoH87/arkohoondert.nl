@@ -288,6 +288,11 @@ td.n,th.n{text-align:right;white-space:nowrap;padding-right:0}
 @media(max-width:600px){.ptab thead{display:none}.ptab tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;padding:14px 0;border-bottom:1px solid var(--rule)}.ptab td,.ptab td.n{display:block;padding:0;border:0;text-align:left}.ptab td:first-child{grid-column:1 / -1;color:var(--ink)}.ptab td.n::before{content:attr(data-l);display:block;font:400 14px/1.5 var(--ui);color:var(--muted)}}
 /* opzet in twee kolommen, naar justinwelsh.me/chat */
 .lptwee{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(32px,5.5vw,64px);align-items:start}
+.lpdrie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(28px,4vw,48px);align-items:start}
+.lpdrie h3{font-size:20px}
+.lptwee .ptab th{font-size:14px;letter-spacing:0;text-transform:none;padding-top:0}
+.lpdoen .klein{margin-top:4px}
+.lpwft{margin-top:26px;max-width:68ch}
 .lpboven{padding-top:28px}
 .lpprofiel img{display:block;width:100%;height:auto;aspect-ratio:.88;object-fit:cover}
 .lpnaam{font:400 clamp(34px,4.4vw,50px)/1.1 var(--ed);letter-spacing:-.025em;color:var(--ink);margin:26px 0 8px}
@@ -310,8 +315,8 @@ td.n,th.n{text-align:right;white-space:nowrap;padding-right:0}
 .lpstappen li::before{content:"0" counter(s);font:400 14px/1.5 var(--ui);color:var(--muted)}
 .lpstappen h3{margin:4px 0 6px}
 .lpstappen p{font-size:17px;line-height:1.5}
-@media(max-width:900px){.lpstappen{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.lptwee,.lpstappen{grid-template-columns:minmax(0,1fr)}.lptwee{gap:24px}.lpstappen{gap:22px}.lpboven{padding-top:12px}.lpprofiel{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;align-items:center}.lpprofiel img{aspect-ratio:1}.knop.lpbreed{padding-inline:16px}.lpnaam{font-size:30px;margin:0 0 4px}.lprol{font-size:16px}.lps>.breed::before{margin-bottom:30px}}
+@media(max-width:900px){.lpstappen,.lpdrie{grid-template-columns:repeat(2,minmax(0,1fr))}.lpdrie>:first-child{grid-column:1 / -1}}
+@media(max-width:700px){.lptwee,.lpdrie,.lpstappen{grid-template-columns:minmax(0,1fr)}.lptwee{gap:24px}.lpstappen{gap:22px}.lpboven{padding-top:12px}.lpprofiel{display:grid;grid-template-columns:104px minmax(0,1fr);gap:18px;align-items:center}.lpprofiel img{aspect-ratio:1}.knop.lpbreed{padding-inline:16px}.lpnaam{font-size:30px;margin:0 0 4px}.lprol{font-size:16px}.lps>.breed::before{margin-bottom:30px}}
 .lpstart{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
 .lpwie{display:flex;align-items:center;gap:14px}
 .lpwie img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}

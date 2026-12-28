@@ -264,27 +264,14 @@ P.download={lang:'nl',t:'Downloadpagina',kaal:true,hoort:'resources',h:`
 </div></section>`};
 
 // Levensplanning: opbouw naar justinwelsh.me/chat (wens Arko 28 dec 2026). Wat je kunt verwachten, over mij, wat ik doe en niet doe,
-// ervaringen, hoe het werkt, wat het kost en veelgestelde vragen. De prijshulp staat in site.js.
+// ervaringen, hoe het werkt, wat het kost en veelgestelde vragen. Alle prijzen staan meteen in beeld, zonder prijshulp.
 // Bewust zonder links naar gratis hulpmiddelen, essays of nieuwsbrief: wie hier is, moet een kennismaking plannen (Arko 28 dec 2026).
-const WEL=[
- 'Uitrekenen wanneer je kunt stoppen of minder werken.',
- 'Nagaan of je je kinderen kunt helpen zonder zelf tekort te komen.',
- 'Naast elkaar zetten: eerst het huis aflossen, of die camper om door Europa te reizen.',
- 'Op een rij zetten wat je nalaat, zodat je bij de notaris weet wat je wilt.',
- 'Doorrekenen wat ieder overhoudt als jullie uit elkaar gaan.',
- 'Uitzoeken wat voor jou genoeg is, en wat je kunt weggeven.'];
-const NIET=[
- 'Adviseren over een hypotheek, verzekering of belegging. Daarvoor heb ik geen vergunning op grond van de Wft. Heb je er een nodig, dan verwijs ik je naar een adviseur die de vergunning wel heeft.',
- 'Producten verkopen of provisie krijgen. Ook niet als ik je doorverwijs.',
- 'Je vermogen beheren.',
- 'Je testament opstellen. Dat doet de notaris.',
- 'Je belastingaangifte doen. Dat doet je fiscalist of accountant.'];
+// Kort en bondig (Arko 28 dec 2026).
+const WEL=['Stoppen of minder werken','Je kinderen helpen','Je huis aflossen, of toch die camper','Nalaten en je testament voorbereiden','Uit elkaar gaan','Weten wanneer het genoeg is'];
+const NIET=['Advies over een hypotheek, verzekering of belegging','Het beheer van je vermogen','Je testament','Je belastingaangifte'];
 // Ervaringen van klanten: [tekst, naam zoals de klant hem wil, maand en jaar]. Alleen echte, met toestemming via vertel.arkohoondert.nl.
 // Zolang de lijst leeg is, staat het blok niet op de pagina.
 const ERVARINGEN=[];
-const HULPVRAGEN=[
- ['q2','Hoe verdien je je geld?',[['loon','In loondienst of met pensioen'],['ez','Met een eenmanszaak'],['bv','Met een bv']]],
- ['q3','Hoe ingewikkeld is het?',[['een','Overzichtelijk: één huishouden, één woning, inkomen en pensioen die je kunt overzien'],['meer','Er speelt meer: samengesteld gezin, scheiding, meer woningen, een holding, geld in het buitenland, zorg voor een kind of ouder'],['weet','Weet ik niet']]]];
 const DRIELEVENS=[
  ['lang','Lang leven','Ze worden ouder dan gedacht.','Paul bouwt als dga zelf zijn pensioen op. Met een dag minder werk komen ze rond, als er genoeg in de bv blijft en hun uitgaven niet meegroeien.','Paul kiest zijn vrije dag. Ze spreken af welk geld in de bv voor later is.'],
  ['kort','Kort leven','Een van de twee overlijdt.','Hun testament is van voor de geboorte van hun dochter. Niemand weet waar de papieren liggen, of wat er met de bv moet gebeuren.','Ze gaan naar de notaris en leggen alles op één plek.'],
@@ -294,24 +281,23 @@ P.levensplanning={lang:'nl',t:'Levensplanning',h:`
 <section class="sec lpboven"><div class="breed lptwee">
  <div class="lpprofiel"><img src="/img/vierkant.webp" alt="Arko Hoondert" width="800" height="800"><div><p class="lpnaam">Arko Hoondert</p><p class="lprol">Financieel levensplanner</p></div></div>
  <div class="lprechts">
-  <div class="lpkaart" id="kennismaking"><p class="lab">Aan tafel of via video</p><h1>Financiële levensplanning</h1><p>Loop je rond met een grote keuze over je werk, je huis, je kinderen of wat je nalaat? Samen maken we één plan: eerst hoe je wilt leven, daarna wat dat betekent voor je geld.</p>
+  <div class="lpkaart" id="kennismaking"><p class="lab">Aan tafel of via video</p><h1>Financiële levensplanning</h1><p>Loop je rond met een grote keuze over je werk, je huis, je kinderen of wat je nalaat? Samen maken we één plan. Eerst hoe je wilt leven, dan je geld.</p>
    <dl class="lpprijs"><div><dt>Kennismaking</dt><dd>20 minuten, gratis</dd></div><div><dt>Financieel Levensplan</dt><dd>Vanaf € 3.500 <span>incl. btw</span></dd></div></dl>
    <a class="knop lpbreed" href="${BOOK}"><span>Plan een gratis kennismaking</span><span aria-hidden="true">→</span></a></div>
   <div class="stapel" id="verwachten"><h2>Wat je kunt verwachten</h2>
-   <p>Neem je vraag mee. Je vertelt wat er speelt, ik stel vooral vragen.</p>
-   <p><b class="vet">In de kennismaking</b> hoor je of een plan je verder helpt en wat het kost. Dat zeg ik eerlijk, ook als het niet zo is.</p>
-   <p><b class="vet">Met een Financieel Levensplan</b> weet je wat je wilt, wat er kan en wat je als eerste regelt. Je krijgt je plan in het kort, een to-do-lijst en een naslaggids voor jou, je naasten, je notaris en je vermogensbeheerder.</p>
+   <p><b class="vet">Na de kennismaking</b> weet je of een plan je helpt en wat het kost. Je vertelt wat er speelt, ik stel vooral vragen.</p>
+   <p><b class="vet">Na je Financieel Levensplan</b> weet je wat je wilt, wat er kan en wat je als eerste regelt. Je krijgt een plan in het kort, een to-do-lijst en een naslaggids.</p>
    <p><a class="pijl" href="#levensplan-voorbeeld">Bekijk het voorbeeld van Ingrid en Paul →</a></p></div>
  </div>
 </div></section>
 <section class="sec lps" id="wie"><div class="breed">
  <h2>Over mij</h2>
- <div class="lptwee">
-  <p>Ik ben Arko Hoondert, financieel levensplanner. Ik werkte jaren in de fondsenwerving, onder meer bij KWF, en zat aan veel keukentafels waar het ging over onmacht. In 2021 stopte ik met een baan waarin van buiten alles klopte.</p>
-  <p>Nu help ik mensen hun eigen keuzes te maken, meestal samen met hun partner. Twee dagen per week werk ik voor Het Zeeuwse Landschap.</p>
-  <div class="lpdoen"><h3>Wat ik doe</h3><ul>${WEL.map(z=>`<li>${z}</li>`).join('')}</ul></div>
-  <div class="lpdoen"><h3>Wat ik niet doe</h3><ul>${NIET.map(z=>`<li>${z}</li>`).join('')}</ul></div>
+ <div class="lpdrie">
+  <div class="stapel"><p>Ik werkte jaren in de fondsenwerving, onder meer bij KWF. In 2021 stopte ik met een baan waarin van buiten alles klopte.</p><p>Nu help ik mensen hun eigen keuzes te maken, meestal samen met hun partner. Twee dagen per week werk ik voor Het Zeeuwse Landschap.</p></div>
+  <div class="lpdoen"><h3>Wat ik doe</h3><p class="klein">Ik denk en reken met je mee over:</p><ul>${WEL.map(z=>`<li>${z}</li>`).join('')}</ul></div>
+  <div class="lpdoen"><h3>Wat ik niet doe</h3><p class="klein">Hiervoor ga je naar een ander:</p><ul>${NIET.map(z=>`<li>${z}</li>`).join('')}</ul></div>
  </div>
+ <p class="klein lpwft">Ik verkoop geen producten en krijg geen provisie. Ik heb geen vergunning op grond van de Wft. Heb je een product nodig, dan verwijs ik je naar een adviseur die de vergunning wel heeft.</p>
 </div></section>
 ${ERVARINGEN.length?`<section class="sec lps" id="ervaringen"><div class="breed stapel-l">
  <h2>Wat mensen over mij zeggen</h2>
@@ -321,33 +307,26 @@ ${ERVARINGEN.length?`<section class="sec lps" id="ervaringen"><div class="breed 
 `:''}<section class="sec lps" id="werkwijze"><div class="breed">
  <h2>Hoe het werkt</h2>
  <ol class="lpstappen">
-  <li><h3>Kennismaking</h3><p>Twintig minuten via video. Je kiest zelf een moment.</p></li>
-  <li><h3>Inventarisatie</h3><p>Eerst wat je wilt met je leven, daarna je geld. Bij jou thuis of via video.</p></li>
-  <li><h3>Keuzegesprek</h3><p>Elke keuze leggen we naast een lang, een kort en een rot leven. Hij mag je in geen van de drie breken.</p></li>
-  <li><h3>Je plan op papier</h3><p>Twee weken later kijken we samen of het standhoudt. Zo niet, dan passen we het aan.</p></li>
+  <li><h3>Kennismaking</h3><p>Twintig minuten via video. Gratis.</p></li>
+  <li><h3>Inventarisatie</h3><p>Eerst je leven, dan je geld. Bij jou thuis of via video.</p></li>
+  <li><h3>Keuzegesprek</h3><p>Elke keuze naast een lang, een kort en een rot leven.</p></li>
+  <li><h3>Je plan op papier</h3><p>Twee weken later kijken we of het standhoudt.</p></li>
  </ol>
 </div></section>
 <section class="sec lps" id="tarieven"><div class="breed stapel-l">
  <h2>Wat het kost</h2>
  <div class="lptwee">
-  <div class="stapel"><p class="prijs">€ 3.500 tot € 9.075</p><p class="klein">Inclusief btw. Dat is € 2.893 tot € 7.500 exclusief btw.</p><p>Een vaste prijs, die je vooraf op papier krijgt. Daarin zitten alle gesprekken, het rekenwerk en je plan op papier.</p>
-   <p><a class="pijl" href="/prijslijst-arko-hoondert.pdf" target="_blank" rel="noopener">Download alle prijzen (pdf, 3 pagina’s) →</a></p></div>
- <div class="kaart hulpkaart" id="prijshulp" data-boek="${BOOK}">
-  <h3>Wat kost het voor jou?</h3>
-  <ul class="hkeus" id="hkeus" hidden></ul>
-  ${HULPVRAGEN.map(([q,v,o],i)=>`<div class="hstap" id="h-${q}"${i?' hidden':''}><p class="hvraag" id="hv-${q}" tabindex="-1">${v}</p><div class="w-opties" role="group" aria-labelledby="hv-${q}">${o.map(([w,z])=>`<button type="button" data-q="${q}" value="${w}">${z}</button>`).join('')}</div></div>`).join('\n  ')}
-  <div id="huitslag" tabindex="-1" hidden></div>
- </div>
- </div>
- <div class="vragen">
- <details><summary>Alle prijzen van het Levensplan</summary><div class="stapel">
-  <div class="tabel"><table class="ptab"><thead><tr><th>Je inkomen</th><th class="n">Overzichtelijk</th><th class="n">Er speelt meer</th></tr></thead><tbody>
+  <div class="stapel"><p>Een vaste prijs, vooraf op papier. Alle gesprekken, het rekenwerk en je plan zitten erin.</p>
+   <p><b class="vet">Overzichtelijk:</b> één huishouden, één woning, en een inkomen en pensioen die je kunt overzien.</p>
+   <p><b class="vet">Er speelt meer:</b> bijvoorbeeld een samengesteld gezin, een scheiding, meer woningen, een holding of geld in het buitenland.</p>
+   <p>In de kennismaking hoor je welke prijs voor jou geldt. Die verandert daarna niet.</p></div>
+  <div><table class="ptab"><thead><tr><th>Je inkomen</th><th class="n">Overzichtelijk</th><th class="n">Er speelt meer</th></tr></thead><tbody>
    <tr><td>In loondienst of met pensioen</td><td class="n" data-l="Overzichtelijk">€ 3.500<span class="ex">€ 2.893 excl. btw</span></td><td class="n" data-l="Er speelt meer">€ 4.500<span class="ex">€ 3.719 excl. btw</span></td></tr>
    <tr><td>Met een eenmanszaak</td><td class="n" data-l="Overzichtelijk">€ 4.550<span class="ex">€ 3.760 excl. btw</span></td><td class="n" data-l="Er speelt meer">€ 6.000<span class="ex">€ 4.959 excl. btw</span></td></tr>
    <tr><td>Met een bv</td><td class="n" data-l="Overzichtelijk">€ 5.808<span class="ex">€ 4.800 excl. btw</span></td><td class="n" data-l="Er speelt meer">€ 9.075<span class="ex">€ 7.500 excl. btw</span></td></tr>
-  </tbody></table></div>
-  <p>Alle prijzen inclusief btw.</p>
- </div></details>
+  </tbody></table><p class="klein" style="margin-top:14px">Grote bedragen zijn inclusief btw. <a href="/prijslijst-arko-hoondert.pdf" target="_blank" rel="noopener">Download de prijslijst (pdf)</a></p></div>
+ </div>
+ <div class="vragen">
  <details id="ander-aanbod"><summary>Heb je geen heel plan nodig?</summary><div class="stapel">
   <p>Vaak is het Levensplan de basis die je nodig hebt. Wil je toch eerst één vraag of één keuze uitzoeken, dan kan dat bij uitzondering, in overleg.</p>
   <p>Begin met een gratis kennismaking van twintig minuten. We kijken samen wat er speelt en wat je nodig hebt. Daarna krijg je een voorstel met een vaste prijs, of een budget met een plafond. Mijn uurtarief is €&nbsp;200 inclusief btw (€&nbsp;165 exclusief btw).</p>
@@ -417,8 +396,8 @@ P['levensplan-voorbeeld']={lang:'nl',t:'Voorbeeld van een levensplan',hoort:'lev
 
 const FAQ=[
  ['Wat is financiële levensplanning?','Een gewone financiële planning begint bij wat je hebt. Financiële levensplanning begint een stap eerder: waarvoor wil je het? De cijfers komen net zo goed op tafel, alleen niet als eerste. Het plan kijkt tien tot twintig jaar vooruit.'],
+ ['Wat krijg ik in handen?','Drie stukken, op papier. Je plan in het kort: wat je wilt, wat je hebt besloten en wat dat betekent. Je to-do-lijst, met de belangrijkste dingen eerst. En je naslaggids: wat er geregeld is en waarom je koos wat je koos, voor jou, je naasten, je notaris en je vermogensbeheerder.'],
  ['Wat kost een financieel planner?','Dat verschilt per planner en per vraag. Bij mij kost een Financieel Levensplan in loondienst of met pensioen € 3.500, of € 4.500 als er meer speelt. Met een eenmanszaak begint het bij € 4.550 en met een bv bij € 5.808. Alle prijzen zijn inclusief btw en staan vooraf vast.'],
- ['Kan ik zelf een financiële planning maken?','Ja, een heel eind. Zet op een rij wat er binnenkomt, wat eruit gaat, wat je hebt en wat je later krijgt. Op mijnpensioenoverzicht.nl zie je je AOW en je pensioen. Lastiger is de vraag erachter: wat wil je ermee, en houdt het stand als het anders loopt? Daar helpt een gesprek.'],
  ['Is financiële levensplanning alleen voor mensen met veel geld?','Nee. Het gaat om de keuzes die voor je liggen. Voor wie weinig te kiezen of te regelen heeft, is een heel plan vaak te veel. Dat zeg ik dan ook in de kennismaking.'],
  ['Kan ik samen met mijn partner komen?','Graag zelfs. Veel keuzes maak je samen, dus voer ik de gesprekken met jullie allebei en krijgen jullie allebei alle stukken.'],
  ['Wat is het verschil met een financieel adviseur of mijn bank?','Een adviseur of bank helpt je meestal aan een product. Ik verkoop geen producten, bemiddel niet en ontvang geen provisie, ook niet als ik je doorverwijs. Jij bent de enige die mij betaalt, en wat je betaalt weet je vooraf.'],
