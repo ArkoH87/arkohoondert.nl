@@ -265,13 +265,14 @@ P.download={lang:'nl',t:'Downloadpagina',kaal:true,hoort:'resources',h:`
 
 // Levensplanning: opbouw naar justinwelsh.me/chat (wens Arko 28 dec 2026). Wat je kunt verwachten, over mij, wat ik doe en niet doe,
 // ervaringen, hoe het werkt, wat het kost en veelgestelde vragen. De prijshulp staat in site.js.
+// Bewust zonder links naar gratis hulpmiddelen, essays of nieuwsbrief: wie hier is, moet een kennismaking plannen (Arko 28 dec 2026).
 const WEL=[
- ['Uitrekenen wanneer je kunt stoppen of minder werken.','/resources/wanneer-kan-ik-stoppen/','Gratis e-mailcursus'],
- ['Nagaan of je je kinderen kunt helpen zonder zelf tekort te komen.','/essays/bij-leven/','Essay Bij leven'],
- ['Naast elkaar zetten: eerst het huis aflossen, of die camper om door Europa te reizen.','/essays/vrijheid-is-het-hoogste-dividend/','Essay over geld en tijd'],
- ['Op een rij zetten wat je nalaat, zodat je bij de notaris weet wat je wilt.','/resources/als-ik-er-niet-meer-ben/','Gratis werkblad'],
- ['Doorrekenen wat ieder overhoudt als jullie uit elkaar gaan.'],
- ['Uitzoeken wat voor jou genoeg is, en wat je kunt weggeven.','/essays/wanneer-is-het-genoeg/','Essay over genoeg']];
+ 'Uitrekenen wanneer je kunt stoppen of minder werken.',
+ 'Nagaan of je je kinderen kunt helpen zonder zelf tekort te komen.',
+ 'Naast elkaar zetten: eerst het huis aflossen, of die camper om door Europa te reizen.',
+ 'Op een rij zetten wat je nalaat, zodat je bij de notaris weet wat je wilt.',
+ 'Doorrekenen wat ieder overhoudt als jullie uit elkaar gaan.',
+ 'Uitzoeken wat voor jou genoeg is, en wat je kunt weggeven.'];
 const NIET=[
  'Adviseren over een hypotheek, verzekering of belegging. Daarvoor heb ik geen vergunning op grond van de Wft. Heb je er een nodig, dan verwijs ik je naar een adviseur die de vergunning wel heeft.',
  'Producten verkopen of provisie krijgen. Ook niet als ik je doorverwijs.',
@@ -304,9 +305,9 @@ P.levensplanning={lang:'nl',t:'Levensplanning',h:`
 <section class="sec" id="wie"><div class="kol stapel-l">
  <div class="stapel"><h2>Over mij</h2>
  <p>Ik ben Arko Hoondert, financieel levensplanner. Ik werkte jaren in de fondsenwerving, onder meer bij KWF, en zat aan veel keukentafels waar het ging over onmacht. In 2021 stopte ik met een baan waarin van buiten alles klopte.</p>
- <p>Nu help ik mensen hun eigen keuzes te maken, meestal samen met hun partner. Twee dagen per week werk ik voor Het Zeeuwse Landschap. <a href="#over">Lees mijn verhaal</a></p></div>
+ <p>Nu help ik mensen hun eigen keuzes te maken, meestal samen met hun partner. Twee dagen per week werk ik voor Het Zeeuwse Landschap.</p></div>
  <div class="lpdoen">
-  <div><h3>Wat ik doe</h3><ul>${WEL.map(([z,h,l])=>`<li>${z}${h?` <a href="${h}">${l}</a>`:''}</li>`).join('')}</ul></div>
+  <div><h3>Wat ik doe</h3><ul>${WEL.map(z=>`<li>${z}</li>`).join('')}</ul></div>
   <div><h3>Wat ik niet doe</h3><ul>${NIET.map(z=>`<li>${z}</li>`).join('')}</ul></div>
  </div>
 </div></section>
@@ -414,7 +415,7 @@ P['levensplan-voorbeeld']={lang:'nl',t:'Voorbeeld van een levensplan',hoort:'lev
 const FAQ=[
  ['Wat is financiële levensplanning?','Een gewone financiële planning begint bij wat je hebt. Financiële levensplanning begint een stap eerder: waarvoor wil je het? De cijfers komen net zo goed op tafel, alleen niet als eerste. Het plan kijkt tien tot twintig jaar vooruit.'],
  ['Wat kost een financieel planner?','Dat verschilt per planner en per vraag. Bij mij kost een Financieel Levensplan in loondienst of met pensioen € 3.500, of € 4.500 als er meer speelt. Met een eenmanszaak begint het bij € 4.550 en met een bv bij € 5.808. Alle prijzen zijn inclusief btw en staan vooraf vast.'],
- ['Kan ik zelf een financiële planning maken?','Ja, een heel eind. Zet op een rij wat er binnenkomt, wat eruit gaat, wat je hebt en wat je later krijgt. Op <a href="https://www.mijnpensioenoverzicht.nl/" target="_blank" rel="noopener">mijnpensioenoverzicht.nl</a> zie je je AOW en je pensioen. Lastiger is de vraag erachter: wat wil je ermee, en houdt het stand als het anders loopt? Daar helpt een gesprek.'],
+ ['Kan ik zelf een financiële planning maken?','Ja, een heel eind. Zet op een rij wat er binnenkomt, wat eruit gaat, wat je hebt en wat je later krijgt. Op mijnpensioenoverzicht.nl zie je je AOW en je pensioen. Lastiger is de vraag erachter: wat wil je ermee, en houdt het stand als het anders loopt? Daar helpt een gesprek.'],
  ['Is financiële levensplanning alleen voor mensen met veel geld?','Nee. Het gaat om de keuzes die voor je liggen. Voor wie weinig te kiezen of te regelen heeft, is een heel plan vaak te veel. Dat zeg ik dan ook in de kennismaking.'],
  ['Kan ik samen met mijn partner komen?','Graag zelfs. Veel keuzes maak je samen, dus voer ik de gesprekken met jullie allebei en krijgen jullie allebei alle stukken.'],
  ['Wat is het verschil met een financieel adviseur of mijn bank?','Een adviseur of bank helpt je meestal aan een product. Ik verkoop geen producten, bemiddel niet en ontvang geen provisie, ook niet als ik je doorverwijs. Jij bent de enige die mij betaalt, en wat je betaalt weet je vooraf.'],
