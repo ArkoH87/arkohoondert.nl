@@ -279,6 +279,35 @@ td.n,th.n{text-align:right;white-space:nowrap;padding-right:0}
 .vgl tbody th,.vb tbody th{font:400 16px/1.45 var(--ui);letter-spacing:0;text-transform:none;color:var(--muted)}
 .vgl tbody th{width:22%}.vb tbody th{width:30%}
 .vb tbody th b{display:block;font-weight:500;color:var(--ink)}
+/* levensplanning */
+.vet{font-weight:500;color:var(--ink)}
+@media(max-width:480px){#wie .bio{grid-template-columns:1fr;gap:16px}}
+.lpstart{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
+.lpwie{display:flex;align-items:center;gap:14px}
+.lpwie img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+.lpinhoud{display:flex;flex-wrap:wrap;gap:2px 24px;padding-top:14px;border-top:1px solid var(--rule);font:400 15px/1.4 var(--ui)}
+.lpinhoud a{padding:10px 0;color:var(--ink)}
+.lplinks{display:flex;flex-wrap:wrap;gap:4px 24px;font:400 16px/1.4 var(--ui)}
+.lplinks a{padding:6px 0;color:var(--ink)}
+.lvkeuze{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:24px}
+.js .lvkeuze{display:grid}
+.lvkeuze button{min-height:46px;padding:10px 6px;border:1px solid var(--veld);border-radius:4px;background:#fff;font:400 16px/1.3 var(--ui);color:var(--ink);cursor:pointer}
+.lvkeuze button:hover{border-color:var(--ink)}
+.lvkeuze button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.lvpaneel+.lvpaneel{margin-top:28px}
+.js .lvpaneel+.lvpaneel{margin-top:0}
+.lvpaneel dl{margin:14px 0 0}
+.lvpaneel dt{font:400 14px/1.5 var(--ui);color:var(--muted)}
+.lvpaneel dd{margin:2px 0 0}
+.lvpaneel dd+dt{margin-top:12px}
+html:not(.js) .hulpkaart{display:none}
+.hulpkaart [hidden]{display:none}
+.hulpkaart h3{margin-bottom:14px}
+.hvraag{margin-bottom:12px}
+.hvraag:focus,#huitslag:focus{outline:0}
+.hkeus{list-style:none;margin:0 0 18px;padding:0}
+.hkeus li{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--rule);font:400 16px/1.4 var(--ui);color:var(--ink)}
+.hkeus button{min-height:44px;padding:0 0 0 12px;border:0;background:none;font:400 15px var(--ui);color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .lvragen{list-style:none;margin:0;padding:0}
 .lvragen li{padding:14px 0;border-bottom:1px solid var(--rule)}
 .lvragen b{font-weight:500;color:var(--ink)}

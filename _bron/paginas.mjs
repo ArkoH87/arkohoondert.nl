@@ -263,30 +263,46 @@ P.download={lang:'nl',t:'Downloadpagina',kaal:true,hoort:'resources',h:`
  ${mail('m-dl2','Stuur mij het gratis werkblad')}
 </div></section>`};
 
+// Levensplanning: eerst de vraag van de lezer, dan de uitleg, dan de prijs. De keuzehulp en de drie levens van Ingrid en Paul staan in site.js.
+const LEVENSVRAGEN=[
+ ['Wanneer kan ik stoppen of minder werken?','Dat hangt af van wat je per jaar wilt uitgeven, wat je hebt en wanneer je AOW en je pensioen beginnen. We rekenen uit vanaf welk jaar het kan. En of het standhoudt als je ziek wordt, of veel ouder dan je denkt.',
+  [['/resources/wanneer-kan-ik-stoppen/','Begin met de gratis e-mailcursus'],['/essays/nog-een-jaar/','Lees het essay Nog één jaar']]],
+ ['Kunnen we de kinderen helpen zonder zelf tekort te komen?','We kijken eerst wat je zelf nodig hebt, ook als je heel oud wordt of zorg nodig hebt. Wat dan overblijft, kun je missen. Daarna gaat het pas over schenken of lenen, en over wat eerlijk voelt tegenover je andere kinderen.',
+  [['/essays/bij-leven/','Lees het essay Bij leven']]],
+ ['Eerst het huis aflossen, of die camper om door Europa en Afrika te reizen?','Aflossen geeft lagere maandlasten, maar je geld zit daarna vast in je huis. De camper geeft je een reis die later misschien niet meer kan. We rekenen ze allebei door en kijken met welke keuze je over tien jaar nog blij bent.',
+  [['/essays/vrijheid-is-het-hoogste-dividend/','Lees het essay over geld en tijd']]],
+ ['Wat laat ik na, en weet iemand waar alles ligt?','We zetten op een rij wie er nu erft, wat er in je testament staat en wat je naasten moeten weten. Daarna ga je met duidelijke keuzes naar de notaris.',
+  [['/resources/als-ik-er-niet-meer-ben/','Bekijk het gratis werkblad'],['/essays/wat-je-niet-kiest/','Lees het essay Wat je niet kiest']]],
+ ['Gaan we samen verder of uit elkaar, en kan ieder dan door?','We rekenen door wat ieder overhoudt: om te wonen, om van te leven en voor later. Dan kies je met de cijfers erbij. De afspraken zelf maak je met een mediator of advocaat.',[]],
+ ['Wanneer is het genoeg?','Genoeg is een besluit en geen bedrag. We zoeken uit wat het leven kost dat je wilt. Dan zie je ook wat je niet meer hoeft te verdienen, en wat je kunt weggeven.',
+  [['/essays/wanneer-is-het-genoeg/','Lees het essay'],['/weet-jij-wat-je-wil/','Doe de gratis oefening']]]];
+const HULPVRAGEN=[
+ ['q1','Waar gaat het je om?',[['heel','Het hele plaatje: mijn leven en mijn geld in één plan'],['keuze','Eén grote keuze: stoppen, verkopen, scheiden, de kinderen helpen, een tweede huis'],['nalaten','Mijn testament en levenstestament'],['geven','Geven aan een goed doel'],['weet','Ik weet het nog niet']]],
+ ['q2','Hoe verdien je je geld?',[['loon','In loondienst of met pensioen'],['ez','Met een eenmanszaak'],['bv','Met een bv']]],
+ ['q3','Hoe ingewikkeld is het?',[['een','Overzichtelijk: één huishouden, één woning, inkomen en pensioen die je kunt overzien'],['meer','Er speelt meer: samengesteld gezin, scheiding, meer woningen, een holding, geld in het buitenland, zorg voor een kind of ouder'],['weet','Weet ik niet']]]];
+const DRIELEVENS=[
+ ['lang','Lang leven','Ze worden ouder dan gedacht.','Paul bouwt als dga zelf zijn pensioen op. Met een dag minder werk komen ze rond, als er genoeg in de bv blijft en hun uitgaven niet meegroeien.','Paul kiest zijn vrije dag. Ze spreken af welk geld in de bv voor later is.'],
+ ['kort','Kort leven','Een van de twee overlijdt.','Hun testament is van voor de geboorte van hun dochter. Niemand weet waar de papieren liggen, of wat er met de bv moet gebeuren.','Ze gaan naar de notaris en leggen alles op één plek.'],
+ ['rot','Rot leven','Een van de twee wordt langdurig ziek.','Ingrid is verzekerd via haar werk. Voor Paul is niets geregeld. Valt hij uit, dan moet het geld uit de bv en hun spaargeld komen.','Ze bespreken hun vangnet met een adviseur met vergunning.']];
+
 P.levensplanning={lang:'nl',t:'Levensplanning',h:`
 <section class="sec"><div class="kol stapel-l">
- <div class="stapel"><p class="lab">Levensplanning</p><h1>Financiële levensplanning: een plan dat standhoudt</h1><p class="intro">Financiële levensplanning begint bij hoe je wilt leven en kijkt daarna wat dat betekent voor je geld. Stoppen met werken, je huis, je kinderen en wat je nalaat komen samen in één plan voor de komende tien tot twintig jaar. Ik maak het met jou aan tafel, meestal met stellen, thuis of via video.</p></div>
- <p><a class="knop" href="#begin">Plan een gratis kennismaking</a></p>
- <div class="cijfers"><span><b>20 min</b>kennismaking, gratis</span><span><b>Vaste prijs</b>vooraf op papier</span><span><b>Geen provisie</b>ik ben er voor jou</span></div>
+ <div class="stapel"><p class="lab">Levensplanning</p><h1>Financiële levensplanning: een plan dat standhoudt</h1><p class="intro">Financiële levensplanning begint bij hoe je wilt leven en kijkt daarna wat dat betekent voor je geld. Je werk, je huis, je kinderen en wat je nalaat komen samen in één plan. Ik maak het met jou aan tafel, meestal met stellen, thuis of via video.</p></div>
+ <div class="lpstart"><a class="knop" href="${BOOK}">Plan een gratis kennismaking</a><div class="lpwie"><img src="/img/vierkant.webp" alt="Arko Hoondert" width="56" height="56"><p class="klein">Twintig minuten met mij, via video.<br>Vaste prijs vooraf. Geen producten, geen provisie.</p></div></div>
+ <nav class="lpinhoud" aria-label="Op deze pagina"><a href="#levensvragen">Jouw vraag</a><a href="#werkwijze">Zo werkt het</a><a href="#voorbeeld">Een voorbeeld</a><a href="#tarieven">Wat het kost</a><a href="#vragen">Veelgestelde vragen</a></nav>
+</div></section>
+<section class="sec" id="levensvragen"><div class="kol stapel-l">
+ <h2>Welke vraag ligt er bij jou?</h2>
+ <div class="vragen">${LEVENSVRAGEN.map(([v,a,l],i)=>`<details${i?'':' open'}><summary>${v}</summary><div class="stapel"><p>${a}</p>${l.length?`<p class="lplinks">${l.map(([h,z])=>`<a href="${h}">${z}</a>`).join('')}</p>`:''}</div></details>`).join('')}</div>
+ <p class="klein">Staat jouw vraag er niet bij? <a href="${BOOK}">Neem hem mee naar de kennismaking</a>.</p>
 </div></section>
 <section class="sec" id="wat-is-het"><div class="kol stapel-l">
- <div class="stapel"><h2>Wat is financiële levensplanning?</h2><p>Een gewone financiële planning begint bij wat je hebt. Financiële levensplanning begint een stap eerder: waarvoor wil je het? In het Engels heet dat financial life planning. De cijfers komen net zo goed op tafel, alleen niet als eerste.</p></div>
+ <div class="stapel"><h2>Wat is financiële levensplanning?</h2><p>Een gewone financiële planning begint bij wat je hebt. Financiële levensplanning begint een stap eerder: waarvoor wil je het? In het Engels heet dat financial life planning. De cijfers komen net zo goed op tafel, alleen niet als eerste. Het plan kijkt tien tot twintig jaar vooruit.</p></div>
  <div class="tabel"><table class="vgl"><thead><tr><td></td><th scope="col">Financiële planning</th><th scope="col">Financiële levensplanning</th></tr></thead><tbody>
   <tr><th scope="row">Begint bij</th><td>Je cijfers</td><td>Je leven</td></tr>
   <tr><th scope="row">De vraag</th><td>Hoeveel heb je?</td><td>Waarvoor wil je het, en is het genoeg?</td></tr>
   <tr><th scope="row">Je krijgt</th><td>Een overzicht</td><td>Keuzes die standhouden, ook als het leven anders loopt</td></tr>
  </tbody></table></div>
-</div></section>
-<section class="sec" id="levensvragen"><div class="kol stapel-l">
- <h2>Met welke vragen mensen komen</h2>
- <ul class="lvragen">
-  <li><b>Wanneer kan ik stoppen of minder werken?</b> <a href="/resources/wanneer-kan-ik-stoppen/">Begin met de gratis <span style="white-space:nowrap">e-mailcursus</span></a></li>
-  <li><b>Kunnen we de kinderen helpen zonder zelf tekort te komen?</b></li>
-  <li><b>Eerst het huis aflossen, of die camper om door Europa en Afrika te reizen?</b></li>
-  <li><b>Wat laat ik na, en weet iemand waar alles ligt?</b> <a href="/resources/als-ik-er-niet-meer-ben/">Bekijk het gratis werkblad</a></li>
-  <li><b>Gaan we samen verder of uit elkaar, en kan ieder dan door?</b></li>
-  <li><b>Wanneer is het genoeg?</b> <a href="/essays/wanneer-is-het-genoeg/">Lees het essay</a></li>
- </ul>
 </div></section>
 <section class="sec" id="werkwijze"><div class="kol stapel-l">
  <h2>Zo werkt het</h2>
@@ -304,35 +320,38 @@ P.levensplanning={lang:'nl',t:'Levensplanning',h:`
  </ul>
 </div></section>
 <section class="sec" id="voorbeeld"><div class="kol stapel-l">
- <div class="stapel"><h2>Een voorbeeld: Ingrid en Paul</h2><p>Ingrid is zelfstandig ontwerper, Paul werkt in loondienst. Ze zijn getrouwd sinds 1998 en hebben een dochter van 24 die een huis zoekt. Paul wil over vijf jaar een dag minder werken. Ingrid wil hun dochter helpen, maar is bang dat ze dan zelf tekortkomen.</p></div>
- <details><summary>Lees hoe hun plan eruitziet</summary><div class="stapel">
-  <p>We beginnen niet bij die bedragen. We vragen eerst waar ze voor leven. Ieder apart, daarna leggen ze hun zinnen naast elkaar. Er blijft er één over: “Wij leven voor tijd met elkaar en een deur die openstaat.”</p>
-  <p>Daarna kijken we of die zin blijft staan.</p>
-  <table class="vb"><thead><tr><td></td><th scope="col">Wat we zien</th><th scope="col">Wat ze doen</th></tr></thead><tbody>
-   <tr><th scope="row"><b>Lang leven</b>Ze worden ouder dan gedacht.</th><td>Met een dag minder werk komen ze rond tot op hoge leeftijd, zolang hun uitgaven niet meegroeien.</td><td>Paul kiest zijn vrije dag.</td></tr>
-   <tr><th scope="row"><b>Kort leven</b>Een van de twee overlijdt.</th><td>Hun testament is van voor de geboorte van hun dochter. Niemand weet waar de papieren liggen.</td><td>Ze gaan naar de notaris en leggen alles op één plek.</td></tr>
-   <tr><th scope="row"><b>Rot leven</b>Een van de twee wordt langdurig ziek.</th><td>Voor Ingrid is niets geregeld. Ze houden het zeven maanden vol.</td><td>Ze bespreken hun vangnet met een adviseur met vergunning.</td></tr>
-   <tr><th scope="row"><b>En als ze uit elkaar gaan?</b></th><td>Ze trouwden voor 2018 zonder huwelijkse voorwaarden. Dan deel je in principe alles.</td><td>Ze vinden het allebei goed, en dat hebben ze nu ook tegen elkaar gezegd.</td></tr>
-  </tbody></table>
-  <p>Hun keuzes: Paul gaat over vijf jaar vier dagen werken. Hun dochter krijgt een bedrag dat binnen het plan past. Testament en vangnet regelen ze voor de zomer.</p>
- </div></details>
+ <div class="stapel"><h2>Een voorbeeld: Ingrid en Paul</h2><p>Paul heeft een eigen bedrijf met een bv. Ingrid is ontwerper en werkt vier dagen in loondienst. Ze zijn getrouwd sinds 1998 en hebben een dochter van 24 die een huis zoekt. Paul wil over vijf jaar een dag minder werken. Ingrid wil hun dochter helpen, maar is bang dat ze dan zelf tekortkomen.</p>
+ <p>We vragen eerst waar ze voor leven. Ieder apart, daarna leggen ze hun zinnen naast elkaar. Er blijft er één over: “Wij leven voor tijd met elkaar en een deur die openstaat.”</p>
+ <p>Daarna kijken we of hun plannen standhouden, in drie levens.</p></div>
+ <div class="kaart levens" id="levens">
+  <div class="lvkeuze" role="tablist" aria-label="Kies een leven">${DRIELEVENS.map(([k,n],i)=>`<button type="button" role="tab" id="lvt-${k}" aria-controls="lv-${k}" aria-selected="${!i}"${i?' tabindex="-1"':''}>${n}</button>`).join('')}</div>
+  ${DRIELEVENS.map(([k,n,w,z,d])=>`<div class="lvpaneel" role="tabpanel" id="lv-${k}" aria-labelledby="lvt-${k}"><h3>${n}: ${w[0].toLowerCase()+w.slice(1)}</h3><dl><dt>Wat we zien</dt><dd>${z}</dd><dt>Wat ze doen</dt><dd>${d}</dd></dl></div>`).join('\n  ')}
+ </div>
+ <div class="stapel"><p><b class="vet">En als ze uit elkaar gaan?</b> Ze trouwden voor 2018 zonder huwelijkse voorwaarden. Dan deel je in principe alles, ook de bv. Ze vinden het allebei goed, en dat hebben ze nu ook tegen elkaar gezegd.</p>
+ <p><b class="vet">Hun keuzes.</b> Paul gaat over vijf jaar vier dagen werken. Hun dochter krijgt een bedrag dat binnen het plan past. Testament en vangnet regelen ze voor de zomer.</p></div>
  <p class="klein">Ingrid en Paul bestaan niet. Hun verhaal is samengesteld uit situaties die vaak voorkomen. Bedragen en regels verschillen per situatie.</p>
 </div></section>
+<section class="sec" id="wie"><div class="kol stapel-l">
+ <h2>Wie er aan tafel zit</h2>
+ <div class="bio"><img src="/img/vierkant.webp" alt="Arko Hoondert" width="90" height="90" loading="lazy"><div class="stapel"><p>Ik ben Arko Hoondert, financieel levensplanner. Ik werkte jaren in de fondsenwerving, onder meer bij KWF, en zat aan veel keukentafels waar het ging over onmacht. In 2021 stopte ik met een baan waarin van buiten alles klopte. Nu help ik mensen hun eigen keuzes te maken, meestal samen met hun partner. Twee dagen per week werk ik voor Het Zeeuwse Landschap. <a href="#over">Lees mijn verhaal</a></p></div></div>
+ <div class="stapel"><h3>Wat ik niet doe</h3><p>Ik verkoop geen producten, bemiddel niet en ontvang geen provisie, ook niet als ik je doorverwijs. Zoek je alleen een hypotheek, een belegging of iemand die je aangifte doet, dan ben je bij een ander sneller klaar. Wil je het liever zelf uitzoeken, begin dan met de <a href="#resources">gratis hulpmiddelen</a> of de <a href="#cursus">online cursus</a>.</p></div>
+</div></section>
 <section class="sec" id="tarieven"><div class="kol stapel-l">
- <div class="stapel"><h2>Wat kost het?</h2><p>Je betaalt een vaste prijs die je vooraf op papier krijgt. Daarvoor krijg je alle gesprekken, het rekenwerk, je plan op papier en het standhoudgesprek.</p><p><b style="font-weight:500;color:var(--ink)">Heb je niet meteen een heel plan nodig?</b> Begin met Het gesprek: 90 minuten alleen voor €&nbsp;450, of 120 minuten samen voor €&nbsp;550. Start je binnen drie maanden een Levensplan, dan trekken we dat bedrag af.</p><p>Drie vragen, dan zie je wat het voor jou kost.</p></div>
- <form class="hulp" id="hulp" onsubmit="return false">
-  <fieldset><legend>Waar gaat het je om?</legend><div class="keuzes">
-   ${[['heel','Het hele plaatje: mijn leven en mijn geld in één plan'],['keuze','Eén grote keuze: stoppen, verkopen, scheiden, de kinderen helpen, een tweede huis'],['nalaten','Mijn testament en levenstestament'],['geven','Geven aan een goed doel'],['weet','Ik weet het nog niet']].map(([v,t],i)=>`<label><input type="radio" name="q1" id="q1-${v}" value="${v}"${i==0?' checked':''}><span>${t}</span></label>`).join('')}
-  </div></fieldset>
-  <fieldset id="f2"><legend>Hoe verdien je je geld?</legend><div class="keuzes">
-   ${[['loon','In loondienst of met pensioen'],['ez','Met een eenmanszaak'],['bv','Met een bv']].map(([v,t],i)=>`<label><input type="radio" name="q2" id="q2-${v}" value="${v}"${i==0?' checked':''}><span>${t}</span></label>`).join('')}
-  </div></fieldset>
-  <fieldset id="f3"><legend>Hoe ingewikkeld is het?</legend><div class="keuzes">
-   ${[['een','Overzichtelijk: één huishouden, één woning, inkomen en pensioen die je kunt overzien'],['meer','Er speelt meer: samengesteld gezin, scheiding, meer woningen, een holding, geld in het buitenland, zorg voor een kind of ouder'],['weet','Weet ik niet']].map(([v,t],i)=>`<label><input type="radio" name="q3" id="q3-${v}" value="${v}"${i==0?' checked':''}><span>${t}</span></label>`).join('')}
-  </div></fieldset>
-  <div class="antwoord" id="antwoord" aria-live="polite"></div>
- </form>
- <details id="alle-prijzen"><summary>Alle prijzen op een rij</summary><div class="stapel">
+ <div class="stapel"><h2>Wat kost het?</h2><p>Je betaalt een vaste prijs die je vooraf op papier krijgt. Daarin zitten alle gesprekken, het rekenwerk en je plan op papier.</p></div>
+ <div class="tabel"><table class="lpprijs"><tbody>
+  <tr><td><b class="vet">Financieel Levensplan</b><br>Je leven en je geld in één plan.</td><td class="n">€ 3.500 tot € 7.850<span class="ex">€ 2.893 tot € 6.488 excl. btw</span></td></tr>
+  <tr><td><b class="vet">Kantelmoment</b><br>Eén grote keuze doorgerekend.</td><td class="n">€ 2.250 tot € 2.950<span class="ex">€ 1.860 tot € 2.438 excl. btw</span></td></tr>
+  <tr><td><b class="vet">Het gesprek</b><br>90 minuten alleen of 120 minuten samen.</td><td class="n">€ 450 of € 550<span class="ex">€ 372 of € 455 excl. btw</span></td></tr>
+ </tbody></table></div>
+ <p class="klein">Inclusief btw. Het gesprek en een Kantelmoment trekken we af als je binnen drie maanden een Levensplan start.</p>
+ <div class="kaart hulpkaart" id="prijshulp" data-boek="${BOOK}">
+  <h3>Wat kost het voor jou?</h3>
+  <ul class="hkeus" id="hkeus" hidden></ul>
+  ${HULPVRAGEN.map(([q,v,o],i)=>`<div class="hstap" id="h-${q}"${i?' hidden':''}><p class="hvraag" id="hv-${q}" tabindex="-1">${v}</p><div class="w-opties" role="group" aria-labelledby="hv-${q}">${o.map(([w,z])=>`<button type="button" data-q="${q}" value="${w}">${z}</button>`).join('')}</div></div>`).join('\n  ')}
+  <div id="huitslag" tabindex="-1" hidden></div>
+ </div>
+ <div class="vragen">
+ <details><summary>Alle prijzen op een rij</summary><div class="stapel">
   <div class="tabel"><table><thead><tr><th>Traject</th><th class="n">Overzichtelijk</th><th class="n">Er speelt meer</th></tr></thead><tbody>
    <tr><td>Financieel Levensplan, in loondienst of met pensioen</td><td class="n">€ 3.500<span class="ex">€ 2.893 excl. btw</span></td><td class="n">€ 4.500<span class="ex">€ 3.719 excl. btw</span></td></tr>
    <tr><td>Financieel Levensplan, met een eenmanszaak</td><td class="n">€ 4.550<span class="ex">€ 3.760 excl. btw</span></td><td class="n">€ 6.000<span class="ex">€ 4.959 excl. btw</span></td></tr>
@@ -342,53 +361,44 @@ P.levensplanning={lang:'nl',t:'Levensplanning',h:`
    <tr><td>Geven aan het goede doel</td><td class="n">€ 1.350<span class="ex">€ 1.116 excl. btw</span></td><td class="n">€ 1.950<span class="ex">€ 1.612 excl. btw</span></td></tr>
    <tr><td>Het gesprek: 90 minuten alleen, 120 minuten samen</td><td class="n">€ 450<span class="ex">€ 372 excl. btw</span></td><td class="n">€ 550 samen<span class="ex">€ 455 excl. btw</span></td></tr>
   </tbody></table></div>
-  <p>Alle prijzen inclusief btw. Het gesprek en een Kantelmoment trekken we af als je binnen drie maanden een Levensplan start. Past je vraag nergens in? Kijk bij <a href="#maatwerk">maatwerk</a>.</p>
+  <p>Alle prijzen inclusief btw. Het gesprek en een Kantelmoment trekken we af als je binnen drie maanden een Levensplan start.</p>
  </div></details>
-</div></section>
-<section class="sec" id="maatwerk"><div class="kol stapel-l">
- <div class="stapel"><p class="lab">Maatwerk</p><h2>Past je vraag nergens in?</h2><p>Niet alles is vooraf in te schatten. Dan zoeken we eerst uit hoe groot het is, en spreken daarna een prijs af.</p></div>
- <ol class="stappen">
+ <details id="maatwerk"><summary>Past je vraag nergens in?</summary><div class="stapel">
+  <p>Niet alles is vooraf in te schatten. Dan zoeken we eerst uit hoe groot het is, en spreken daarna een prijs af.</p>
+  <ol class="stappen">
   <li><div><b>Kennismaking.</b> Kosteloos. We kijken wat er speelt.</div></li>
   <li><div><b>Voorstel.</b> Een vaste prijs, of een budget met een plafond.</div></li>
   <li><div><b>Uurtarief.</b> € 200 incl. btw (€ 165 excl. btw). Boven het plafond pas na jouw akkoord.</div></li>
  </ol>
-</div></section>
-<section class="sec" id="daarna"><div class="kol stapel-l">
- <div class="stapel"><h2>Daarna: een vaste planner</h2><p>Een plan klopt op de dag dat het af is. Daarna verandert je leven, en de regels ook. Na een starttraject kun je kiezen voor:</p></div>
- <div class="tabel"><table><tbody>
+ </div></details>
+ <details id="daarna"><summary>Na je plan: een vaste planner, vanaf €&nbsp;135 per maand</summary><div class="stapel">
+  <p>Een plan klopt op de dag dat het af is. Daarna verandert je leven, en de regels ook. Na een starttraject kun je kiezen voor:</p>
+  <div class="tabel"><table><tbody>
   <tr><td><b style="font-weight:500;color:var(--ink)">Jaarbegeleiding</b><br>Eén jaargesprek, je plan opnieuw doorgerekend, vragen tussendoor.</td><td class="n">€ 135 per maand<span class="ex">€ 112 excl. btw</span></td></tr>
   <tr><td><b style="font-weight:500;color:var(--ink)">Huisplanner</b><br>Twee gesprekken per jaar, één kantelmoment doorgerekend, en ik bereid je gesprekken met notaris, fiscalist en accountant voor.</td><td class="n">€ 345 per maand<span class="ex">€ 285 excl. btw</span></td></tr>
   <tr><td><b style="font-weight:500;color:var(--ink)">Familieplanner</b><br>Vier gesprekken per jaar, één familiegesprek met je kinderen, je adviseurs op één lijn. Hulp bij calamiteiten tot tien uur per jaar, daarna € 200 per uur. Hooguit zes families tegelijk.</td><td class="n">€ 995 per maand<span class="ex">€ 822 excl. btw</span></td></tr>
  </tbody></table></div>
- <p class="klein">Het eerste jaar staat vast, daarna maandelijks opzegbaar. Per jaar betaal je tien maanden.</p>
- <details class="abon"><summary>Wat je bij elk abonnement krijgt</summary><div class="stapel"><div class="vt-wrap"><table class="vt"><thead><tr><th></th><th>Jaarbegeleiding</th><th>Huisplanner</th><th>Familieplanner</th></tr></thead><tbody><tr class="g"><th colspan="4" scope="colgroup">Gesprekken</th></tr><tr><th scope="row">Gesprekken per jaar</th><td>1</td><td>2</td><td>4</td></tr><tr><th scope="row">Samen met je partner</th><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr><th scope="row">Familiegesprek met je kinderen</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td>1 per jaar</td></tr><tr><th scope="row">Gesprek voor je volwassen kinderen</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td>1 per kind per jaar, tot 3 kinderen</td></tr><tr class="g"><th colspan="4" scope="colgroup">Je plan</th></tr><tr><th scope="row">Plan opnieuw doorgerekend</th><td>Elk jaar</td><td>Elk jaar</td><td>Na elke wijziging</td></tr><tr><th scope="row">Naslaggids bijgewerkt</th><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr><th scope="row">Kantelmomenten doorgerekend</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td>1 per jaar, tot 8 uur</td><td>Zodra ze spelen</td></tr><tr><th scope="row">Seintje als nieuwe regels je plan raken</th><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr class="g"><th colspan="4" scope="colgroup">Regelen</th></tr><tr><th scope="row">Testament en levenstestament nagelopen</th><td>Om de drie jaar</td><td>Elk jaar</td><td>Elk jaar</td></tr><tr><th scope="row">Geefplan voor het goede doel bijgehouden</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td>Op verzoek</td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr><th scope="row">Bedrijf en opvolging</th><td>Meegenomen</td><td>Meegenomen</td><td>Bijgehouden en voorbereid</td></tr><tr><th scope="row">Schenken en overdragen aan de volgende generatie</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td>Meegenomen</td><td>Uitgewerkt en bijgehouden</td></tr><tr><th scope="row">Zorg voor ouders die ouder worden</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr><th scope="row">Ook in het Engels, voor internationals</th><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr class="g"><th colspan="4" scope="colgroup">Je adviseurs</th></tr><tr><th scope="row">Aanschuiven bij notaris, fiscalist of adviseur</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td>Wanneer nodig</td><td>Wanneer nodig</td></tr><tr><th scope="row">Sparringpartner bij gesprekken met je adviseurs</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr><th scope="row">Je adviseurs op één lijn met je plan</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr><th scope="row">Verwijzing naar een adviseur met vergunning als een product nodig is</th><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr class="g"><th colspan="4" scope="colgroup">Bereikbaar</th></tr><tr><th scope="row">Vragen tussendoor via mail, telefoon en app</th><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr><th scope="row">Hulp bij calamiteiten, ook als jij in het buitenland zit</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td>Tot 4 uur per jaar</td><td>Tot 10 uur per jaar, daarna € 200 per uur</td></tr><tr><th scope="row">Sparringpartner voor de executeur bij overlijden</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr><th scope="row">Antwoord binnen</th><td>Een week</td><td>Drie werkdagen</td><td>Eén werkdag</td></tr><tr><th scope="row">Bij een calamiteit</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td>Binnen één werkdag</td><td>Dezelfde dag, ook in het weekend</td></tr></tbody></table></div><p class="klein">Meer nodig, bijvoorbeeld voor meerdere generaties of een familiebedrijf? Dan maken we een abonnement op maat.</p></div></details>
+  <p class="klein">Inclusief btw. Het eerste jaar staat vast, daarna maandelijks opzegbaar. Per jaar betaal je tien maanden.</p>
+  <h3>Wat je bij elk abonnement krijgt</h3>
+  <div class="vt-wrap"><table class="vt"><thead><tr><th></th><th>Jaarbegeleiding</th><th>Huisplanner</th><th>Familieplanner</th></tr></thead><tbody><tr class="g"><th colspan="4" scope="colgroup">Gesprekken</th></tr><tr><th scope="row">Gesprekken per jaar</th><td>1</td><td>2</td><td>4</td></tr><tr><th scope="row">Samen met je partner</th><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr><th scope="row">Familiegesprek met je kinderen</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td>1 per jaar</td></tr><tr><th scope="row">Gesprek voor je volwassen kinderen</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td>1 per kind per jaar, tot 3 kinderen</td></tr><tr class="g"><th colspan="4" scope="colgroup">Je plan</th></tr><tr><th scope="row">Plan opnieuw doorgerekend</th><td>Elk jaar</td><td>Elk jaar</td><td>Na elke wijziging</td></tr><tr><th scope="row">Naslaggids bijgewerkt</th><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr><th scope="row">Kantelmomenten doorgerekend</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td>1 per jaar, tot 8 uur</td><td>Zodra ze spelen</td></tr><tr><th scope="row">Seintje als nieuwe regels je plan raken</th><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr class="g"><th colspan="4" scope="colgroup">Regelen</th></tr><tr><th scope="row">Testament en levenstestament nagelopen</th><td>Om de drie jaar</td><td>Elk jaar</td><td>Elk jaar</td></tr><tr><th scope="row">Geefplan voor het goede doel bijgehouden</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td>Op verzoek</td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr><th scope="row">Bedrijf en opvolging</th><td>Meegenomen</td><td>Meegenomen</td><td>Bijgehouden en voorbereid</td></tr><tr><th scope="row">Schenken en overdragen aan de volgende generatie</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td>Meegenomen</td><td>Uitgewerkt en bijgehouden</td></tr><tr><th scope="row">Zorg voor ouders die ouder worden</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr><th scope="row">Ook in het Engels, voor internationals</th><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr class="g"><th colspan="4" scope="colgroup">Je adviseurs</th></tr><tr><th scope="row">Aanschuiven bij notaris, fiscalist of adviseur</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td>Wanneer nodig</td><td>Wanneer nodig</td></tr><tr><th scope="row">Sparringpartner bij gesprekken met je adviseurs</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr><th scope="row">Je adviseurs op één lijn met je plan</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr><th scope="row">Verwijzing naar een adviseur met vergunning als een product nodig is</th><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr class="g"><th colspan="4" scope="colgroup">Bereikbaar</th></tr><tr><th scope="row">Vragen tussendoor via mail, telefoon en app</th><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr><th scope="row">Hulp bij calamiteiten, ook als jij in het buitenland zit</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td>Tot 4 uur per jaar</td><td>Tot 10 uur per jaar, daarna € 200 per uur</td></tr><tr><th scope="row">Sparringpartner voor de executeur bij overlijden</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td><span class="v">✓<span class="verborgen"> Inbegrepen</span></span></td></tr><tr><th scope="row">Antwoord binnen</th><td>Een week</td><td>Drie werkdagen</td><td>Eén werkdag</td></tr><tr><th scope="row">Bij een calamiteit</th><td><span class="no">·<span class="verborgen"> Niet</span></span></td><td>Binnen één werkdag</td><td>Dezelfde dag, ook in het weekend</td></tr></tbody></table></div><p class="klein">Meer nodig, bijvoorbeeld voor meerdere generaties of een familiebedrijf? Dan maken we een abonnement op maat.</p>
+ </div></details>
+ </div>
  <p><a class="pijl" href="/prijslijst-arko-hoondert.pdf" target="_blank" rel="noopener">Download alle prijzen en abonnementen (pdf, 3 pagina’s) →</a></p>
-</div></section>
-<section class="sec"><div class="kol stapel">
- <h2>Wat ik niet doe</h2>
- <p>Ik verkoop geen producten, bemiddel niet en ontvang geen provisie. Zoek je een hypotheek, verzekering of belegging, dan verwijs ik je naar een adviseur met vergunning en bereid ik dat gesprek met je voor. Voor die verwijzing krijg ik niets. Een testament of aangifte maken je notaris en fiscalist. Liever zelf aan de slag? Kijk bij de <a href="#cursus">online cursus</a>.</p>
- <p><b style="font-weight:500;color:var(--ink)">Voor wie dit niet is.</b> Zoek je alleen een hypotheek, een belegging of iemand die je aangifte doet, dan ben je bij een ander sneller klaar. Wil je het liever zelf uitzoeken, begin dan met de <a href="#resources">gratis hulpmiddelen</a> of de online cursus.</p>
-</div></section>
-<section class="sec"><div class="kol stapel">
- <h2>Wie er aan tafel zit</h2>
- <p>Ik ben Arko Hoondert, financieel levensplanner. Ik werkte jaren in de fondsenwerving, onder meer bij KWF, en zat aan veel keukentafels waar het ging over onmacht. In 2021 stopte ik met een baan waarin van buiten alles klopte. Nu help ik mensen hun eigen keuzes te maken, meestal samen met hun partner. Twee dagen per week werk ik voor Het Zeeuwse Landschap. <a href="#over">Lees mijn verhaal</a></p>
 </div></section>
 <section class="sec" id="vragen"><div class="kol vragen"><h2>Veelgestelde vragen</h2><div id="faq"></div></div></section>
 <section class="sec" id="begin"><div class="kol c stapel-l">
  <h2>Begin met twintig minuten.</h2>
  <p>Je vertelt wat er speelt, ik stel vooral vragen. Aan het eind zeg ik eerlijk of een plan je verder helpt.</p>
  <p><a class="knop" href="${BOOK}">Plan een gratis kennismaking</a></p>
- <p class="klein">Liever bellen? 06 51 73 97 14</p>
+ <p class="klein">Liever bellen? <a href="tel:+31651739714">06 51 73 97 14</a></p>
 </div></section>`};
 
 const FAQ=[
  ['Wat kost een financieel planner?','Dat verschilt per planner en per vraag. Bij mij kost een Financieel Levensplan in loondienst of met pensioen € 3.500, of € 4.500 als er meer speelt. Eén grote keuze doorrekenen kost € 2.250 of € 2.950. Alle prijzen zijn inclusief btw en staan vooraf vast.'],
  ['Kan ik zelf een financiële planning maken?','Ja, een heel eind. Zet op een rij wat er binnenkomt, wat eruit gaat, wat je hebt en wat je later krijgt. Op <a href="https://www.mijnpensioenoverzicht.nl/" target="_blank" rel="noopener">mijnpensioenoverzicht.nl</a> zie je je AOW en je pensioen. Lastiger is de vraag erachter: wat wil je ermee, en houdt het stand als het anders loopt? Daar helpt een gesprek.'],
  ['Is financiële levensplanning alleen voor mensen met veel geld?','Nee. Het gaat om de keuzes die voor je liggen. Voor wie weinig te kiezen of te regelen heeft, is een heel plan vaak te veel. Dat zeg ik dan ook in de kennismaking.'],
- ['Welk traject past bij mij?','Wil je het hele plaatje, begin dan met een Levensplan. Staat er één ding voorop, zoals je testament, een gift aan een goed doel of een grote beslissing, dan past een van de andere trajecten. Twijfel je, dan zoeken we het samen uit in de kennismaking.'],
  ['Kan ik samen met mijn partner komen?','Graag zelfs. Veel keuzes maak je samen, dus voer ik de gesprekken met jullie allebei en krijgen jullie allebei alle stukken.'],
  ['Wat is het verschil met een financieel adviseur of mijn bank?','Een adviseur of bank helpt je meestal aan een product. Ik verkoop geen producten, bemiddel niet en ontvang geen provisie, ook niet als ik je doorverwijs. Jij bent de enige die mij betaalt, en wat je betaalt weet je vooraf.'],
- ['Wanneer is mijn situatie complex?','Bij een samengesteld gezin, een scheiding, meerdere woningen, een holding, vermogen of pensioen in het buitenland, of zorg voor een kind of ouder. In de kennismaking hoor je welke prijs geldt, en die verandert daarna niet.'],
  ['Hoe en wanneer betaal ik?','Bij een starttraject betaal je de helft bij de start en de helft als je plan af is. Een abonnement betaal je per maand of per jaar.'],
  ['Stel je ook mijn testament op?','Nee. De notaris stelt de akte op en rekent daar zelf voor. Ik zorg dat je de keuzes al gemaakt hebt en precies weet wat je de notaris vraagt.'],
  ['Adviseer je over verzekeringen, hypotheken of beleggingen?','Nee. Ik heb geen vergunning op grond van de Wet op het financieel toezicht. Komt een product aan de orde, dan verwijs ik naar een adviseur met vergunning.'],
