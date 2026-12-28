@@ -438,7 +438,7 @@ function bouw() {
   writeFileSync(join(ROOT, 'stijl.css'), readFileSync(join(ROOT, '_bron', 'stijl.css'), 'utf8'));
   // {{WELKOM_DIRECT}} en {{KIT_NIEUWS}}: of de site het nieuwsbriefformulier zelf verstuurt en doorgaat naar /welkom/ (zie WELKOM in _bron/paginas.mjs)
   writeFileSync(join(ROOT, 'site.js'), readFileSync(join(ROOT, '_bron', 'site.js'), 'utf8')
-    .replace('{{WELKOM_DIRECT}}', String(WELKOM.direct === true)).replace('{{KIT_NIEUWS}}', String(KIT.nieuws))
+    .replace('{{WELKOM_DIRECT}}', String(WELKOM.direct === true)).replaceAll('{{KIT_NIEUWS}}', String(KIT.nieuws))
     .replace('{{WACHTLIJST_DIRECT}}', String(WACHTLIJST.direct === true)).replace('{{KIT_WACHTLIJST}}', String(KIT.wachtlijst))
     .replace('{{BOEK_API}}', BOEKEN.api).replace('{{BOOK}}', BOEKEN.link));
   for (const k of GEBOUWD) bouwVast(k);

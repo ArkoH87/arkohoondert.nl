@@ -606,6 +606,8 @@ footer .wet{max-width:640px;margin:22px auto 0;font-size:12px;line-height:1.6;co
 .afskeus{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}.afskeus strong{font-weight:500;color:var(--ink)}
 .afsform label{display:grid;gap:6px}
 .afsform input,.afsform textarea{width:100%;box-sizing:border-box;padding:13px 16px;border:1px solid var(--veld);border-radius:4px;background:#fff;font:400 17px var(--ui);color:var(--ink);resize:vertical}
+.afsform label.vink{display:flex;gap:10px;margin:0}.afsform .vink input{width:20px;height:20px;padding:0;flex:none}
+.afsbrief{margin-top:12px}
 .afsform .afsval{position:absolute;left:-9999px}
 .afsform .knop{justify-self:start}.afsform .knop:disabled{opacity:.6}
 .afsklaar{margin-top:22px}.afsklaar p{margin:10px 0 22px}

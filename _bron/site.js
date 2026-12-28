@@ -231,11 +231,12 @@
   <label>Je naam<input name="naam" autocomplete="name" maxlength="80" required></label>
   <label>Je e-mailadres<input name="email" type="email" autocomplete="email" maxlength="120" required></label>
   <label><span>Waar wil je het over hebben? <span class="klein">Mag leeg blijven. Eén zin is genoeg.</span></span><textarea name="vraag" maxlength="500" rows="3"></textarea></label>
+  <label class="vink"><input type="checkbox" name="nieuwsbrief"><span>Schrijf me ook in voor je nieuwsbrief. Elke zaterdag één essay, afmelden kan met één klik.</span></label>
   <label class="afsval" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
   <button class="knop">Zet in de agenda</button>
   <p class="klein">Je krijgt een uitnodiging per mail, met de link voor het gesprek. Ik neem alleen op als jij dat aan het begin goed vindt. <a href="/privacy/">Privacy</a></p>
 </form>
-<div class="afsklaar" hidden><h3 tabindex="-1">Je afspraak staat.</h3><p></p><button type="button" class="knop rand afsdicht">Sluiten</button></div>
+<div class="afsklaar" hidden><h3 tabindex="-1">Je afspraak staat.</h3><p></p><p class="afsbrief" role="status" hidden></p><button type="button" class="knop rand afsdicht">Sluiten</button></div>
 </div>`;
     document.body.appendChild(venster);
     $('.afsuit').addEventListener('click', () => venster.close());
@@ -299,6 +300,22 @@
     } catch (e) { meld(`<p>De agenda laadt nu niet. ${uitweg}</p>`); }
   }
 
+  // Alleen met het vinkje aan, en pas als de afspraak staat: hetzelfde Kit-formulier als op /nieuwsbrief/.
+  // Wil Kit eerst een controle tonen (status quarantined), dan maakt de bezoeker het daar zelf af. De afspraak hangt er nooit van af.
+  async function schrijfIn(adres) {
+    const p = $('.afsbrief'), d = new FormData(); d.append('email_address', adres);
+    let html = 'Aanmelden voor de nieuwsbrief lukte niet. Dat kan alsnog <a href="/nieuwsbrief/">op deze pagina</a>.', naar = '';
+    try {
+      const j = await vraag('https://app.kit.com/forms/{{KIT_NIEUWS}}/subscriptions', { method: 'POST', body: d, headers: { Accept: 'application/json' } });
+      if (j.status === 'success') html = 'Je bent ook ingeschreven voor mijn nieuwsbrief. Elke zaterdag krijg je een essay.';
+      else if (j.status === 'quarantined' && String(j.url || '').startsWith('https://app.kit.com/')) {
+        html = 'Voor de nieuwsbrief is nog één klik nodig: <a target="_blank" rel="noopener">maak je aanmelding af</a>.'; naar = j.url;
+      }
+    } catch (e) {}
+    p.innerHTML = html; if (naar) p.querySelector('a').href = naar;
+    p.hidden = false;
+  }
+
   async function stuur(e) {
     e.preventDefault(); if (bezig) return;
     const f = e.target, knop = f.querySelector('.knop'), tekst = knop.textContent;
@@ -308,7 +325,10 @@
       if (a.ok) {
         const van = new Date(tijd);
         $('.afsklaar p').textContent = `${groot(LANG.format(van))} om ${KLOK.format(van)}. De uitnodiging met de link gaat naar ${f.email.value.trim()}. Niets gezien? Kijk even bij ongewenste mail.`;
+        const brief = f.nieuwsbrief.checked && f.email.value.trim();
+        $('.afsbrief').hidden = true;
         f.reset(); toon('klaar'); $('.afsklaar h3').focus();
+        if (brief) schrijfIn(brief);
       } else if (a.fout === 'bezet') await haal('<p>Die tijd is net vergeven. Kies een andere.</p>');
       else if (a.fout === 'dubbel') meld('<p>Er staat al een kennismaking op dit e-mailadres. Verzetten kan via de uitnodiging in je mail.</p>');
       else throw new Error(a.fout);
