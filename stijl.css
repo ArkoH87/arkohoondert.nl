@@ -304,7 +304,7 @@ td.n,th.n{text-align:right;white-space:nowrap;padding-right:0}
 .lpster{display:inline-flex;gap:2px}
 .lpster svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.4;stroke-linejoin:round}
 .lpster .vol{fill:var(--ink)}
-.lpvolg{display:flex;gap:4px;margin:12px 0 0 -11px}
+.lpvolg{display:flex;flex-wrap:wrap;gap:0 4px;margin:12px 0 0 -11px}
 .lpvolg a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--ink)}
 .lpvolg a:hover{color:var(--muted)}
 .lpvolg svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -576,3 +576,37 @@ footer .wet{max-width:640px;margin:22px auto 0;font-size:12px;line-height:1.6;co
 .tussenkaart .verder[hidden]{display:none}
 @media(prefers-reduced-motion:no-preference){.tussenform::before{transition:opacity .25s ease-out}.tussenkaart{transition:box-shadow .25s ease-out}}
 @media print{.tussenform{display:none}}
+
+/* Venster om een kennismaking te boeken (zie het laatste blok in site.js) */
+.afsopen{overflow:hidden}
+.afs{width:min(880px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--body)}
+.afs::backdrop{background:rgba(24,48,38,.55)}
+.afskop{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 32px;background:var(--bg);border-bottom:1px solid var(--rule)}
+.afskop h2{margin:0;font:400 26px/1.2 var(--ed);color:var(--ink)}
+.afs h2:focus,.afs h3:focus,.afsdag:focus,.afskeus strong:focus{outline:0}
+.afsuit,.afsterug{min-height:44px;padding:0;border:0;background:none;font:400 16px var(--ui);color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.afslijf{padding:22px 32px 32px;font:400 17px/1.5 var(--ui)}
+.afslijf p{margin:0}.afslijf h3{margin:0;font:500 18px/1.3 var(--ui);color:var(--ink)}
+.afsfeit{color:var(--muted)}
+.afsmeld p{margin-top:18px;padding:14px 16px;border:1px solid var(--veld);border-radius:4px;background:#fff}
+.afskies{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;margin-top:22px}
+.afsmaand{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.afsmaand button{width:44px;height:44px;border:0;background:none;font:400 20px var(--ui);color:var(--ink);cursor:pointer}.afsmaand button:disabled{color:var(--veld);cursor:default}
+.afsweek,.afsdagen{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.afsweek{margin-bottom:6px;font-size:14px;color:var(--muted)}
+.afsdagen span,.afsdagen button{display:flex;align-items:center;justify-content:center;min-height:46px;font:400 16px var(--ui)}
+.afsdagen span{color:#8a968d}
+.afsdagen button,.afstijden button{border:1px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);cursor:pointer;padding:0}
+.afsdagen button:hover,.afstijden button:hover{background:var(--pale)}
+.afsdagen button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.afsdag{margin-top:14px!important}
+.afstijden{display:grid;gap:8px;margin-top:12px}.afstijden button{min-height:48px;font:400 17px var(--ui)}
+.afsform{display:grid;gap:16px;max-width:520px;margin-top:22px}
+.afsform[hidden],.afskies[hidden]{display:none}
+.afskeus{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}.afskeus strong{font-weight:500;color:var(--ink)}
+.afsform label{display:grid;gap:6px}
+.afsform input,.afsform textarea{width:100%;box-sizing:border-box;padding:13px 16px;border:1px solid var(--veld);border-radius:4px;background:#fff;font:400 17px var(--ui);color:var(--ink);resize:vertical}
+.afsform .afsval{position:absolute;left:-9999px}
+.afsform .knop{justify-self:start}.afsform .knop:disabled{opacity:.6}
+.afsklaar{margin-top:22px}.afsklaar p{margin:10px 0 22px}
+@media(max-width:700px){.afs{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border:0;border-radius:0}.afskop{padding:10px 20px}.afskop h2{font-size:22px}.afslijf{padding:16px 20px 32px}.afskies{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:14px}.afsweek,.afsdagen{gap:4px}.afstijden{grid-template-columns:repeat(3,minmax(0,1fr))}.afsform .knop{width:100%}}

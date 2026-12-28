@@ -26,6 +26,10 @@ export const NIET_IN_OVERZICHT=['drieLevensvragen',...GEPARKEERD];
 // Welkom na aanmelden voor de nieuwsbrief (/welkom/, zie _bron/welkom.mjs en _bron/site.js).
 // direct: de site verstuurt het nieuwsbriefformulier zelf en gaat door naar /welkom/ (in Kit staat het formulier op Auto-confirm).
 // form: eigen Kit-formulier voor de antwoorden, zonder mail. De getallen daaronder zijn de Kit-tags per antwoord.
+// Kennismaking boeken. link = de pagina van Google Agenda; api = het adres van het script in Arko's Google-account (zie _bron/afspraak-script/LEESMIJ.md).
+// Zolang api leeg is, opent elke knop gewoon de link.
+export const BOEKEN={link:'https://calendar.app.google/uK1NGzYM1U4datPM6',api:'https://script.google.com/macros/s/AKfycbwxxda5rkr2o_bbEhMurJZpidxUTcZV2Vqvh-cWWuDbdjc6phTvF-mD18j8QPXS7Qaz2A/exec'};
+const BOOK=BOEKEN.link;
 export const WELKOM={direct:true,form:10349943,
  keuze:{stoppen:27519835,kinderen:27519836,huis:27519837,nalaten:27519838,geregeld:27891924,alles:27892012,open:27519839},
  drempel:{richting:27519840,rust:27519841,ritme:27519842,ruimte:27519843},
@@ -43,7 +47,7 @@ const NAV={nl:[['home','Home'],['over','Over'],['essays','Essays'],['resources',
 const BOEK={nl:['boek','Mijn boek'],en:['en-my-book','My book']};
 const PAAR={home:'en',over:'en-about',essays:'en-essays',essay:'en-essays',resources:'en-resources',download:'en-resources',levensplanning:'en-life-planning','levensplan-voorbeeld':'en-life-planning',boek:'en-my-book',contact:'en-contact',cursus:'en-resources'};
 const TERUG={en:'home','en-about':'over','en-essays':'essays','en-resources':'resources','en-life-planning':'levensplanning','en-my-book':'boek','en-contact':'contact'};
-const BOOK='https://calendar.app.google/uK1NGzYM1U4datPM6';
+
 
 const nav=(lang,cur,zonder)=>`<nav class="nav" aria-label="Menu">${NAV[lang].map(([h,t])=>`<a href="#${h}"${h==cur?' aria-current="page"':''}>${t}</a>`).join('')}<a class="knop boekknop" href="#${BOEK[lang][0]}"${BOEK[lang][0]==cur?' aria-current="page"':''}>${BOEK[lang][1]}</a>${zonder?taal(lang,cur).replace('class="taal"','class="taal mob"'):taal(lang,cur)}</nav>`;
 const taal=(lang,cur)=>`<a class="taal" href="#${lang=='nl'?(PAAR[cur]||'en'):(TERUG[cur]||'home')}" lang="${lang=='nl'?'en':'nl'}">${lang=='nl'?'English':'Nederlands'}</a>`;
@@ -277,7 +281,7 @@ const ERVARINGEN=[];
 const STERREN=null;
 const sterRij=n=>`<span class="lpster" aria-hidden="true">${[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24"${i<=Math.round(n)?' class="vol"':''}><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>`).join('')}</span>`;
 const icoon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-const volglinks=`<p class="lpvolg"><a href="https://www.linkedin.com/in/arkohoondert/" target="_blank" rel="noopener" aria-label="Arko Hoondert op LinkedIn" title="LinkedIn">${icoon('<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 10.5v6M8 7.4v.1M12 16.5v-6M12 13.200c0-3.400 4.200-3.600 4.200-.4v3.700"/>')}</a><a href="https://www.instagram.com/arkohoondert/" target="_blank" rel="noopener" aria-label="Arko Hoondert op Instagram" title="Instagram">${icoon('<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><path d="M16.800 7.200v.1"/>')}</a></p>`;
+const volglinks=`<p class="lpvolg"><a href="mailto:info@arkohoondert.nl" aria-label="Mail Arko Hoondert" title="E-mail">${icoon('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 7l8.500 6 8.500-6"/>')}</a><a href="https://signal.me/#p/+31651739714" target="_blank" rel="noopener" aria-label="Stuur Arko Hoondert een bericht via Signal" title="Signal">${icoon('<path stroke-dasharray="3.200 2.100" stroke-linecap="butt" d="M12 2.800a9.200 9.200 0 1 1-4.300 17.300L3 21l.9-4.700A9.200 9.200 0 0 1 12 2.800z"/><path fill="currentColor" stroke="none" d="M12 5.800a6.200 6.200 0 1 1-3 11.600l-2.600.6.600-2.600A6.200 6.200 0 0 1 12 5.800z"/>')}</a><a href="https://wa.me/31651739714" target="_blank" rel="noopener" aria-label="Stuur Arko Hoondert een bericht via WhatsApp" title="WhatsApp">${icoon('<path d="M12 3a9 9 0 1 1-4.400 16.900L3 21l1.200-4.500A9 9 0 0 1 12 3z"/><path d="M8.700 8.200c.3-.5 1-.5 1.200 0l.6 1.400c.1.300 0 .6-.2.800l-.5.6c.6 1.300 1.700 2.400 3.100 3l.6-.6c.2-.2.5-.3.800-.2l1.400.7c.5.2.5.900.1 1.200-.7.700-1.700.9-2.600.6-2.300-.7-4.100-2.500-4.900-4.900-.3-.9-.2-1.900.4-2.600z"/>')}</a><a href="https://www.linkedin.com/in/arkohoondert/" target="_blank" rel="noopener" aria-label="Arko Hoondert op LinkedIn" title="LinkedIn">${icoon('<rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M8 10.5v6M8 7.4v.1M12 16.5v-6M12 13.200c0-3.400 4.200-3.600 4.200-.4v3.700"/>')}</a><a href="https://www.instagram.com/arkohoondert/" target="_blank" rel="noopener" aria-label="Arko Hoondert op Instagram" title="Instagram">${icoon('<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/><path d="M16.800 7.200v.1"/>')}</a></p>`;
 const DRIELEVENS=[
  ['lang','Lang leven','Ze worden ouder dan gedacht.','Paul bouwt als dga zelf zijn pensioen op. Met een dag minder werk komen ze rond, als er genoeg in de bv blijft en hun uitgaven niet meegroeien.','Paul kiest zijn vrije dag. Ze spreken af welk geld in de bv voor later is.'],
  ['kort','Kort leven','Een van de twee overlijdt.','Hun testament is van voor de geboorte van hun dochter. Niemand weet waar de papieren liggen, of wat er met de bv moet gebeuren.','Ze gaan naar de notaris en leggen alles op één plek.'],
