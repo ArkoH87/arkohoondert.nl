@@ -272,6 +272,18 @@ const NIET=['Boekhouder','Hypotheekadviseur','Verzekeraar','Vermogensbeheerder',
 // Ervaringen van klanten: [tekst, naam zoals de klant hem wil, maand en jaar]. Alleen echte, met toestemming via vertel.arkohoondert.nl.
 // Zolang de lijst leeg is, staat het blok niet op de pagina.
 const ERVARINGEN=[];
+// Sterren onder de naam: {score:5, aantal:3, bron:'Trustpilot', url:'https://nl.trustpilot.com/review/arkohoondert.nl'}.
+// Alleen het echte gemiddelde van de bron. Zolang dit null is, staan er geen sterren op de pagina.
+const STERREN=null;
+const sterRij=n=>`<span class="lpster" aria-hidden="true">${[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24"${i<=Math.round(n)?' class="vol"':''}><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>`).join('')}</span>`;
+const DEEL='https://arkohoondert.nl/levensplanning/', DEELTEKST='Financiële levensplanning bij Arko Hoondert';
+const icoon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const deelknoppen=`<div class="lpdeel"><span class="klein">Deel deze pagina</span>
+ <a href="https://wa.me/?text=${encodeURIComponent(DEELTEKST+' '+DEEL)}" target="_blank" rel="noopener" aria-label="Deel via WhatsApp" title="WhatsApp">${icoon('<path d="M4 20l1.2-4.1A8.2 8.2 0 1 1 8.300 18.900z"/><path d="M9 8.300c-.5 3 3.700 7.200 6.700 6.700l.8-1.700-2.200-1.100-1 .9a5.500 5.500 0 0 1-2.400-2.400l.9-1L10.700 7.500z"/>')}</a>
+ <a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(DEEL)}" target="_blank" rel="noopener" aria-label="Deel via LinkedIn" title="LinkedIn">${icoon('<rect x="3.500" y="3.500" width="17" height="17" rx="2"/><path d="M8 10.500V16.500M8 7.400v.1M12 16.500v-6M12 13.200c0-3.400 4.200-3.600 4.200-.4v3.700"/>')}</a>
+ <a href="mailto:?subject=${encodeURIComponent(DEELTEKST)}&amp;body=${encodeURIComponent(DEEL)}" aria-label="Deel via e-mail" title="E-mail">${icoon('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.500 6.500L12 13l8.500-6.500"/>')}</a>
+ <button type="button" data-kopieer="${DEEL}" aria-label="Kopieer de link" title="Kopieer de link">${icoon('<path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/>')}</button>
+ <span class="klein" role="status"></span></div>`;
 const DRIELEVENS=[
  ['lang','Lang leven','Ze worden ouder dan gedacht.','Paul bouwt als dga zelf zijn pensioen op. Met een dag minder werk komen ze rond, als er genoeg in de bv blijft en hun uitgaven niet meegroeien.','Paul kiest zijn vrije dag. Ze spreken af welk geld in de bv voor later is.'],
  ['kort','Kort leven','Een van de twee overlijdt.','Hun testament is van voor de geboorte van hun dochter. Niemand weet waar de papieren liggen, of wat er met de bv moet gebeuren.','Ze gaan naar de notaris en leggen alles op één plek.'],
@@ -279,7 +291,7 @@ const DRIELEVENS=[
 
 P.levensplanning={lang:'nl',t:'Levensplanning',h:`
 <section class="sec lpboven"><div class="breed lptwee">
- <div class="lpprofiel"><img src="/img/vierkant.webp" alt="Arko Hoondert" width="800" height="800"><div><p class="lpnaam">Arko Hoondert</p><p class="lprol">Financieel levensplanner</p></div></div>
+ <div class="lpprofiel"><img src="/img/vierkant.webp" alt="Arko Hoondert" width="800" height="800"><div><p class="lpnaam">Arko Hoondert</p><p class="lprol">Financieel levensplanner</p>${STERREN?`<p class="lpscore"><a href="${STERREN.url}" target="_blank" rel="noopener">${sterRij(STERREN.score)}<span>${String(STERREN.score).replace('.',',')} van 5, ${STERREN.aantal} ${STERREN.aantal===1?'beoordeling':'beoordelingen'} op ${STERREN.bron}</span></a></p>`:''}</div>${deelknoppen}</div>
  <div class="lprechts">
   <div class="lpkaart" id="kennismaking"><p class="lab">Aan tafel of via video</p><h1>Financiële levensplanning</h1><p>Loop je rond met een grote keuze over je werk, je huis, je kinderen of wat je nalaat? Samen maken we één plan. Eerst hoe je wilt leven, dan je geld.</p>
    <dl class="lpprijs"><div><dt>Kennismaking</dt><dd>20 minuten, gratis</dd></div><div><dt>Financieel Levensplan</dt><dd>Vanaf € 3.500 <span>incl. btw</span></dd></div></dl>

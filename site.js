@@ -140,7 +140,15 @@
     if (blok) { blok.open = true; d.scrollIntoView(); }
   }
 
-  function start() { essays(); hulp(); prijshulp(); levens(); openBlok(); window.addEventListener('hashchange', openBlok); }
+  // Deelknop: kopieer het adres van de pagina.
+  function kopieer() {
+    document.querySelectorAll('[data-kopieer]').forEach((k) => k.addEventListener('click', async () => {
+      const m = k.parentNode.querySelector('[role="status"]');
+      try { await navigator.clipboard.writeText(k.dataset.kopieer); m.textContent = 'Link gekopieerd'; }
+      catch (e) { m.textContent = k.dataset.kopieer; }
+    }));
+  }
+  function start() { kopieer(); essays(); hulp(); prijshulp(); levens(); openBlok(); window.addEventListener('hashchange', openBlok); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 
