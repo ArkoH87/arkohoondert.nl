@@ -196,13 +196,18 @@
 // De vrije tijden komen uit Arko's agenda via een klein script in zijn Google-account (BOEKEN in _bron/paginas.mjs; broncode in _bron/afspraak-script/).
 // Er gaat pas iets naar Google als iemand op de knop klikt. Zonder JavaScript, zonder adres of bij een storing werkt de gewone link naar Google Agenda.
 (function () {
-  const API = 'https://script.google.com/macros/s/AKfycbwxxda5rkr2o_bbEhMurJZpidxUTcZV2Vqvh-cWWuDbdjc6phTvF-mD18j8QPXS7Qaz2A/exec', LINK = 'https://calendar.app.google/uK1NGzYM1U4datPM6', MINUTEN = 20, ZONE = 'Europe/Amsterdam';
+  const API = 'https://script.google.com/macros/s/AKfycbwxxda5rkr2o_bbEhMurJZpidxUTcZV2Vqvh-cWWuDbdjc6phTvF-mD18j8QPXS7Qaz2A/exec', LINK = 'https://calendar.app.google/uK1NGzYM1U4datPM6', ZONE = 'Europe/Amsterdam';
   if (!API || document.documentElement.lang !== 'nl' || typeof HTMLDialogElement === 'undefined') return;
   const nl = (opties) => new Intl.DateTimeFormat('nl-NL', { timeZone: ZONE, ...opties });
   const MAAND = nl({ month: 'long', year: 'numeric' }), LANG = nl({ weekday: 'long', day: 'numeric', month: 'long' }), KLOK = nl({ hour: '2-digit', minute: '2-digit' });
   const SLEUTEL = new Intl.DateTimeFormat('en-CA', { timeZone: ZONE, year: 'numeric', month: '2-digit', day: '2-digit' });
   const groot = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-  let venster, dagen = {}, maand = null, dag = '', tijd = '', geopend = 0, bezig = false;
+  // Een knop met data-afs="chat" (de pagina /chat/ voor mensen van LinkedIn) opent hetzelfde venster met een langer gesprek.
+  const SOORTEN = {
+    '': { minuten: 20, kop: 'Plan een gratis kennismaking', uitweg: `<a href="${LINK}">Kies een tijd in Google Agenda</a> of bel <a href="tel:+31651739714">06 51 73 97 14</a>.` },
+    chat: { minuten: 40, kop: 'Kies een moment', uitweg: 'Bel of app <a href="tel:+31651739714">06 51 73 97 14</a>, of mail <a href="mailto:info@arkohoondert.nl">info@arkohoondert.nl</a>.' }
+  };
+  let soort = '', venster, dagen = {}, maand = null, dag = '', tijd = '', geopend = 0, bezig = false;
   const $ = (s) => venster.querySelector(s);
 
   async function vraag(adres, opties) {
@@ -217,9 +222,9 @@
   function maak() {
     venster = document.createElement('dialog');
     venster.className = 'afs'; venster.setAttribute('aria-labelledby', 'afs-t');
-    venster.innerHTML = `<div class="afskop"><h2 id="afs-t" tabindex="-1">Plan een gratis kennismaking</h2><button type="button" class="afsuit">Sluiten</button></div>
+    venster.innerHTML = `<div class="afskop"><h2 id="afs-t" tabindex="-1"></h2><button type="button" class="afsuit">Sluiten</button></div>
 <div class="afslijf">
-<p class="afsfeit">20 minuten, gratis, via Google Meet</p>
+<p class="afsfeit"></p>
 <div class="afsmeld" role="status" aria-live="polite"></div>
 <div class="afskies" hidden>
   <div><div class="afsmaand"><h3 aria-live="polite"></h3><span><button type="button" data-m="-1" aria-label="Vorige maand">←</button><button type="button" data-m="1" aria-label="Volgende maand">→</button></span></div>
@@ -252,12 +257,11 @@
   }
 
   const meld = (html) => { $('.afsmeld').innerHTML = html; };
-  const uitweg = `<a href="${LINK}">Kies een tijd in Google Agenda</a> of bel <a href="tel:+31651739714">06 51 73 97 14</a>.`;
 
   function toon(deel) {
     for (const d of ['kies', 'form', 'klaar']) $('.afs' + d).hidden = d !== deel;
     if (deel === 'form') {
-      const van = new Date(tijd), tot = new Date(van.getTime() + MINUTEN * 60000);
+      const van = new Date(tijd), tot = new Date(van.getTime() + SOORTEN[soort].minuten * 60000);
       $('.afskeus strong').textContent = `${groot(LANG.format(van))}, ${KLOK.format(van)} tot ${KLOK.format(tot)}`;
       $('.afskeus strong').focus();
     }
@@ -289,7 +293,7 @@
     toon(''); dag = ''; tijd = '';
     meld('<p>Ik zoek vrije tijden in mijn agenda…</p>');
     try {
-      const a = await vraag(API + '?actie=tijden');
+      const a = await vraag(API + '?actie=tijden&soort=' + soort);
       if (!Array.isArray(a.tijden)) throw new Error('geen tijden');
       dagen = {};
       for (const x of a.tijden) { const d = new Date(x); if (!isNaN(d)) (dagen[SLEUTEL.format(d)] ||= []).push(d.toISOString()); }
@@ -297,7 +301,7 @@
       if (!eerste) { meld(`<p>Er is de komende weken geen tijd vrij. Bel me op <a href="tel:+31651739714">06 51 73 97 14</a> of <a href="/contact/">stuur een bericht</a>.</p>`); return; }
       maand = new Date(Date.UTC(+eerste.slice(0, 4), +eerste.slice(5, 7) - 1, 1));
       meld(melding || ''); toon('kies'); tekenMaand(); tekenTijden();
-    } catch (e) { meld(`<p>De agenda laadt nu niet. ${uitweg}</p>`); }
+    } catch (e) { meld(`<p>De agenda laadt nu niet. ${SOORTEN[soort].uitweg}</p>`); }
   }
 
   // Alleen met het vinkje aan, en pas als de afspraak staat: hetzelfde Kit-formulier als op /nieuwsbrief/.
@@ -321,7 +325,7 @@
     const f = e.target, knop = f.querySelector('.knop'), tekst = knop.textContent;
     bezig = true; knop.disabled = true; knop.textContent = 'Even geduld…'; meld('');
     try {
-      const a = await vraag(API, { method: 'POST', body: JSON.stringify({ tijd, naam: f.naam.value.trim(), email: f.email.value.trim(), vraag: f.vraag.value.trim(), website: f.website.value, duur: Date.now() - geopend }) });
+      const a = await vraag(API, { method: 'POST', body: JSON.stringify({ tijd, soort, naam: f.naam.value.trim(), email: f.email.value.trim(), vraag: f.vraag.value.trim(), website: f.website.value, duur: Date.now() - geopend }) });
       if (a.ok) {
         const van = new Date(tijd);
         $('.afsklaar p').textContent = `${groot(LANG.format(van))} om ${KLOK.format(van)}. De uitnodiging met de link gaat naar ${f.email.value.trim()}. Niets gezien? Kijk even bij ongewenste mail.`;
@@ -332,15 +336,17 @@
       } else if (a.fout === 'bezet') await haal('<p>Die tijd is net vergeven. Kies een andere.</p>');
       else if (a.fout === 'dubbel') meld('<p>Er staat al een kennismaking op dit e-mailadres. Verzetten kan via de uitnodiging in je mail.</p>');
       else throw new Error(a.fout);
-    } catch (err) { meld(`<p>Er ging iets mis. Krijg je zo geen uitnodiging per mail, dan staat de afspraak niet vast. ${uitweg}</p>`); }
+    } catch (err) { meld(`<p>Er ging iets mis. Krijg je zo geen uitnodiging per mail, dan staat de afspraak niet vast. ${SOORTEN[soort].uitweg}</p>`); }
     bezig = false; knop.disabled = false; knop.textContent = tekst; venster.scrollTop = 0;
   }
 
   document.addEventListener('click', (e) => {
-    const a = e.target.closest && e.target.closest(`a[href="${LINK}"]`);
+    const a = e.target.closest && e.target.closest(`a[href="${LINK}"],a[data-afs]`);
     if (!a || a.closest('.afs') || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
     e.preventDefault();
     if (!venster) maak();
+    soort = SOORTEN[a.dataset.afs] ? a.dataset.afs : '';
+    $('#afs-t').textContent = SOORTEN[soort].kop; $('.afsfeit').textContent = `${SOORTEN[soort].minuten} minuten, gratis, via Google Meet`;
     geopend = Date.now(); document.documentElement.classList.add('afsopen'); venster.showModal(); $('#afs-t').focus(); haal();
   });
 })();

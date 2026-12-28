@@ -13,7 +13,7 @@
 
 ## Tijden wijzigen
 
-Bovenin `Code.gs` onder `REGELS`. Daarna Implementeren, Implementaties beheren, potlood, Nieuwe versie. Het adres blijft gelijk.
+Bovenin `Code.gs` onder `REGELS`. `minuten` geldt voor de gewone kennismaking, `minutenChat` voor `/chat/` (mensen van LinkedIn). Daarna Implementeren, Implementaties beheren, potlood, Nieuwe versie. Het adres blijft gelijk.
 
 ## Uitzetten
 

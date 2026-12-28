@@ -124,13 +124,13 @@ const zonderOnderwerp = ESSAYS.filter((e) => !ONDERWERP_ID(e[3])).map((e) => e[4
 // ---------- adressen ----------
 const PAD = {
   home: '/', over: '/over/', essays: '/essays/', resources: '/resources/', levensplanning: '/levensplanning/', 'levensplan-voorbeeld': '/levensplanning/voorbeeld/',
-  cursus: '/cursus/', boek: '/boek/', contact: '/contact/', voorwaarden: '/voorwaarden/', privacy: '/privacy/',
+  cursus: '/cursus/', boek: '/boek/', contact: '/contact/', chat: '/chat/', voorwaarden: '/voorwaarden/', privacy: '/privacy/',
   en: '/en/', 'en-about': '/en/about/', 'en-essays': '/en/essays/', 'en-resources': '/en/resources/',
   'en-life-planning': '/en/life-planning/', 'en-my-book': '/en/my-book/', 'en-contact': '/en/contact/',
   'en-staying': '/en/staying-for-good/', 'en-staying-review': '/en/staying-for-good/before-your-review/',
   'leer-start': 'https://leer.arkohoondert.nl/', 'leer-proef': 'https://leer.arkohoondert.nl/proef',
 };
-const GEBOUWD = ['home', 'over', 'essays', 'resources', 'levensplanning', 'levensplan-voorbeeld', 'cursus', 'boek', 'contact', 'voorwaarden', 'privacy',
+const GEBOUWD = ['home', 'over', 'essays', 'resources', 'levensplanning', 'levensplan-voorbeeld', 'cursus', 'boek', 'contact', 'chat', 'voorwaarden', 'privacy',
   'en', 'en-about', 'en-essays', 'en-resources', 'en-life-planning', 'en-my-book', 'en-contact', 'en-staying', 'en-staying-review'];
 
 function links(html) {
@@ -220,6 +220,7 @@ const INFO = {
   'levensplan-voorbeeld': ['Voorbeeld financieel levensplan: Ingrid en Paul · Arko Hoondert', 'Hoe ziet een financieel levensplan eruit? Bekijk het verzonnen voorbeeld van Ingrid en Paul: minder werken, hun dochter helpen, en of dat standhoudt in drie levens.'],
   cursus: ['Jouw Financieel Levensplan, online cursus · Arko Hoondert', 'Maak je eigen levensplan in je eigen tempo: vijftien workshops op video en een werkboek dat meerekent. Alleen of samen.'],
   boek: ['Keuzes die standhouden, het boek · Arko Hoondert', 'Ik schrijf het boek Keuzes die standhouden in het openbaar. Elke zaterdag een essay in mijn nieuwsbrief. Het boek verschijnt in 2027.'],
+  chat: ['Kennismaken met Arko Hoondert', 'Veertig minuten kennismaken via Google Meet. Kies zelf een moment in mijn agenda.'],
   contact: ['Contact en gratis kennismaking · Arko Hoondert', 'Plan een gratis kennismaking van twintig minuten, bel of mail Arko Hoondert, financieel levensplanner in Amsterdam.'],
   voorwaarden: ['Algemene voorwaarden · Arko Hoondert', 'De algemene voorwaarden van Arko Hoondert, financieel levensplanner.'],
   privacy: ['Privacyverklaring · Arko Hoondert', 'Hoe Arko Hoondert omgaat met je persoonsgegevens: welke gegevens, waarvoor, hoe lang en met wie.'],
