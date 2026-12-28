@@ -316,7 +316,7 @@ P.levensplanning={lang:'nl',t:'Levensplanning',h:`
  <ul class="lvragen">
   <li><b>Je plan in het kort.</b> Wat je wilt, wat je hebt besloten en wat dat betekent.</li>
   <li><b>Je to-do-lijst.</b> Wat je nog regelt, de belangrijkste dingen eerst.</li>
-  <li><b>Je naslaggids.</b> Wat er geregeld is, welke keuzes je hebt en waarom je koos wat je koos. Voor jou, je naasten en je notaris.</li>
+  <li><b>Je naslaggids.</b> Wat er geregeld is, welke keuzes je hebt en waarom je koos wat je koos. Voor jou, je naasten, je notaris en je vermogensbeheerder.</li>
  </ul>
 </div></section>
 <section class="sec" id="voorbeeld"><div class="kol stapel-l">
