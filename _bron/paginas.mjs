@@ -337,7 +337,7 @@ P.levensplanning={lang:'nl',t:'Levensplanning',h:`
 </div></section>
 <section class="sec" id="tarieven"><div class="kol stapel-l">
  <div class="stapel"><h2>Wat kost het?</h2><p>Een Financieel Levensplan brengt je leven en je geld samen in één plan. Dat is de basis. Als die er ligt, kun je ook de andere vragen goed beantwoorden: stoppen, helpen, aflossen of nalaten.</p><p>Je betaalt een vaste prijs die je vooraf op papier krijgt. Daarin zitten alle gesprekken, het rekenwerk en je plan op papier.</p></div>
- <div><p class="prijs">€ 3.500 tot € 7.850</p><p class="klein">Inclusief btw. Dat is € 2.893 tot € 6.488 exclusief btw.</p></div>
+ <div><p class="prijs">€ 3.500 tot € 9.075</p><p class="klein">Inclusief btw. Dat is € 2.893 tot € 7.500 exclusief btw.</p></div>
  <div class="kaart hulpkaart" id="prijshulp" data-boek="${BOOK}">
   <h3>Wat kost het voor jou?</h3>
   <ul class="hkeus" id="hkeus" hidden></ul>
@@ -349,7 +349,7 @@ P.levensplanning={lang:'nl',t:'Levensplanning',h:`
   <div class="tabel"><table class="ptab"><thead><tr><th>Traject</th><th class="n">Overzichtelijk</th><th class="n">Er speelt meer</th></tr></thead><tbody>
    <tr><td>In loondienst of met pensioen</td><td class="n" data-l="Overzichtelijk">€ 3.500<span class="ex">€ 2.893 excl. btw</span></td><td class="n" data-l="Er speelt meer">€ 4.500<span class="ex">€ 3.719 excl. btw</span></td></tr>
    <tr><td>Met een eenmanszaak</td><td class="n" data-l="Overzichtelijk">€ 4.550<span class="ex">€ 3.760 excl. btw</span></td><td class="n" data-l="Er speelt meer">€ 6.000<span class="ex">€ 4.959 excl. btw</span></td></tr>
-   <tr><td>Met een bv</td><td class="n" data-l="Overzichtelijk">€ 5.450<span class="ex">€ 4.504 excl. btw</span></td><td class="n" data-l="Er speelt meer">€ 7.850<span class="ex">€ 6.488 excl. btw</span></td></tr>
+   <tr><td>Met een bv</td><td class="n" data-l="Overzichtelijk">€ 5.808<span class="ex">€ 4.800 excl. btw</span></td><td class="n" data-l="Er speelt meer">€ 9.075<span class="ex">€ 7.500 excl. btw</span></td></tr>
   </tbody></table></div>
   <p>Alle prijzen inclusief btw.</p>
  </div></details>
@@ -677,7 +677,7 @@ P['en-life-planning']={lang:'en',t:'Life planning',h:`
   <div class="tabel"><table><thead><tr><th>Plan</th><th class="n">Straightforward</th><th class="n">More going on</th></tr></thead><tbody>
    <tr><td>Financial Life Plan, employed or retired</td><td class="n">€3,500<span class="ex">€2,893 excl. VAT</span></td><td class="n">€4,500<span class="ex">€3,719 excl. VAT</span></td></tr>
    <tr><td>Financial Life Plan, sole trader</td><td class="n">€4,550<span class="ex">€3,760 excl. VAT</span></td><td class="n">€6,000<span class="ex">€4,959 excl. VAT</span></td></tr>
-   <tr><td>Financial Life Plan, limited company (BV)</td><td class="n">€5,450<span class="ex">€4,504 excl. VAT</span></td><td class="n">€7,850<span class="ex">€6,488 excl. VAT</span></td></tr>
+   <tr><td>Financial Life Plan, limited company (BV)</td><td class="n">€5,808<span class="ex">€4,800 excl. VAT</span></td><td class="n">€9,075<span class="ex">€7,500 excl. VAT</span></td></tr>
    <tr><td>Turning Point: one big decision, with the numbers worked out</td><td class="n">€2,250<span class="ex">€1,860 excl. VAT</span></td><td class="n">€2,950<span class="ex">€2,438 excl. VAT</span></td></tr>
    <tr><td>Your estate in order (notary fees separate)</td><td class="n">€1,750<span class="ex">€1,446 excl. VAT</span></td><td class="n">€2,650<span class="ex">€2,190 excl. VAT</span></td></tr>
    <tr><td>Giving to charity</td><td class="n">€1,350<span class="ex">€1,116 excl. VAT</span></td><td class="n">€1,950<span class="ex">€1,612 excl. VAT</span></td></tr>

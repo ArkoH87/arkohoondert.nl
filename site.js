@@ -39,7 +39,7 @@
   // De uitkomst van de keuzehulp. Gebruikt door hulp() (Engels, alles tegelijk) en prijshulp() (Nederlands, vraag voor vraag).
   function uitkomst(q1, q2, q3, boek) {
     const en = document.documentElement.lang === 'en';
-    const PR = { loon: [3500, 4500], ez: [4550, 6000], bv: [5450, 7850], keuze: [2250, 2950], nalaten: [1750, 2650], geven: [1350, 1950] };
+    const PR = { loon: [3500, 4500], ez: [4550, 6000], bv: [5808, 9075], keuze: [2250, 2950], nalaten: [1750, 2650], geven: [1350, 1950] };
     const T = en ? {
       naam: { heel: 'a Financial Life Plan', keuze: 'a Turning Point', nalaten: 'Your estate in order', geven: 'Giving to charity' },
       wat: {
