@@ -157,7 +157,7 @@ const PRAKTIJK = {
   priceRange: '€€', vatID: 'NL004086452B40', identifier: 'KvK 85352012', availableLanguage: ['nl', 'en'],
 };
 
-function kopHtml({ lang, titel, beschrijving, pad, og = OG.portret, alt = null, jsonld = [], robots = null, ogType = 'website' }) {
+function kopHtml({ lang, titel, beschrijving, deelTitel = titel, deelTekst = beschrijving, pad, og = OG.portret, alt = null, jsonld = [], robots = null, ogType = 'website' }) {
   const canon = SITE + pad;
   const ogSrc = og.src.startsWith('http') ? og.src : SITE + og.src;
   const ogAlt = typeof og.alt === 'string' ? og.alt : og.alt[lang];
@@ -183,8 +183,8 @@ function kopHtml({ lang, titel, beschrijving, pad, og = OG.portret, alt = null, 
 <meta property="og:site_name" content="Arko Hoondert">
 <meta property="og:locale" content="${lang === 'nl' ? 'nl_NL' : 'en_GB'}">
 <meta property="og:url" content="${canon}">
-<meta property="og:title" content="${esc(titel)}">
-<meta property="og:description" content="${esc(beschrijving)}">
+<meta property="og:title" content="${esc(deelTitel)}">
+<meta property="og:description" content="${esc(deelTekst)}">
 <meta property="og:image" content="${ogSrc}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -213,24 +213,24 @@ function romp(lang, inhoud, { cur, kaal = false, bare = false }) {
 // ---------- vaste pagina's ----------
 const INFO = {
   home: ['Arko Hoondert · Financieel levensplanner', 'Ik help mensen grote levenskeuzes te maken die standhouden, ook financieel. Financieel levensplanner in Amsterdam, Zeeland en online.'],
-  over: ['Over Arko Hoondert', 'Rugbyinternational, fondsenwerver en financieel levensplanner. Het verhaal achter Keuzes die standhouden.'],
-  essays: ['Essays · Arko Hoondert', 'Elke zaterdag één essay over keuzes die standhouden: over je leven, je geld en de grote beslissingen daartussen.'],
-  resources: ['Resources · Arko Hoondert', 'Gratis hulpmiddelen, de oefening Weet jij wat je wil? en de online cursus Jouw Financieel Levensplan.'],
-  levensplanning: ['Levensplanning, werkwijze en prijzen · Arko Hoondert', 'Een levensplan voor de komende tien tot twintig jaar, gemaakt met jou aan tafel. Vaste prijs vooraf, geen provisie. Gratis kennismaking van twintig minuten.'],
+  over: ['Over Arko Hoondert, financieel levensplanner', 'Rugbyinternational, fondsenwerver en financieel levensplanner. Het verhaal achter Keuzes die standhouden.'],
+  essays: ['Essays over geld en grote levenskeuzes · Arko Hoondert', 'Elke zaterdag één essay over eerder stoppen, genoeg hebben, je kinderen helpen en nalaten. Uit de praktijk van een financieel levensplanner.'],
+  resources: ['Gratis werkbladen over geld en leven · Arko Hoondert', 'Gratis hulpmiddelen over stoppen met werken, nalaten en geven, plus de oefening Weet jij wat je wil? en een online cursus.'],
+  levensplanning: ['Financiële levensplanning: wat het is en wat het kost · Arko Hoondert', 'Financieel planner zonder producten en zonder provisie. Eerst hoe je wilt leven, dan wat dat betekent voor je geld. Vaste prijs vooraf.'],
   cursus: ['Jouw Financieel Levensplan, online cursus · Arko Hoondert', 'Maak je eigen levensplan in je eigen tempo: vijftien workshops op video en een werkboek dat meerekent. Alleen of samen.'],
   boek: ['Keuzes die standhouden, het boek · Arko Hoondert', 'Ik schrijf het boek Keuzes die standhouden in het openbaar. Elke zaterdag een essay in mijn nieuwsbrief. Het boek verschijnt in 2027.'],
-  contact: ['Contact · Arko Hoondert', 'Plan een gratis kennismaking van twintig minuten, bel of mail Arko Hoondert, financieel levensplanner in Amsterdam.'],
+  contact: ['Contact en gratis kennismaking · Arko Hoondert', 'Plan een gratis kennismaking van twintig minuten, bel of mail Arko Hoondert, financieel levensplanner in Amsterdam.'],
   voorwaarden: ['Algemene voorwaarden · Arko Hoondert', 'De algemene voorwaarden van Arko Hoondert, financieel levensplanner.'],
   privacy: ['Privacyverklaring · Arko Hoondert', 'Hoe Arko Hoondert omgaat met je persoonsgegevens: welke gegevens, waarvoor, hoe lang en met wie.'],
   en: ['Arko Hoondert · Financial life planner in the Netherlands', 'I help people make big life decisions that last, and that work financially too. Financial life planning in English, in Amsterdam and online.'],
   'en-about': ['About Arko Hoondert', 'Former rugby international, fundraiser and financial life planner in the Netherlands.'],
-  'en-essays': ['Essays · Arko Hoondert', 'One essay every Saturday on making choices that last. Written in Dutch, readable in English through Google Translate.'],
-  'en-resources': ['Resources · Arko Hoondert', 'A free guide for internationals who came to the Netherlands for a few years and are now here to stay.'],
-  'en-life-planning': ['Life planning, how it works and prices · Arko Hoondert', 'A life plan for the next ten to twenty years, made with you. Fixed price agreed in advance, no commission, everything in English.'],
+  'en-essays': ['Essays on money and big life choices · Arko Hoondert', 'One essay every Saturday on making choices that last. Written in Dutch, readable in English through Google Translate.'],
+  'en-resources': ['Free guide for expats in the Netherlands · Arko Hoondert', 'A free guide for internationals who came to the Netherlands for a few years and are now here to stay.'],
+  'en-life-planning': ['Financial planning in the Netherlands, in English · Arko Hoondert', 'A life plan for the next ten to twenty years, made with you. Fixed price agreed in advance, no commission, everything in English.'],
   'en-my-book': ['Choices that last, the book · Arko Hoondert', 'I am writing my book Keuzes die standhouden (Choices that last) in public. One essay every Saturday. The book comes out in 2027, in Dutch.'],
-  'en-staying': ['Staying for good · Financial planning for internationals in the Netherlands', 'You came for a few years. Now you are here to stay. A review for €1,250 or a full Staying for good plan from €4,500, including VAT.'],
+  'en-staying': ['Pension and financial planning for expats in the Netherlands', 'Staying in the Netherlands for good? A second look at your pension, marriage, will and home. A review for €1,250 or a full plan from €4,500, including VAT.'],
   'en-staying-review': ['Before your review · Staying for good · Arko Hoondert', 'How to prepare for your Staying for good review: the questionnaire, when to send it and which papers to have at hand.'],
-  'en-contact': ['Contact · Arko Hoondert', 'Book a free twenty-minute introductory call, or phone or email Arko Hoondert, financial life planner in Amsterdam.'],
+  'en-contact': ['Contact and free first call · Arko Hoondert', 'Book a free twenty-minute introductory call, or phone or email Arko Hoondert, financial life planner in Amsterdam.'],
 };
 const OG_BOEK = { nl: { src: '/img/og/boek-nl.jpg', alt: 'Het boek Keuzes die standhouden van Arko Hoondert op een houten tafel' }, en: { src: '/img/og/boek-en.jpg', alt: 'The book Keuzes die standhouden by Arko Hoondert on a wooden table' } };
 const OG_CURSUS = { src: '/img/og/jouw-financieel-levensplan.jpg', alt: 'Het werkboek Jouw Financieel Levensplan op een houten tafel' };
@@ -305,7 +305,11 @@ function essayPagina(e, i) {
     '@type': 'Article', headline: e.titel, description: dek, datePublished: e.datum, inLanguage: 'nl',
     author: PERSOON, publisher: { '@id': `${SITE}/#arko` }, mainEntityOfPage: SITE + pad, image: SITE + og.src,
   }];
-  const html = kopHtml({ lang: 'nl', titel: `${e.titel.replace(/\.$/, '')} · Arko Hoondert`, beschrijving: dek || e.beschrijving, pad, og, jsonld, ogType: 'article' })
+  // Titel en omschrijving voor Google staan in essays.json (zoek_titel, zoek_tekst); de kop op de pagina en de titel bij delen blijven die van het essay.
+  const { zoek_titel, zoek_tekst } = META[e.slug] || {};
+  const zoekTitel = zoek_titel || e.titel.replace(/\.$/, '');
+  const metNaam = `${zoekTitel} · Arko Hoondert`;
+  const html = kopHtml({ lang: 'nl', titel: zoek_titel && metNaam.length > 65 ? zoekTitel : metNaam, beschrijving: zoek_tekst || dek || e.beschrijving, deelTitel: `${e.titel.replace(/\.$/, '')} · Arko Hoondert`, deelTekst: dek || e.beschrijving, pad, og, jsonld, ogType: 'article' })
     + romp('nl', inhoud, { cur: 'essays' }) + staart();
   schrijf(pad + 'index.html', html);
   BRONNEN.push([pad, null]);

@@ -276,6 +276,13 @@ th{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--mute
 details.abon{margin-top:20px}
 .pijl{font:400 16px var(--ui);color:var(--ink)}
 td.n,th.n{text-align:right;white-space:nowrap;padding-right:0}
+.vgl tbody th,.vb tbody th{font:400 16px/1.45 var(--ui);letter-spacing:0;text-transform:none;color:var(--muted)}
+.vgl tbody th{width:22%}.vb tbody th{width:30%}
+.vb tbody th b{display:block;font-weight:500;color:var(--ink)}
+.lvragen{list-style:none;margin:0;padding:0}
+.lvragen li{padding:14px 0;border-bottom:1px solid var(--rule)}
+.lvragen b{font-weight:500;color:var(--ink)}
+@media(max-width:600px){.vb thead{display:none}.vb tr{display:block;padding:14px 0;border-bottom:1px solid var(--rule)}.vb tbody th,.vb td{display:block;width:auto;padding:3px 0;border:0}}
 .groep{margin:34px 0 10px}
 
 

@@ -17,7 +17,7 @@ Het script leest de bronnen in `_bron/` en de essays in `waarvoor-doe-je-het/_ed
 | `_bron/paginas.mjs` | Teksten en opmaak van alle vaste pagina's (NL en EN), menu, voet, formulieren, FAQ, voorwaarden en privacy |
 | `_bron/stijl.css` | Opmaak, inclusief printopmaak voor de pdf's van voorwaarden en privacy |
 | `_bron/site.js` | Zoeken en bladeren in essays, prijshulp op Levensplanning |
-| `_bron/essays.json` | Per essay: onderwerp (een van de zes: Ambitie, Vrijheid, Zekerheid, Gedrag, Familie, Tijd), korte omschrijving en Engelse titel |
+| `_bron/essays.json` | Per essay: onderwerp (een van de zes: Ambitie, Vrijheid, Zekerheid, Gedrag, Familie, Tijd), korte omschrijving en Engelse titel. `zoek_titel` en `zoek_tekst` zijn wat Google toont; zonder die twee gebruikt de bouw de titel en omschrijving van het essay |
 | `_bron/downloads.mjs` | De gratis downloads onder /resources/ en /en/guide/ |
 | `_bron/welkom.mjs`, `_bron/wachtlijst.mjs` | De drie klikvragen na aanmelden: `/welkom/` voor de nieuwsbrief, `/cursus/bedankt/` voor de wachtlijst (uit te zetten met `WACHTLIJST.direct` in `_bron/paginas.mjs`; `?voorbeeld` toont de vragen zonder iets te versturen) |
 | `_bron/losse.mjs` | Pagina's waar Kit naartoe stuurt (bedankt, bevestigd, check je inbox, downloadpagina's) |
