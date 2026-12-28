@@ -4,8 +4,8 @@
  * Naar buiten gaan alleen vrije tijden, nooit wat er in de agenda staat.
  */
 const REGELS = {
-  // Dag (1 = maandag ... 7 = zondag) en begintijden, zoals nu in Google Agenda.
-  tijden: { 1: ['09:00', '10:00', '11:00'], 4: ['13:00', '14:00', '15:00'] },
+  // Begintijden op elke werkdag (Arko, 28 dec 2026). Wat in de agenda staat, valt vanzelf af.
+  tijden: ['09:00', '10:00', '11:00', '13:00', '14:00', '15:00'],
   minuten: 20,
   werkdagenVooraf: 6,   // zoveel volle werkdagen zitten er minstens tussen boeken en gesprek (Arko, 28 dec 2026)
   dagenVooruit: 75,
@@ -75,8 +75,8 @@ function vrijeTijden_(nu) {
   const van = naWerkdagen_(nu, REGELS.werkdagenVooraf), lijst = [];
   for (let i = 0; i <= REGELS.dagenVooruit; i++) {
     const dag = new Date(nu.getFullYear(), nu.getMonth(), nu.getDate() + i);
-    if (dag < van || feestdag_(dag)) continue;
-    for (const t of REGELS.tijden[dag.getDay() || 7] || []) {
+    if (dag < van || !werkdag_(dag)) continue;
+    for (const t of REGELS.tijden) {
       const [u, m] = t.split(':').map(Number);
       lijst.push(new Date(dag.getFullYear(), dag.getMonth(), dag.getDate(), u, m));
     }
@@ -96,9 +96,11 @@ function vrijeTijden_(nu) {
 /** De eerste dag waarop een gesprek kan: morgen is de eerste dag die meetelt, weekend en feestdagen tellen niet mee. */
 function naWerkdagen_(nu, aantal) {
   const d = new Date(nu.getFullYear(), nu.getMonth(), nu.getDate() + 1);
-  for (let n = 0; n < aantal; d.setDate(d.getDate() + 1)) if (d.getDay() % 6 && !feestdag_(d)) n++;
+  for (let n = 0; n < aantal; d.setDate(d.getDate() + 1)) if (werkdag_(d)) n++;
   return d;
 }
+
+function werkdag_(d) { return d.getDay() % 6 !== 0 && !feestdag_(d); }
 
 /** De officiële feestdagen uit de Nederlandse feestdagenkalender van Google. Ze tellen niet als werkdag en niemand kan erop boeken. */
 function feestdag_(d) {
