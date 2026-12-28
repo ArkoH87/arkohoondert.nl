@@ -7,119 +7,159 @@
  "bij-leven": {
   "onderwerp": "Familie",
   "en_titel": "In your lifetime.",
-  "en_dek": "About a Christmas dinner, a daughter looking for a house, and money that feels safe."
+  "en_dek": "About a Christmas dinner, a daughter looking for a house, and money that feels safe.",
+  "zoek_titel": "Bij leven: je kind helpen met een huis",
+  "zoek_tekst": "Je kind zoekt een huis en jij wilt helpen. Over schenken bij leven, wat je zelf nodig hebt en waarom wachten ook een keuze is."
  },
  "even-voor-mezelf": {
   "onderwerp": "Vrijheid",
   "en_titel": "Time for myself.",
-  "en_dek": "About a decision halfway through the season, and what a new player saw in it."
+  "en_dek": "About a decision halfway through the season, and what a new player saw in it.",
+  "zoek_titel": "Even voor mezelf: stoppen als niemand het verwacht",
+  "zoek_tekst": "Waarom ik halverwege het seizoen stopte als hoofdcoach, en wat dat zegt over werk, geld en weten wanneer het genoeg is."
  },
  "niet-in-december": {
   "onderwerp": "Gedrag",
   "dek": "Over het grote moment dat zelden komt, en het kleine dat wel kan.",
   "en_titel": "Not in December.",
-  "en_dek": "About the big moment that rarely comes, and the small one that is always possible."
+  "en_dek": "About the big moment that rarely comes, and the small one that is always possible.",
+  "zoek_titel": "Niet in december: je geldzaken in een kwartier",
+  "zoek_tekst": "De brief van het pensioenfonds ligt al drie weken open. Waarom een kwartier per maand verder brengt dan één grote avond."
  },
  "de-andere-stoel": {
   "onderwerp": "Familie",
   "dek": "Over een keukentafel met twee stoelen, en wie er weet waar alles ligt.",
   "en_titel": "The other chair.",
-  "en_dek": "About a kitchen table with two chairs, and which of the two people knows where everything is."
+  "en_dek": "About a kitchen table with two chairs, and which of the two people knows where everything is.",
+  "zoek_titel": "De andere stoel: als één partner het geld doet",
+  "zoek_tekst": "In veel huishoudens doet één van de twee het geld. Wat gebeurt er als die een tijd wegvalt, en wie weet dan waar alles ligt?"
  },
  "aangeboden": {
   "onderwerp": "Ambitie",
   "dek": "Over een bedrijf dat klaarlag, en een vraag die niemand had gesteld.",
   "en_titel": "Offered.",
-  "en_dek": "About a business that was ready to be handed over, and a question nobody had asked."
+  "en_dek": "About a business that was ready to be handed over, and a question nobody had asked.",
+  "zoek_titel": "Aangeboden: het familiebedrijf overnemen",
+  "zoek_tekst": "Een vader wil zijn bedrijf overdragen en zijn dochter zegt ja. Over bedrijfsopvolging in de familie en de vraag die niemand stelde."
  },
  "een-grafiek-van-thuis": {
   "onderwerp": "Ambitie",
   "dek": "Waarom genoeg geen stilstand is, en welke groei niet in de jaarrekening staat.",
   "en_titel": "A chart of life at home.",
-  "en_dek": "Why enough is not standing still, and which growth never shows up in the accounts."
+  "en_dek": "Why enough is not standing still, and which growth never shows up in the accounts.",
+  "zoek_titel": "Een grafiek van thuis: als meer omzet niet helpt",
+  "zoek_tekst": "De omzet groeit vijf jaar op rij en de ondernemer is vooral moe. Over groei die niet in de jaarrekening staat."
  },
  "het-weer-van-dit-jaar": {
   "onderwerp": "Gedrag",
   "dek": "Waarom een tarief geen plan is, maar het weer van dit jaar.",
   "en_titel": "This year’s weather",
-  "en_dek": "Why a tax rate is not a plan, just this year’s weather."
+  "en_dek": "Why a tax rate is not a plan, just this year’s weather.",
+  "zoek_titel": "Het weer van dit jaar: wat doe je met box 3?",
+  "zoek_tekst": "Bijna elk jaar verandert er iets aan box 3. Waarom een nieuw tarief zelden een reden is om je hele plan om te gooien."
  },
  "wat-je-niet-kiest": {
   "onderwerp": "Familie",
   "dek": "Weet jij wie er nu erft? Over het testament dat al jaren op het lijstje staat.",
   "en_titel": "What you don’t choose",
-  "en_dek": "Do you know who would inherit today? About the will that has been on the to‑do list for years."
+  "en_dek": "Do you know who would inherit today? About the will that has been on the to‑do list for years.",
+  "zoek_titel": "Wat je niet kiest: wie erft zonder testament?",
+  "zoek_tekst": "Samenwonen, geen testament en kinderen uit een eerdere relatie. Zonder testament kiest de wet wie erft. Weet jij wie dat is?"
  },
  "nog-een-jaar": {
   "onderwerp": "Tijd",
   "dek": "Waarom nog één jaar zelden een rekensom is.",
   "en_titel": "One more year",
-  "en_dek": "Why one more year is rarely about the numbers."
+  "en_dek": "Why one more year is rarely about the numbers.",
+  "zoek_titel": "Nog één jaar: eerder stoppen met werken",
+  "zoek_tekst": "De cijfers zeggen dat je kunt stoppen en toch plak je er een jaar aan vast. Over eerder stoppen en de streep die steeds opschuift."
  },
  "minder-ballen": {
   "onderwerp": "Vrijheid",
   "dek": "Waarom wat je al betaalde je tot niets verplicht.",
   "en_titel": "Fewer balls in the air",
-  "en_dek": "Why what you have already paid does not commit you to anything."
+  "en_dek": "Why what you have already paid does not commit you to anything.",
+  "zoek_titel": "Minder ballen: stoppen als je er al zoveel in stak",
+  "zoek_tekst": "Je zit er al zo diep in, dus je gaat door. Waarom wat je al hebt betaald je tot niets verplicht, op het veld en in je werk."
  },
  "vanaf-de-kant": {
   "onderwerp": "Zekerheid",
   "dek": "Wat er met je bedrijf gebeurt als jij het moment niet kiest.",
   "en_titel": "From the sidelines",
-  "en_dek": "What happens to your business if you don’t choose the moment."
+  "en_dek": "What happens to your business if you don’t choose the moment.",
+  "zoek_titel": "Vanaf de kant: je bedrijf verkopen of stoppen",
+  "zoek_tekst": "Een bedrijf eindigt op drie manieren: je kiest zelf, je valt uit of je overlijdt. Waarom een exitplan ze alle drie moet dekken."
  },
  "voor-het-geval-dat": {
   "onderwerp": "Zekerheid",
   "dek": "Welke reservesleutel bewaar jij nog?",
   "en_titel": "Just in case",
-  "en_dek": "Which spare key are you still holding on to?"
+  "en_dek": "Which spare key are you still holding on to?",
+  "zoek_titel": "Voor het geval dat: loslaten na de overdracht",
+  "zoek_tekst": "Hij droeg zijn bedrijf over en hield één sleutel. Over stoppen als ondernemer en de achterdeur die je openlaat."
  },
  "beinvloed-je-staat": {
   "onderwerp": "Tijd",
   "dek": "Ben jij nu de juiste persoon om dit te besluiten?",
   "en_titel": "Change your state",
-  "en_dek": "Are you the right person to make this decision right now?"
+  "en_dek": "Are you the right person to make this decision right now?",
+  "zoek_titel": "Beïnvloed je staat: een groot besluit nemen",
+  "zoek_tekst": "Moe en gehaast, of uitgerust: hoe je eraan toe bent, bepaalt wat je besluit. Ben jij nu de juiste persoon om te kiezen?"
  },
  "het-seizoen-wordt-gewonnen-op-dinsdag": {
   "onderwerp": "Gedrag",
   "dek": "Wat is jouw training die niemand ziet?",
   "en_titel": "The season is won on a Tuesday",
-  "en_dek": "What training do you do that nobody sees?"
+  "en_dek": "What training do you do that nobody sees?",
+  "zoek_titel": "Het seizoen wordt gewonnen op dinsdag",
+  "zoek_tekst": "Wat rugby me leerde over geld en gewoontes: het werk dat niemand ziet, weegt zwaarder dan het ene grote besluit."
  },
  "vrijheid-is-het-hoogste-dividend": {
   "onderwerp": "Vrijheid",
   "dek": "Waarom tijd het hoogste dividend van geld is.",
   "en_titel": "Freedom is the highest dividend",
-  "en_dek": "Why time is the best return your money can give you."
+  "en_dek": "Why time is the best return your money can give you.",
+  "zoek_titel": "Vrijheid is het hoogste dividend: geld en tijd",
+  "zoek_tekst": "Wie terugkijkt op zijn leven, praat zelden over bezit. Over geld als middel om zelf over je tijd te beslissen."
  },
  "de-drie-levens": {
   "onderwerp": "Tijd",
   "dek": "Waarom een plan voor alleen een lang leven omvalt.",
   "en_titel": "The three lives",
-  "en_dek": "Why a plan built only for a long life falls apart."
+  "en_dek": "Why a plan built only for a long life falls apart.",
+  "zoek_titel": "De drie levens: is je financiële plan compleet?",
+  "zoek_tekst": "De meeste plannen gaan uit van een lang leven. Wat als het kort wordt, of als je ziek wordt? Waarom een plan op één been omvalt."
  },
  "vastgebonden-aan-de-mast": {
   "onderwerp": "Ambitie",
   "dek": "Waarom een plan een besluit is dat je neemt voordat het gaat stormen.",
   "en_titel": "Tied to the mast",
-  "en_dek": "Why a plan is a decision you make before the storm."
+  "en_dek": "Why a plan is a decision you make before the storm.",
+  "zoek_titel": "Vastgebonden aan de mast: waarom je een plan maakt",
+  "zoek_tekst": "Odysseus liet zich vastbinden voordat hij de sirenen hoorde. Over een financieel plan dat je maakt voordat het gaat stormen."
  },
  "wanneer-is-het-genoeg": {
   "onderwerp": "Ambitie",
   "dek": "Waarom genoeg een besluit is, en geen bedrag dat vanzelf in beeld komt.",
   "en_titel": "When is it enough?",
-  "en_dek": "Why enough is a decision, not a number that appears by itself."
+  "en_dek": "Why enough is a decision, not a number that appears by itself.",
+  "zoek_titel": "Wanneer is het genoeg? Over geld en doorgaan",
+  "zoek_tekst": "Nog één jaar knallen, dan wordt het rustiger. Waarom genoeg geld een besluit is en geen bedrag dat vanzelf in beeld komt."
  },
  "ooit-is-geen-datum": {
   "onderwerp": "Tijd",
   "dek": "Waarom je belangrijkste zaken nooit urgent worden.",
   "en_titel": "Someday is not a date",
-  "en_dek": "Why the most important things in your life never become urgent."
+  "en_dek": "Why the most important things in your life never become urgent.",
+  "zoek_titel": "Ooit is geen datum: je testament regelen",
+  "zoek_tekst": "Ooit dat testament, ooit dat gesprek. Waarom de belangrijkste zaken nooit urgent worden, en met welke vraag je begint."
  },
  "lang-leven-kort-leven-rot-leven": {
   "onderwerp": "Zekerheid",
   "dek": "De drieslag waar elk financieel plan tegen moet kunnen.",
   "en_titel": "Long life, short life, shitty life",
-  "en_dek": "The three tests every financial plan has to survive."
+  "en_dek": "The three tests every financial plan has to survive.",
+  "zoek_titel": "Lang leven, kort leven, rot leven",
+  "zoek_tekst": "Je wordt oud, je overlijdt jong of je wordt ziek en kunt niet meer werken. Waarom een financieel plan alle drie moet doorstaan."
  }
 }
