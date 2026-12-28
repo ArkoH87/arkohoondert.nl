@@ -267,7 +267,7 @@ P.download={lang:'nl',t:'Downloadpagina',kaal:true,hoort:'resources',h:`
 // ervaringen, hoe het werkt, wat het kost en veelgestelde vragen. Alle prijzen staan meteen in beeld, zonder prijshulp.
 // Bewust zonder links naar gratis hulpmiddelen, essays of nieuwsbrief: wie hier is, moet een kennismaking plannen (Arko 28 dec 2026).
 // Kort en bondig (Arko 28 dec 2026).
-const WEL=['Stoppen of minder werken','Je kinderen helpen','Je huis aflossen, of toch die camper','Nalaten en je testament voorbereiden','Uit elkaar gaan','Weten wanneer het genoeg is'];
+const WEL=['Stoppen of minder werken','Je kinderen helpen','Je huis aflossen, of toch die camper','Nalaten en je testament voorbereiden','Uit elkaar gaan'];
 const NIET=['Advies over een hypotheek, verzekering of belegging','Het beheer van je vermogen','Je testament','Je belastingaangifte'];
 // Ervaringen van klanten: [tekst, naam zoals de klant hem wil, maand en jaar]. Alleen echte, met toestemming via vertel.arkohoondert.nl.
 // Zolang de lijst leeg is, staat het blok niet op de pagina.
@@ -294,7 +294,7 @@ P.levensplanning={lang:'nl',t:'Levensplanning',h:`
  <h2>Over mij</h2>
  <div class="lpdrie">
   <div class="stapel"><p>Ik ben financieel levensplanner. Ik reken je plannen door en leg elke grote keuze langs drie levens: een lang, een kort en een rot leven. Over die manier van kiezen schrijf ik het boek Keuzes die standhouden, dat in 2027 verschijnt.</p><p>Ik heb een MBA en zat in het managementteam van KWF. In mijn loopbaan haalde ik ruim 250 miljoen euro op voor goede doelen. Twee dagen per week ben ik adviseur grote giften en nalatenschappen bij Het Zeeuwse Landschap.</p><p>In 2021 stopte ik zelf met een baan waarin van buiten alles klopte. Ik weet dus hoe zo’n keuze voelt.</p><p>Ik speelde rugby voor Nederland en was daarna coach. Zo zit ik ook aan tafel: ik vraag door, ik zeg eerlijk wat ik zie, en jij kiest.</p></div>
-  <div class="lpdoen"><h3>Wat ik doe</h3><p class="klein">Ik denk en reken met je mee over:</p><ul>${WEL.map(z=>`<li>${z}</li>`).join('')}</ul></div>
+  <div class="lpdoen"><h3>Wat ik doe</h3><p class="klein">Dingen waar ik over adviseer:</p><ul>${WEL.map(z=>`<li>${z}</li>`).join('')}</ul></div>
   <div class="lpdoen"><h3>Wat ik niet doe</h3><p class="klein">Hiervoor ga je naar een ander:</p><ul>${NIET.map(z=>`<li>${z}</li>`).join('')}</ul></div>
  </div>
  <p class="klein lpwft">Ik verkoop geen producten en krijg geen provisie. Ik heb geen vergunning op grond van de Wft. Heb je een product nodig, dan verwijs ik je naar een adviseur die de vergunning wel heeft.</p>
