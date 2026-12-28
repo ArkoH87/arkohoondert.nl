@@ -100,11 +100,11 @@ function naWerkdagen_(nu, aantal) {
   return d;
 }
 
-/** Nederlandse feestdagen waarop de meeste mensen vrij zijn. Op deze dagen kan ook niemand boeken. */
+/** De officiële feestdagen uit de Nederlandse feestdagenkalender van Google. Ze tellen niet als werkdag en niemand kan erop boeken. */
 function feestdag_(d) {
   const j = d.getFullYear(), m = d.getMonth() + 1, dag = d.getDate();
   const koning = new Date(j, 3, 27).getDay() ? 27 : 26;
-  if ((m === 1 && dag === 1) || (m === 4 && dag === koning) || (m === 12 && (dag === 25 || dag === 26))) return true;
+  if ((m === 1 && dag === 1) || (m === 4 && dag === koning) || (m === 5 && dag === 5) || (m === 12 && (dag === 25 || dag === 26))) return true;
   // Eerste paasdag (Gauss/Butcher), daarna goede vrijdag, tweede paasdag, Hemelvaart en tweede pinksterdag.
   const a = j % 19, b = Math.floor(j / 100), c = j % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
   const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7, q = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
