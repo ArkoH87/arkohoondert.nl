@@ -355,23 +355,11 @@ P.levensplanning={lang:'nl',t:'Levensplanning',h:`
  </div></details>
  <details id="ander-aanbod"><summary>Heb je geen heel plan nodig?</summary><div class="stapel">
   <p>Vaak is het Levensplan de basis die je nodig hebt. Wil je toch eerst één vraag of één keuze uitzoeken, dan kan dat bij uitzondering, in overleg.</p>
-  <div class="tabel"><table class="ptab"><thead><tr><th>Traject</th><th class="n">Overzichtelijk</th><th class="n">Er speelt meer</th></tr></thead><tbody>
-   <tr><td>Kantelmoment: één grote keuze doorgerekend</td><td class="n" data-l="Overzichtelijk">€ 2.250<span class="ex">€ 1.860 excl. btw</span></td><td class="n" data-l="Er speelt meer">€ 2.950<span class="ex">€ 2.438 excl. btw</span></td></tr>
-   <tr><td>Nalaten geregeld, notaris apart</td><td class="n" data-l="Overzichtelijk">€ 1.750<span class="ex">€ 1.446 excl. btw</span></td><td class="n" data-l="Er speelt meer">€ 2.650<span class="ex">€ 2.190 excl. btw</span></td></tr>
-   <tr><td>Geven aan het goede doel</td><td class="n" data-l="Overzichtelijk">€ 1.350<span class="ex">€ 1.116 excl. btw</span></td><td class="n" data-l="Er speelt meer">€ 1.950<span class="ex">€ 1.612 excl. btw</span></td></tr>
-   <tr><td>Het gesprek: 90 minuten alleen, 120 minuten samen</td><td class="n" data-l="Alleen">€ 450<span class="ex">€ 372 excl. btw</span></td><td class="n" data-l="Samen">€ 550 samen<span class="ex">€ 455 excl. btw</span></td></tr>
-  </tbody></table></div>
-  <p>Alle prijzen inclusief btw. Het gesprek en een Kantelmoment trekken we af als je binnen drie maanden een Levensplan start.</p>
-  <h3 id="maatwerk">Past je vraag nergens in?</h3>
-  <p>Niet alles is vooraf in te schatten. Dan zoeken we eerst uit hoe groot het is, en spreken daarna een prijs af.</p>
-  <ol class="stappen">
-  <li><div><b>Kennismaking.</b> Kosteloos. We kijken wat er speelt.</div></li>
-  <li><div><b>Voorstel.</b> Een vaste prijs, of een budget met een plafond.</div></li>
-  <li><div><b>Uurtarief.</b> € 200 incl. btw (€ 165 excl. btw). Boven het plafond pas na jouw akkoord.</div></li>
- </ol>
+  <p>Begin met een gratis kennismaking van twintig minuten. We kijken samen wat er speelt en wat je nodig hebt. Daarna krijg je een voorstel met een vaste prijs, of een budget met een plafond. Mijn uurtarief is € 200 inclusief btw (€ 165 exclusief btw).</p>
+  <p><a class="knop" href="${BOOK}">Plan een gratis kennismaking</a></p>
  </div></details>
  <details id="daarna"><summary>Na je plan: een vaste planner, vanaf €&nbsp;135 per maand</summary><div class="stapel">
-  <p>Een plan klopt op de dag dat het af is. Daarna verandert je leven, en de regels ook. Na een starttraject kun je kiezen voor:</p>
+  <p>Een plan klopt op de dag dat het af is. Daarna verandert je leven, en de regels ook. Als je plan er ligt, kun je kiezen voor:</p>
   <div class="tabel"><table><tbody>
   <tr><td><b style="font-weight:500;color:var(--ink)">Jaarbegeleiding</b><br>Eén jaargesprek, je plan opnieuw doorgerekend, vragen tussendoor.</td><td class="n">€ 135 per maand<span class="ex">€ 112 excl. btw</span></td></tr>
   <tr><td><b style="font-weight:500;color:var(--ink)">Huisplanner</b><br>Twee gesprekken per jaar, één kantelmoment doorgerekend, en ik bereid je gesprekken met notaris, fiscalist en accountant voor.</td><td class="n">€ 345 per maand<span class="ex">€ 285 excl. btw</span></td></tr>
@@ -397,7 +385,7 @@ P.levensplanning={lang:'nl',t:'Levensplanning',h:`
 </div></section>`};
 
 const FAQ=[
- ['Wat kost een financieel planner?','Dat verschilt per planner en per vraag. Bij mij kost een Financieel Levensplan in loondienst of met pensioen € 3.500, of € 4.500 als er meer speelt. Eén grote keuze doorrekenen kost € 2.250 of € 2.950. Alle prijzen zijn inclusief btw en staan vooraf vast.'],
+ ['Wat kost een financieel planner?','Dat verschilt per planner en per vraag. Bij mij kost een Financieel Levensplan in loondienst of met pensioen € 3.500, of € 4.500 als er meer speelt. Voor ondernemers begint het bij € 4.550. Alle prijzen zijn inclusief btw en staan vooraf vast.'],
  ['Kan ik zelf een financiële planning maken?','Ja, een heel eind. Zet op een rij wat er binnenkomt, wat eruit gaat, wat je hebt en wat je later krijgt. Op <a href="https://www.mijnpensioenoverzicht.nl/" target="_blank" rel="noopener">mijnpensioenoverzicht.nl</a> zie je je AOW en je pensioen. Lastiger is de vraag erachter: wat wil je ermee, en houdt het stand als het anders loopt? Daar helpt een gesprek.'],
  ['Is financiële levensplanning alleen voor mensen met veel geld?','Nee. Het gaat om de keuzes die voor je liggen. Voor wie weinig te kiezen of te regelen heeft, is een heel plan vaak te veel. Dat zeg ik dan ook in de kennismaking.'],
  ['Kan ik samen met mijn partner komen?','Graag zelfs. Veel keuzes maak je samen, dus voer ik de gesprekken met jullie allebei en krijgen jullie allebei alle stukken.'],

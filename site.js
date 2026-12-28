@@ -133,7 +133,7 @@
     kies(tabs[0]);
   }
 
-  // Een link naar een uitklapblok (zoals #ander-aanbod of #maatwerk) zet het ook open.
+  // Een link naar een uitklapblok (zoals #ander-aanbod) zet het ook open.
   function openBlok() {
     const d = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
     const blok = d && d.closest('details');
