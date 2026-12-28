@@ -123,14 +123,14 @@ const zonderOnderwerp = ESSAYS.filter((e) => !ONDERWERP_ID(e[3])).map((e) => e[4
 
 // ---------- adressen ----------
 const PAD = {
-  home: '/', over: '/over/', essays: '/essays/', resources: '/resources/', levensplanning: '/levensplanning/',
+  home: '/', over: '/over/', essays: '/essays/', resources: '/resources/', levensplanning: '/levensplanning/', 'levensplan-voorbeeld': '/levensplanning/voorbeeld/',
   cursus: '/cursus/', boek: '/boek/', contact: '/contact/', voorwaarden: '/voorwaarden/', privacy: '/privacy/',
   en: '/en/', 'en-about': '/en/about/', 'en-essays': '/en/essays/', 'en-resources': '/en/resources/',
   'en-life-planning': '/en/life-planning/', 'en-my-book': '/en/my-book/', 'en-contact': '/en/contact/',
   'en-staying': '/en/staying-for-good/', 'en-staying-review': '/en/staying-for-good/before-your-review/',
   'leer-start': 'https://leer.arkohoondert.nl/', 'leer-proef': 'https://leer.arkohoondert.nl/proef',
 };
-const GEBOUWD = ['home', 'over', 'essays', 'resources', 'levensplanning', 'cursus', 'boek', 'contact', 'voorwaarden', 'privacy',
+const GEBOUWD = ['home', 'over', 'essays', 'resources', 'levensplanning', 'levensplan-voorbeeld', 'cursus', 'boek', 'contact', 'voorwaarden', 'privacy',
   'en', 'en-about', 'en-essays', 'en-resources', 'en-life-planning', 'en-my-book', 'en-contact', 'en-staying', 'en-staying-review'];
 
 function links(html) {
@@ -217,6 +217,7 @@ const INFO = {
   essays: ['Essays over geld en grote levenskeuzes · Arko Hoondert', 'Elke zaterdag één essay over eerder stoppen, genoeg hebben, je kinderen helpen en nalaten. Uit de praktijk van een financieel levensplanner.'],
   resources: ['Gratis werkbladen over geld en leven · Arko Hoondert', 'Gratis hulpmiddelen over stoppen met werken, nalaten en geven, plus de oefening Weet jij wat je wil? en een online cursus.'],
   levensplanning: ['Financiële levensplanning: wat het is en wat het kost · Arko Hoondert', 'Financieel planner zonder producten en zonder provisie. Eerst hoe je wilt leven, dan wat dat betekent voor je geld. Vaste prijs vooraf.'],
+  'levensplan-voorbeeld': ['Voorbeeld financieel levensplan: Ingrid en Paul · Arko Hoondert', 'Hoe ziet een financieel levensplan eruit? Bekijk het verzonnen voorbeeld van Ingrid en Paul: minder werken, hun dochter helpen, en of dat standhoudt in drie levens.'],
   cursus: ['Jouw Financieel Levensplan, online cursus · Arko Hoondert', 'Maak je eigen levensplan in je eigen tempo: vijftien workshops op video en een werkboek dat meerekent. Alleen of samen.'],
   boek: ['Keuzes die standhouden, het boek · Arko Hoondert', 'Ik schrijf het boek Keuzes die standhouden in het openbaar. Elke zaterdag een essay in mijn nieuwsbrief. Het boek verschijnt in 2027.'],
   contact: ['Contact en gratis kennismaking · Arko Hoondert', 'Plan een gratis kennismaking van twintig minuten, bel of mail Arko Hoondert, financieel levensplanner in Amsterdam.'],

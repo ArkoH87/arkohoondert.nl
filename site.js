@@ -1,4 +1,4 @@
-// arkohoondert.nl: zoeken in de essays en de keuzehulp bij de prijzen. Verder niets.
+// arkohoondert.nl: zoeken in de essays, de keuzehulp bij de prijzen en het voorbeeld van Ingrid en Paul.
 (function () {
   const PERBLAD = 10;
 
@@ -36,10 +36,10 @@
     b.addEventListener('click', (e) => { const a = e.target.closest('a[data-b]'); if (!a) return; e.preventDefault(); blad = +a.dataset.b; teken(); l.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   }
 
-  function hulp() {
-    const f = document.getElementById('hulp'); if (!f) return;
+  // De uitkomst van de keuzehulp. Gebruikt door hulp().
+  function uitkomst(q1, q2, q3, boek) {
     const en = document.documentElement.lang === 'en';
-    const PR = { loon: [3500, 4500], ez: [4550, 6000], bv: [5450, 7850], keuze: [2250, 2950], nalaten: [1750, 2650], geven: [1350, 1950] };
+    const PR = { loon: [3500, 4500], ez: [4550, 6000], bv: [5808, 9075], keuze: [2250, 2950], nalaten: [1750, 2650], geven: [1350, 1950] };
     const T = en ? {
       naam: { heel: 'a Financial Life Plan', keuze: 'a Turning Point', nalaten: 'Your estate in order', geven: 'Giving to charity' },
       wat: {
@@ -54,37 +54,65 @@
       vast: 'Including VAT. Fixed, even if it takes more time.',
       betaal: 'Half when we start, half when your plan is finished.', loc: 'en-GB', xl: ' excl. VAT',
     } : {
-      naam: { heel: 'een Financieel Levensplan', keuze: 'een Kantelmoment', nalaten: 'Nalaten geregeld', geven: 'Geven aan het goede doel' },
-      wat: {
-        heel: 'Je krijgt een inventarisatie, een keuzegesprek, je drie levens doorgerekend, je plan, to-do-lijst en naslaggids op papier en een standhoudgesprek.',
-        keuze: 'Eén grote keuze uitgezocht en doorgerekend in een lang, een kort en een rot leven, met je plan op papier.',
-        nalaten: 'Je keuzes voor je testament en levenstestament uitgezocht, zodat je precies weet wat je de notaris vraagt. De notaris rekent apart.',
-        geven: 'Je gift of nalatenschap aan een goed doel uitgezocht, met het belastingvoordeel doorgerekend. Jij kiest het doel.' },
+      naam: { heel: 'een Financieel Levensplan' },
+      wat: { heel: 'Je krijgt een inventarisatie, een keuzegesprek, je drie levens doorgerekend, je plan, to-do-lijst en naslaggids op papier en een standhoudgesprek.' },
       knop: 'Plan een gratis kennismaking',
-      weet: '<h3>Begin met de kennismaking of met Het gesprek.</h3><p style="margin-top:8px">In twintig minuten hoor je wat past. Wil je eerst één vraag uitzoeken, dan is Het gesprek een goede start: € 450 alleen, € 550 samen, inclusief btw (€ 372 en € 455 excl. btw).</p>',
-      tot: ' tot ', past: 'Voor jou past ',
+      tot: ' tot ', past: 'Jouw prijs voor ',
       open: 'In de kennismaking hoor je welke het is, en die verandert daarna niet.',
       vast: 'Inclusief btw. Vast, ook als het meer tijd kost.',
       betaal: 'De helft bij de start, de helft als je plan af is.', loc: 'nl-NL', xl: ' excl. btw',
     };
     const eur = (n) => (en ? '€' : '€ ') + n.toLocaleString(T.loc);
     const exl = (n) => eur(Math.round(n / 1.21));
+    const knop = `<p style="margin-top:18px"><a class="knop" href="${boek}">${T.knop}</a></p>`;
+    if (q1 === 'weet') return T.weet + knop;
+    const r = PR[q1 === 'heel' ? q2 : q1];
+    const prijs = q3 === 'weet' ? `${eur(r[0])}${T.tot}${eur(r[1])}` : eur(q3 === 'meer' ? r[1] : r[0]);
+    const prijsex = (q3 === 'weet' ? `${exl(r[0])}${T.tot}${exl(r[1])}` : exl(q3 === 'meer' ? r[1] : r[0])) + T.xl;
+    return `<p class="lab">${T.past}${T.naam[q1]}</p><p class="prijs">${prijs}</p><p class="klein">${prijsex}</p><p class="klein">${q3 === 'weet' ? T.open : T.vast}</p><p style="margin-top:14px">${T.wat[q1]}</p>${knop}<p class="klein" style="margin-top:14px">${T.betaal}</p>`;
+  }
+
+  function hulp() {
+    const f = document.getElementById('hulp'); if (!f) return;
     const upd = () => {
-      const q1 = f.q1.value, q2 = f.q2.value, q3 = f.q3.value;
+      const q1 = f.q1.value;
       document.getElementById('f2').hidden = q1 !== 'heel';
       document.getElementById('f3').hidden = q1 === 'weet';
-      const a = document.getElementById('antwoord');
-      const knop = `<p style="margin-top:18px"><a class="knop" href="#begin">${T.knop}</a></p>`;
-      if (q1 === 'weet') { a.innerHTML = T.weet + knop; return; }
-      const r = PR[q1 === 'heel' ? q2 : q1];
-      const prijs = q3 === 'weet' ? `${eur(r[0])}${T.tot}${eur(r[1])}` : eur(q3 === 'meer' ? r[1] : r[0]);
-      const prijsex = (q3 === 'weet' ? `${exl(r[0])}${T.tot}${exl(r[1])}` : exl(q3 === 'meer' ? r[1] : r[0])) + T.xl;
-      a.innerHTML = `<p class="lab">${T.past}${T.naam[q1]}</p><p class="prijs">${prijs}</p><p class="klein">${prijsex}</p><p class="klein">${q3 === 'weet' ? T.open : T.vast}</p><p style="margin-top:14px">${T.wat[q1]}</p>${knop}<p class="klein" style="margin-top:14px">${T.betaal}</p>`;
+      document.getElementById('antwoord').innerHTML = uitkomst(q1, f.q2.value, f.q3.value, '#begin');
     };
     f.addEventListener('change', upd); upd();
   }
 
-  function start() { essays(); hulp(); }
+  // Ingrid en Paul: kies een leven en zie wat er gebeurt. Zonder JavaScript staan de drie levens onder elkaar.
+  function levens() {
+    const vak = document.getElementById('levens'); if (!vak) return;
+    const tabs = [...vak.querySelectorAll('[role=tab]')];
+    const kies = (t, focus) => {
+      tabs.forEach((x) => {
+        const aan = x === t;
+        x.setAttribute('aria-selected', aan); x.tabIndex = aan ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !aan;
+      });
+      if (focus) t.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => kies(t));
+      t.addEventListener('keydown', (e) => {
+        const stap = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!stap) return;
+        e.preventDefault(); kies(tabs[(i + stap + tabs.length) % tabs.length], true);
+      });
+    });
+    kies(tabs[0]);
+  }
+
+  // Een link naar een uitklapblok (zoals #ander-aanbod) zet het ook open.
+  function openBlok() {
+    const d = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const blok = d && d.closest('details');
+    if (blok) { blok.open = true; d.scrollIntoView(); }
+  }
+
+  function start() { essays(); hulp(); levens(); openBlok(); window.addEventListener('hashchange', openBlok); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 

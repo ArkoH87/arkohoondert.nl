@@ -2,7 +2,7 @@
 export const DOOR = [
   ['/werkwijze/', '/levensplanning/'],
   ['/levensplan/', '/levensplanning/'],
-  ['/hetgesprek/', '/levensplanning/#tarieven'],
+  ['/hetgesprek/', '/levensplanning/#ander-aanbod'],
   ['/kennismaken/', '/contact/'],
   ['/zeeland/', '/levensplanning/'],
   ['/waarvoor-doe-je-het/', '/essays/'],

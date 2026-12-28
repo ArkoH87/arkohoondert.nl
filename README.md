@@ -34,6 +34,7 @@ Het script leest de bronnen in `_bron/` en de essays in `waarvoor-doe-je-het/_ed
 | `/essays/` en `/essays/<slug>/` | `/en/essays/` (Engelse titels, lezen via Google Translate) |
 | `/resources/` met `/resources/de-drie-levensvragen/`, `/resources/als-ik-er-niet-meer-ben/`, `/resources/wanneer-kan-ik-stoppen/`, `/resources/wat-wil-ik-nalaten/`, `/resources/je-kind-helpen/`, `/resources/geven-met-belastingvoordeel/`, `/4r-scan/` | `/en/resources/`, `/en/guide/` |
 | `/levensplanning/` | `/en/life-planning/` (plus de oude `/en/staying-for-good/`) |
+| `/levensplanning/voorbeeld/` | geen |
 | `/cursus/` (buiten het menu) | |
 | `/boek/` (Mijn boek, aanmelding nieuwsbrief) | `/en/my-book/` |
 | `/contact/` | `/en/contact/` |
