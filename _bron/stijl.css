@@ -291,6 +291,7 @@ td.n,th.n{text-align:right;white-space:nowrap;padding-right:0}
 .lpdrie{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(28px,4vw,48px);align-items:start}
 .lpdrie h3{font-size:20px}
 .lptwee .ptab th{font-size:14px;letter-spacing:0;text-transform:none;padding-top:0}
+@media(min-width:601px){.lptwee .ptab .n{padding-left:18px}}
 .lpdoen .klein{margin-top:4px}
 .lpwft{margin-top:26px;max-width:68ch}
 .lpboven{padding-top:28px}
