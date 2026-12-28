@@ -269,7 +269,7 @@ const LEVENSVRAGEN=[
   [['/resources/wanneer-kan-ik-stoppen/','Begin met de gratis e-mailcursus'],['/essays/nog-een-jaar/','Lees het essay Nog één jaar']]],
  ['Kunnen we de kinderen helpen zonder zelf tekort te komen?','We kijken eerst wat je zelf nodig hebt, ook als je heel oud wordt of zorg nodig hebt. Wat dan overblijft, kun je missen. Daarna gaat het pas over schenken of lenen, en over wat eerlijk voelt tegenover je andere kinderen.',
   [['/essays/bij-leven/','Lees het essay Bij leven']]],
- ['Eerst het huis aflossen, of die camper om door Europa en Afrika te reizen?','Aflossen geeft lagere maandlasten, maar je geld zit daarna vast in je huis. De camper geeft je een reis die later misschien niet meer kan. We rekenen ze allebei door en kijken met welke keuze je over tien jaar nog blij bent.',
+ ['Eerst het huis aflossen, of die camper om door Europa te reizen?','Aflossen geeft lagere maandlasten, maar je geld zit daarna vast in je huis. De camper geeft je een reis die later misschien niet meer kan. We rekenen ze allebei door en kijken met welke keuze je over tien jaar nog blij bent.',
   [['/essays/vrijheid-is-het-hoogste-dividend/','Lees het essay over geld en tijd']]],
  ['Wat laat ik na, en weet iemand waar alles ligt?','We zetten op een rij wie er nu erft, wat er in je testament staat en wat je naasten moeten weten. Daarna ga je met duidelijke keuzes naar de notaris.',
   [['/resources/als-ik-er-niet-meer-ben/','Bekijk het gratis werkblad'],['/essays/wat-je-niet-kiest/','Lees het essay Wat je niet kiest']]],
