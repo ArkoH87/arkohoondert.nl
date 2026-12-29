@@ -5,7 +5,7 @@ omschrijving: Eerder stoppen met werken: zo reken je uit wat je nodig hebt tot j
 label: Stoppen met werken
 kaart: Reken uit wat je nodig hebt tot je AOW en daarna, met een voorbeeld.
 volgorde: 1
-datum: 2027-01-01
+datum: 2026-12-29
 nagekeken: 2026-12-29
 essays: nog-een-jaar, wanneer-is-het-genoeg
 ---

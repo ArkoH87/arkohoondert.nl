@@ -5,7 +5,7 @@ omschrijving: Als dga bouw je niet vanzelf pensioen op. Dit zijn de vier potten 
 label: Je bedrijf
 kaart: De vier potten waar je van kunt leven als je een bv hebt.
 volgorde: 3
-datum: 2027-01-01
+datum: 2026-12-29
 nagekeken: 2026-12-29
 essays: vanaf-de-kant, vrijheid-is-het-hoogste-dividend
 ---

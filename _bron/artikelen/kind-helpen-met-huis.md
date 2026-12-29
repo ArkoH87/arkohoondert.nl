@@ -5,7 +5,7 @@ omschrijving: Je kind helpen bij het kopen van een huis kan op vier manieren. Wa
 label: Je kinderen
 kaart: Wat elke manier kost, en de vraag die eerst komt: kun je het missen?
 volgorde: 2
-datum: 2027-01-01
+datum: 2026-12-29
 nagekeken: 2026-12-29
 essays: bij-leven, de-andere-stoel
 ---

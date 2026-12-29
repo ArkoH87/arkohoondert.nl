@@ -5,7 +5,7 @@ omschrijving: Een financieel planner werkt per uur, voor een vaste prijs of met 
 label: Financiële planning
 kaart: Wat anderen vragen, wat ik vraag, en wanneer een plan te veel is.
 volgorde: 5
-datum: 2027-01-01
+datum: 2026-12-29
 nagekeken: 2026-12-29
 essays: 
 ---

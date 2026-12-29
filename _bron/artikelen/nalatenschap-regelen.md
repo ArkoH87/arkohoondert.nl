@@ -5,7 +5,7 @@ omschrijving: Nalatenschap regelen in zes stappen: van het gesprek thuis tot de 
 label: Je nalatenschap
 kaart: Zes stappen, van het gesprek thuis tot de notaris.
 volgorde: 4
-datum: 2027-01-01
+datum: 2026-12-29
 nagekeken: 2026-12-29
 essays: wat-je-niet-kiest, ooit-is-geen-datum
 ---
