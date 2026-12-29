@@ -317,7 +317,7 @@ td.n,th.n{text-align:right;white-space:nowrap;padding-right:0}
 .lpvolg a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:var(--ink)}
 .lpvolg a:hover{color:var(--muted)}
 .lpvolg svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.lpkaart{border:1px solid var(--veld);border-radius:4px;padding:clamp(22px,3.4vw,36px);margin-bottom:44px}
+.lpkaart{background:#fdfcf8;border:1px solid var(--veld);border-radius:4px;padding:clamp(22px,3.4vw,36px);margin-bottom:44px}
 .lpkaart h1{font-size:clamp(32px,3.6vw,42px);margin:12px 0 14px}
 .lpkaart p:not(.lab)+p{margin-top:12px}
 .lpprijs{display:flex;flex-wrap:wrap;gap:14px 32px;margin:22px 0 24px;font:400 16px/1.5 var(--ui)}
