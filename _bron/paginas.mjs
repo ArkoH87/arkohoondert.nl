@@ -221,13 +221,7 @@ P.resources={lang:'nl',t:'Resources',h:`
   ${KAARTEN.join('\n  ')}
  </ul>
 </div></section>
-${ARTIKELEN.length?`<section class="sec rblok" id="artikelen"><div class="kol">
- <div class="c stapel"><h2>Artikelen.</h2><p class="mute">Grote vragen over geld en leven, met de regels en bedragen van nu.</p></div>
- <ul class="lijst artlijst">
-  ${ARTIKELEN.map(a=>`<li><h3><a href="${a.pad}">${a.titel}</a></h3><p>${a.kaart}</p></li>`).join('\n  ')}
- </ul>
-</div></section>
-`:''}<section class="sec rblok"><div class="breed rcursus">
+<section class="sec rblok"><div class="breed rcursus">
  <a class="rimg groot" href="#cursus" aria-hidden="true" tabindex="-1"><img src="/img/r-jouw-financieel-levensplan.webp" alt="" width="600" height="800"></a>
  <div class="stapel">
   <p class="lab">Online cursus · eigen tempo</p>
@@ -238,7 +232,13 @@ ${ARTIKELEN.length?`<section class="sec rblok" id="artikelen"><div class="kol">
   <p class="klein">Heb je de cursus al? <a href="#leer-start">Open hem hier</a>.</p>
  </div>
 </div></section>
-<section class="sec rblok"><div class="kol c stapel">
+${ARTIKELEN.length?`<section class="sec rblok" id="artikelen"><div class="kol">
+ <div class="c stapel"><h2>Artikelen.</h2><p class="mute">Grote vragen over geld en leven, met de regels en bedragen van nu.</p></div>
+ <ul class="lijst artlijst">
+  ${ARTIKELEN.map(a=>`<li><h3><a href="${a.pad}">${a.titel}</a></h3><p>${a.kaart}</p></li>`).join('\n  ')}
+ </ul>
+</div></section>
+`:''}<section class="sec rblok"><div class="kol c stapel">
  <h2>Eén les, elke zaterdag.</h2>
  <p class="mute">Over keuzes die standhouden, ook financieel.</p>
  <p><a class="pijl" href="#essays">Ontvang het zaterdagessay →</a></p>
