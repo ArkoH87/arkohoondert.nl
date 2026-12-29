@@ -216,7 +216,7 @@ const INFO = {
   over: ['Over Arko Hoondert, financieel levensplanner', 'Rugbyinternational, fondsenwerver en financieel levensplanner. Het verhaal achter Keuzes die standhouden.'],
   essays: ['Essays over geld en grote levenskeuzes · Arko Hoondert', 'Elke zaterdag één essay over eerder stoppen, genoeg hebben, je kinderen helpen en nalaten. Uit de praktijk van een financieel levensplanner.'],
   resources: ['Gratis werkbladen over geld en leven · Arko Hoondert', 'Gratis hulpmiddelen over stoppen met werken, nalaten en geven, plus de oefening Weet jij wat je wil? en een online cursus.'],
-  levensplanning: ['Financiële levensplanning: wat het is en wat het kost · Arko Hoondert', 'Financieel planner zonder producten en zonder provisie. Eerst hoe je wilt leven, dan wat dat betekent voor je geld. Vaste prijs vooraf.'],
+  levensplanning: ['Financiële levensplanning en financiële planning: wat het kost', 'Financieel planner zonder producten en zonder provisie. Eerst hoe je wilt leven, dan wat dat betekent voor je geld. Vaste prijs vooraf.'],
   'levensplan-voorbeeld': ['Voorbeeld financieel levensplan: Ingrid en Paul · Arko Hoondert', 'Hoe ziet een financieel levensplan eruit? Bekijk het verzonnen voorbeeld van Ingrid en Paul: minder werken, hun dochter helpen, en of dat standhoudt in drie levens.'],
   cursus: ['Jouw Financieel Levensplan, online cursus · Arko Hoondert', 'Maak je eigen levensplan in je eigen tempo: vijftien workshops op video en een werkboek dat meerekent. Alleen of samen.'],
   boek: ['Keuzes die standhouden, het boek · Arko Hoondert', 'Ik schrijf het boek Keuzes die standhouden in het openbaar. Elke zaterdag een essay in mijn nieuwsbrief. Het boek verschijnt in 2027.'],
