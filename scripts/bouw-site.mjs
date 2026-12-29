@@ -9,6 +9,7 @@
 //   _bron/downloads.mjs        de downloadpagina's van resources
 //   _bron/doorverwijzingen.mjs oude adressen en waar ze nu naartoe gaan
 //   waarvoor-doe-je-het/_edities/*.md   de essays (bron uit Kit, zie haal-uit-kit.mjs)
+//   _bron/artikelen/*.md       de artikelen onder Resources (zie de uitleg bij 'artikelen' hieronder)
 
 import { readFileSync, writeFileSync, readdirSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -115,7 +116,19 @@ const ESSAYS = edities.map((e) => {
   return [e.titel, e.datum, m.dek || e.beschrijving || e.ondertitel || '', m.onderwerp || '', e.slug, m.en_titel || e.titel, m.en_dek || ''];
 });
 
-const S = maak({ ESSAYS });
+// ---------- artikelen inlezen (blok "Artikelen" op Resources, adres /resources/<bestandsnaam>/) ----------
+// Kopblok: titel, zoek_titel en omschrijving (Google), label, kaart (zin op Resources), volgorde, datum, nagekeken, essays (slugs die naar dit artikel linken).
+// Tekst: gewone markdown, plus "~ " voor kleine letters, [[knop:naam]] voor een knop en [[kaart:naam]] voor een kaart met beeld om de alinea erboven.
+// "## Veelgestelde vragen" (vette vraag, antwoord eronder) wordt uitklapbaar en gaat als FAQ naar Google; "## Bronnen" wordt uitklapbaar.
+// Bedragen gelden per jaar: loop ze elk jaar op 1 januari na en pas dan 'nagekeken' aan.
+const ARTMAP = join(ROOT, '_bron', 'artikelen');
+const ARTIKELEN = (existsSync(ARTMAP) ? readdirSync(ARTMAP) : []).filter((f) => f.endsWith('.md'))
+  .map((f) => leesEditie(f, readFileSync(join(ARTMAP, f), 'utf8')))
+  .map((a) => ({ ...a, pad: `/resources/${a.slug}/`, essays: (a.essays || '').split(',').map((s) => s.trim()).filter(Boolean) }))
+  .sort((a, b) => a.volgorde - b.volgorde);
+for (const a of ARTIKELEN) for (const s of a.essays) if (!edities.some((e) => e.slug === s)) console.warn(`Let op, artikel ${a.slug}: essay ${s} bestaat niet.`);
+
+const S = maak({ ESSAYS, ARTIKELEN });
 const { P } = S;
 // Onderwerp van een essay (essays.json) naar het adresdeel van de filter, bv. Genoeg -> genoeg.
 const ONDERWERP_ID = (o) => (S.ONDERWERP[o] ? S.ONDERWERP[o].id : '');
@@ -283,6 +296,8 @@ function onderwerpLink(slug) {
   const o = (META[slug] || {}).onderwerp; const id = ONDERWERP_ID(o);
   return id ? ` · <a href="/essays/?onderwerp=${id}">${esc(o)}</a>` : '';
 }
+// Een artikel dat dit essay noemt in zijn kopblok, krijgt hier een link terug.
+const leesOok = (slug) => ARTIKELEN.filter((a) => a.essays.includes(slug)).map((a) => `<p class="ui" style="margin-top:28px">Met de regels en bedragen erbij: <a href="${a.pad}">${esc(a.titel)}</a></p>\n `).join('');
 function essayPagina(e, i) {
   const vorige = edities[i + 1], volgende = edities[i - 1];
   const dek = (META[e.slug] && META[e.slug].dek) || e.ondertitel || e.beschrijving || '';
@@ -300,7 +315,7 @@ function essayPagina(e, i) {
  </div>
  <p class="klein" style="margin-top:28px">Algemene informatie, geen persoonlijk advies. Regels en bedragen kunnen sindsdien zijn veranderd.</p>
  <div class="blok stapel" style="margin-top:44px"><p class="lab">Keuzes die standhouden</p><h2 style="font-size:28px">Krijg elke zaterdag het volgende essay.</h2><p>Eén keuze, één inzicht en één stap. Om te lezen met je koffie erbij.</p>${S.mail('m-essay', 'Aanmelden')}${S.vrij('nl')}</div>
- <p class="ui" style="margin-top:28px">Liever samen kijken naar jouw situatie? <a href="/levensplanning/">Bekijk levensplanning</a>.</p>
+ ${leesOok(e.slug)}<p class="ui" style="margin-top:28px">Liever samen kijken naar jouw situatie? <a href="/levensplanning/">Bekijk levensplanning</a>.</p>
  <nav class="buren" aria-label="Meer essays">${vorige ? `<a href="/essays/${vorige.slug}/">← ${esc(vorige.titel)}</a>` : '<span></span>'}${volgende ? `<a href="/essays/${volgende.slug}/">${esc(volgende.titel)} →</a>` : '<span></span>'}</nav>
 </div></article>`;
   const jsonld = [{
@@ -315,6 +330,71 @@ function essayPagina(e, i) {
     + romp('nl', inhoud, { cur: 'essays' }) + staart();
   schrijf(pad + 'index.html', html);
   BRONNEN.push([pad, null]);
+}
+
+// ---------- artikelpagina's ----------
+const ARTKNOP = {
+  stoppen: { tekst: 'Bekijk de gratis e-mailcursus', href: '/resources/wanneer-kan-ik-stoppen/', img: 'r-wanneer-kan-ik-stoppen.webp' },
+  overzicht: { tekst: 'Bekijk het invuloverzicht', href: '/resources/als-ik-er-niet-meer-ben/', img: 'r-als-ik-er-niet-meer-ben.webp' },
+  leidraad: { tekst: 'Bekijk de gespreksleidraad', href: '/resources/je-kind-helpen/', img: 'r-je-kind-helpen.webp' },
+  kennismaking: { tekst: 'Plan een gratis kennismaking', href: S.BOOK },
+};
+const artKnop = (naam) => { const k = ARTKNOP[naam]; if (!k) throw new Error(`Onbekende knop: ${naam}`); return `<p><a class="knop" href="${k.href}">${k.tekst}</a></p>`; };
+const ankertje = (s) => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, '').trim().replace(/ +/g, '-');
+function artTabel(b) {
+  const rij = (r) => r.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+  const [kopRij, , ...rest] = b.split('\n');
+  const kop = rij(kopRij), rijen = rest.map(rij);
+  // Twee kolommen of alleen korte bedragen: dan past de tabel naast elkaar op een telefoon. Anders komen de cellen daar onder elkaar, met de kolomnaam ervoor.
+  const getallen = kop.length === 2 || rijen.every((r) => r.slice(1).every((c) => c.length < 13));
+  return `<div class="arttabel${getallen ? ' getallen' : ''}${kop.length > 4 ? ' smal' : ''}"><table><thead><tr>${kop.map((c) => (c ? `<th scope="col">${inline(c)}</th>` : '<td></td>')).join('')}</tr></thead><tbody>${rijen.map((r) => `<tr>${r.map((c, i) => (i ? `<td data-l="${esc(kop[i])}">${inline(c)}</td>` : `<th scope="row">${inline(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function artikelHtml(md) {
+  const uit = [], faq = [];
+  let modus = '', bronnen = null;
+  for (const b of md.split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean)) {
+    if (b.startsWith('## ')) {
+      const kop = b.slice(3);
+      if (modus === 'faq') uit.push('{{FAQ}}');
+      modus = kop === 'Veelgestelde vragen' ? 'faq' : kop === 'Bronnen' ? 'bronnen' : '';
+      if (modus === 'bronnen') bronnen = []; else uit.push(`<h2 id="${ankertje(kop)}">${inline(kop)}</h2>`);
+      continue;
+    }
+    const blok = b.startsWith('### ') ? `<h3>${inline(b.slice(4))}</h3>`
+      : b.startsWith('~ ') ? `<p class="klein">${inline(b.slice(2))}</p>`
+      : b.startsWith('|') ? artTabel(b) : null;
+    const [, soort, naam] = b.match(/^\[\[(knop|kaart):([a-z]+)\]\]$/) || [];
+    if (modus === 'faq') { const [v, ...a] = b.split('\n'); faq.push([inline(v.replace(/^\*\*|\*\*$/g, '')), `<p>${inline(a.join(' '))}</p>`]); continue; }
+    if (modus === 'bronnen') { bronnen.push(blok || markdownNaarHtml(b).join('')); continue; }
+    if (soort === 'knop') { uit.push(artKnop(naam)); continue; }
+    if (soort === 'kaart') { const k = ARTKNOP[naam]; uit.push(`<div class="blok artkaart"><img src="/img/${k.img}" alt="" width="600" height="800" loading="lazy"><div>${uit.pop()}${artKnop(naam)}</div></div>`); continue; }
+    uit.push(blok || markdownNaarHtml(b).join(''));
+  }
+  const html = uit.join('\n ').replace('{{FAQ}}', `<div class="vragen">${faqHtml(faq)}</div>`)
+    + (bronnen ? `\n <details class="bronnen"><summary>Bronnen</summary><div>${bronnen.join('\n ')}</div></details>` : '');
+  return { html: html.replace(/€ (?=\d)/g, '€&nbsp;'), faq };
+}
+function artikelPagina(a) {
+  const { html: tekst, faq } = artikelHtml(a.body);
+  const inhoud = `
+<article class="sec"><div class="kol">
+ <a class="terug" href="/resources/">← Resources</a>
+ <div class="stapel artkop"><p class="lab">${esc(a.label)}</p><h1>${esc(a.titel)}</h1>
+ <p class="artwie"><img src="/img/vierkant.webp" alt="" width="44" height="44"><span>Door <a href="/over/">Arko Hoondert</a>, financieel levensplanner<br>Nagekeken op <time datetime="${a.nagekeken}">${datumNL(a.nagekeken)}</time> · <span class="heel">${leestijd(a.body.split('## Bronnen')[0])} minuten lezen</span></span></p></div>
+ <div class="essay art">
+ ${tekst}
+ </div>
+</div></article>`;
+  const jsonld = [{
+    '@type': 'Article', headline: a.titel, description: a.omschrijving, datePublished: a.datum, dateModified: a.nagekeken > a.datum ? a.nagekeken : a.datum, inLanguage: 'nl',
+    author: PERSOON, publisher: { '@id': `${SITE}/#arko` }, mainEntityOfPage: SITE + a.pad, image: SITE + OG.portret.src,
+  }, { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Resources', item: `${SITE}/resources/` }, { '@type': 'ListItem', position: 2, name: a.titel, item: SITE + a.pad }] }];
+  if (faq.length) jsonld.push(faqLd(faq));
+  // Google kapt lange titels af: dan zonder naam, net als bij de essays.
+  const titel = a.zoek_titel.length > 65 ? a.zoek_titel.replace(/ · Arko Hoondert$/, '') : a.zoek_titel;
+  schrijf(a.pad + 'index.html', kopHtml({ lang: 'nl', titel, beschrijving: a.omschrijving, deelTitel: `${a.titel} · Arko Hoondert`, pad: a.pad, jsonld, ogType: 'article' })
+    + romp('nl', inhoud, { cur: 'resources' }) + staart());
+  BRONNEN.push([a.pad, null]);
 }
 
 // ---------- downloadpagina's ----------
@@ -444,6 +524,7 @@ function bouw() {
     .replace('{{BOEK_API}}', BOEKEN.api).replace('{{BOOK}}', BOEKEN.link));
   for (const k of GEBOUWD) bouwVast(k);
   edities.forEach(essayPagina);
+  ARTIKELEN.forEach(artikelPagina);
   for (const d of DOWNLOADS) downloadPagina(d);
   nieuwsbriefPagina();
   for (const l of LOSSE) lossePagina(l);
@@ -485,7 +566,7 @@ function bouw() {
   writeFileSync(join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`);
   if (zonderOnderwerp.length) console.warn(`Let op, essay zonder onderwerp (zet het in _bron/essays.json; staat nu alleen onder Alle onderwerpen):\n  ${zonderOnderwerp.join('\n  ')}`);
   if (CONCEPT.length) console.warn(`Let op, nog geen Kit-formulier (formulier staat uit, pagina niet in de sitemap):\n  ${CONCEPT.join('\n  ')}`);
-  console.log(`Gebouwd: ${GEBOUWD.length} pagina's, ${edities.length} essays, ${DOWNLOADS.length} downloads, ${LOSSE.length} losse pagina's, ${DOOR.length + edities.length + 2} doorverwijzingen.`);
+  console.log(`Gebouwd: ${GEBOUWD.length} pagina's, ${edities.length} essays, ${ARTIKELEN.length} artikelen, ${DOWNLOADS.length} downloads, ${LOSSE.length} losse pagina's, ${DOOR.length + edities.length + 2} doorverwijzingen.`);
 }
 bouw();
 export { KIT };
