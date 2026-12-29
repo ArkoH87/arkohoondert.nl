@@ -88,7 +88,7 @@ Een bank kan ook dingen die ik niet doe. Je vermogen beheren, bijvoorbeeld, of e
 
 Voor de meeste producten niet meer. Bij bijvoorbeeld een hypotheek of een levensverzekering mogen de kosten van het advies niet in het product zitten. Je betaalt de adviseur dus zelf. Bij spaarrekeningen, schadeverzekeringen en consumptief krediet mag een adviseur nog wel provisie krijgen.
 
-**En een percentage van je vermogen?** Dat mag, want je betaalt het zelf. Reken het wel even om. Bij 1 procent over € 500.000 is het € 5.000 per jaar, elk jaar opnieuw. Los je je huis af of help je je kinderen, dan verdient je adviseur minder. Vraag dus wat die adviseur daarvan vindt.
+**En een percentage van je vermogen?** Ook dat kom je tegen, vooral bij vermogensadvies. In een lijst van 183 vermogensadviseurs rekenen er minstens 24 een percentage per jaar. Dat mag, want je betaalt het zelf. Reken het wel even om. Bij 1 procent over € 500.000 is het € 5.000 per jaar, elk jaar opnieuw. Los je je huis af of help je je kinderen, dan verdient je adviseur minder. Vraag dus wat die adviseur daarvan vindt.
 
 Vraag een planner daarom altijd wie hem nog meer betaalt. Bij mij ben jij de enige. Ik verkoop geen producten, krijg geen provisie en heb geen vergunning op grond van de Wft. Heb je een product nodig, dan verwijs ik je naar een adviseur die die vergunning wel heeft. Ook daar krijg ik niets voor.
 
@@ -130,4 +130,5 @@ Nagelezen op 29 december 2026.
 - Vermogen voor private banking, en wat beheer kost: [Vermogensbeheer.nl](https://www.vermogensbeheer.nl/artikelen/private-banking-overwegen)
 - Een plan als onderdeel van de bank: [ABN AMRO MeesPierson](https://www.abnamro.nl/nl/privatebanking/vermogensplanning/index.html)
 - Wie betaalt de adviseur: [AFM](https://www.afm.nl/nl-nl/consumenten/themas/financieel-advies/advieskosten)
+- Hoeveel adviseurs een percentage rekenen, zelf geteld: [Ynvest](https://www.ynvest.finance/vermogensadviseurs/)
 - Provisie en een percentage dat je zelf betaalt: [artikel 168a Besluit Gedragstoezicht](https://wetten.overheid.nl/BWBR0020421/2026-10-30)
