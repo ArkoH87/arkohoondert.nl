@@ -5,7 +5,7 @@
 ## Kern
 
 - Vak: financiële levensplanning. Een plan voor de komende tien tot twintig jaar: eerst hoe je wilt leven, daarna wat dat betekent voor je geld. Meestal met stellen, aan de keukentafel of via video.
-- Onafhankelijk: Arko verkoopt geen producten, bemiddelt niet en ontvangt geen provisie, ook niet voor een doorverwijzing. Hij heeft geen vergunning op grond van de Wft en adviseert niet over specifieke financiële producten; voor een hypotheek, verzekering of belegging verwijst hij naar een adviseur met vergunning.
+- Zonder producten en provisie: Arko verkoopt geen producten, bemiddelt niet en ontvangt geen provisie, ook niet voor een doorverwijzing. Hij heeft geen vergunning op grond van de Wft en adviseert niet over specifieke financiële producten; voor een hypotheek, verzekering of belegging verwijst hij naar een adviseur met vergunning.
 - Werkwijze: een gratis kennismaking van twintig minuten via video, daarna inventarisatie, keuzegesprek, het plan op papier en twee weken later een standhoudgesprek.
 - Prijzen (inclusief btw, vast vooraf): Financieel Levensplan in loondienst of met pensioen €3.500 of €4.500, met een eenmanszaak €4.550 of €6.000, met een bv €5.808 of €9.075, afhankelijk van hoe ingewikkeld de situatie is. Kantelmoment (één grote keuze) €2.250 of €2.950. Nalaten geregeld €1.750 of €2.650. Geven aan het goede doel €1.350 of €1.950. Het gesprek: 90 minuten alleen €450, 120 minuten samen €550. Maatwerk: uurtarief €200 inclusief btw, met een vaste prijs of plafond vooraf. Abonnementen na een starttraject: Jaarbegeleiding €135, Huisplanner €345 en Familieplanner €995 per maand. Alle prijzen staan ook exclusief btw op https://arkohoondert.nl/levensplanning/.
 - Voor internationals: Staying for good, in het Engels: https://arkohoondert.nl/en/life-planning/.
@@ -36,6 +36,11 @@
 - [Over](https://arkohoondert.nl/over/): het verhaal van Arko.
 - [Essays](https://arkohoondert.nl/essays/): alle essays, met zoeken en onderwerpen.
 - [Resources](https://arkohoondert.nl/resources/): gratis hulpmiddelen en de online cursus.
+- [Hoeveel geld heb je nodig om te stoppen met werken?](https://arkohoondert.nl/resources/stoppen-met-werken/): artikel met rekenvoorbeeld en bedragen 2027.
+- [Je kind helpen met een huis](https://arkohoondert.nl/resources/kind-helpen-met-huis/): artikel over schenken, lenen, meetekenen of wachten, bedragen 2027.
+- [Pensioen als dga](https://arkohoondert.nl/resources/pensioen-dga/): artikel over de vier potten waar een dga van leeft na het stoppen.
+- [Je nalatenschap regelen](https://arkohoondert.nl/resources/nalatenschap-regelen/): artikel in zes stappen, met de erfbelasting in 2027.
+- [Wat kost een financieel planner?](https://arkohoondert.nl/resources/wat-kost-een-financieel-planner/): artikel over prijzen, het plan van een bank en wanneer een plan te veel is.
 - [Weet jij wat je wil?](https://arkohoondert.nl/weet-jij-wat-je-wil/): scan om in je eigen woorden op te schrijven waar je voor leeft en wat voorgaat, met een persoonlijk manifest aan het eind.
 - [Levensplanning](https://arkohoondert.nl/levensplanning/): werkwijze, keuzehulp, alle prijzen en veelgestelde vragen.
 - [Voorbeeld van een financieel levensplan](https://arkohoondert.nl/levensplanning/voorbeeld/): Ingrid en Paul, een verzonnen stel, van hun vraag tot hun keuzes in drie levens.

@@ -70,7 +70,7 @@ const tussenform=`<aside class="tussenform" id="tussenform" aria-labelledby="tus
   <button class="verder" type="button" hidden>Verder lezen <span aria-hidden="true">↓</span></button>
  </div></aside>`;
 
-const ESSAYS=ctx.ESSAYS;
+const ESSAYS=ctx.ESSAYS, ARTIKELEN=ctx.ARTIKELEN||[];
 // Zes onderwerpen voor de essays (besluit Arko 27 dec 2026, vervangt de set van 18 dec). Per onderwerp: adres, Engels woord, de spanning in NL en EN, de R eronder.
 // Oude adressen (?onderwerp=waarvoor, gewoonte, genoeg, samen, uitstel) blijven werken: zie OUD in _bron/site.js.
 const ONDERWERP={
@@ -221,7 +221,13 @@ P.resources={lang:'nl',t:'Resources',h:`
   ${KAARTEN.join('\n  ')}
  </ul>
 </div></section>
-<section class="sec rblok"><div class="breed rcursus">
+${ARTIKELEN.length?`<section class="sec rblok" id="artikelen"><div class="kol">
+ <div class="c stapel"><h2>Artikelen.</h2><p class="mute">Grote vragen over geld en leven, met de regels en bedragen van nu.</p></div>
+ <ul class="lijst artlijst">
+  ${ARTIKELEN.map(a=>`<li><h3><a href="${a.pad}">${a.titel}</a></h3><p>${a.kaart}</p></li>`).join('\n  ')}
+ </ul>
+</div></section>
+`:''}<section class="sec rblok"><div class="breed rcursus">
  <a class="rimg groot" href="#cursus" aria-hidden="true" tabindex="-1"><img src="/img/r-jouw-financieel-levensplan.webp" alt="" width="600" height="800"></a>
  <div class="stapel">
   <p class="lab">Online cursus · eigen tempo</p>

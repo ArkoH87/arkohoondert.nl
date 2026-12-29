@@ -613,3 +613,22 @@ footer .wet{max-width:640px;margin:22px auto 0;font-size:12px;line-height:1.6;co
 .afsform .knop{justify-self:start}.afsform .knop:disabled{opacity:.6}
 .afsklaar{margin-top:22px}.afsklaar p{margin:10px 0 22px}
 @media(max-width:700px){.afs{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border:0;border-radius:0}.afskop{padding:10px 20px}.afskop h2{font-size:22px}.afslijf{padding:16px 20px 32px}.afskies{grid-template-columns:minmax(0,1fr);gap:24px;margin-top:14px}.afsweek,.afsdagen{gap:4px}.afstijden{grid-template-columns:repeat(3,minmax(0,1fr))}.afsform .knop{width:100%}}
+/* Artikelen onder Resources */
+.artlijst{margin-top:28px;border-top:1px solid var(--rule)}.artlijst li{display:block;border-bottom:1px solid var(--rule)}
+.artkop{margin:32px 0 36px}
+.artwie{display:flex;gap:14px;align-items:center;font:400 14px/1.5 var(--ui);color:var(--muted)}.artwie img{border-radius:50%;flex:none}.artwie a{color:inherit}
+.art h2{font-size:clamp(25px,3vw,31px);line-height:1.22;margin:2em 0 .55em}
+.art h2+*,.art h3+*{margin-top:0}
+.art>p+.klein,.art>ul+.klein{margin-top:1.4em}
+.art>p,.art>.blok,.art>.arttabel{margin-top:1.15em}
+.arttabel{margin-bottom:1.6em}.arttabel td,.arttabel th{padding:11px 16px 11px 0}
+.arttabel thead th{vertical-align:bottom;letter-spacing:.06em;text-transform:none;font-size:14px}
+.arttabel tbody th{font:400 16px/1.45 var(--ui);letter-spacing:0;text-transform:none;color:var(--ink)}
+.arttabel.getallen td,.arttabel.getallen th{font-variant-numeric:tabular-nums}.arttabel.getallen td{min-width:0}.heel{white-space:nowrap}
+.artkaart{display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;align-items:center;margin-bottom:1.6em}.artkaart img{width:100%;height:auto}.artkaart p+p{margin-top:18px}
+.art .vragen p{font-size:18px}
+.bronnen{margin-top:48px;border-top:1px solid var(--rule)}.bronnen ul,.bronnen p{font:400 15px/1.55 var(--ui)}.bronnen li{overflow-wrap:anywhere}
+@media(max-width:600px){.artkaart{grid-template-columns:minmax(0,1fr);gap:20px}.artkaart img{width:96px}.artkaart .knop{padding-inline:18px}
+.arttabel:not(.getallen) thead{display:none}.arttabel:not(.getallen) tr{display:block;padding:14px 0;border-bottom:1px solid var(--rule)}.arttabel:not(.getallen) tr>*{display:block;padding:2px 0;border:0}.arttabel:not(.getallen) td::before{content:attr(data-l);display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+.arttabel:not(.getallen) tbody th{font-size:18px}
+.arttabel.getallen td,.arttabel.getallen tbody th{padding-right:8px;font-size:15px}.arttabel.getallen thead th{padding-right:8px;font-size:13px;letter-spacing:0}.arttabel.smal td,.arttabel.smal tbody th{padding-right:6px;font-size:13px}.arttabel.smal thead th{padding-right:6px;font-size:12px}}
