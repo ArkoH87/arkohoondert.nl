@@ -295,7 +295,7 @@ const DRIELEVENS=[
 
 P.levensplanning={lang:'nl',t:'Levensplanning',h:`
 <section class="sec lpboven"><div class="breed lptwee">
- <div class="lpprofiel"><img src="/img/vierkant.webp" alt="Arko Hoondert" width="800" height="800"><div><p class="lpnaam">Arko Hoondert</p><p class="lprol">Financieel levensplanner</p>${STERREN?`<p class="lpscore"><a href="${STERREN.url}" target="_blank" rel="noopener">${sterRij(STERREN.score)}<span>${String(STERREN.score).replace('.',',')} van 5, ${STERREN.aantal} ${STERREN.aantal===1?'beoordeling':'beoordelingen'} op ${STERREN.bron}</span></a></p>`:''}</div>${volglinks}</div>
+ <div class="lpprofiel"><div class="lpfoto"><img src="/img/vierkant.webp" alt="Arko Hoondert" width="800" height="800"></div><div><p class="lpnaam">Arko Hoondert</p><p class="lprol">Financieel levensplanner</p>${STERREN?`<p class="lpscore"><a href="${STERREN.url}" target="_blank" rel="noopener">${sterRij(STERREN.score)}<span>${String(STERREN.score).replace('.',',')} van 5, ${STERREN.aantal} ${STERREN.aantal===1?'beoordeling':'beoordelingen'} op ${STERREN.bron}</span></a></p>`:''}</div>${volglinks}</div>
  <div class="lprechts">
   <div class="lpkaart" id="kennismaking"><p class="lab">Aan tafel of via video</p><h1>Financiële levensplanning</h1><p>Loop je rond met een grote keuze over je werk, je huis, je kinderen of wat je nalaat? Samen maken we één plan. Eerst hoe je wilt leven, dan je geld.</p>
    <dl class="lpprijs"><div><dt>Kennismaking</dt><dd>20 minuten, gratis</dd></div><div><dt>Financieel Levensplan</dt><dd>Vanaf € 3.500 <span>incl. btw</span></dd></div></dl>
@@ -369,7 +369,7 @@ ${ERVARINGEN.length?`<section class="sec lps" id="ervaringen"><div class="breed 
 // Voor mensen die Arko via LinkedIn kent: veertig minuten kennismaken. Alleen via de link die hij deelt, dus niet in het menu, de sitemap of Google.
 P.chat={lang:'nl',t:'Kennismaken',robots:'noindex, follow',h:`
 <section class="sec lpboven"><div class="breed lptwee">
- <div class="lpprofiel"><img src="/img/vierkant.webp" alt="Arko Hoondert" width="800" height="800"><div><p class="lpnaam">Arko Hoondert</p><p class="lprol">Financieel levensplanner</p></div>${volglinks}</div>
+ <div class="lpprofiel"><div class="lpfoto"><img src="/img/vierkant.webp" alt="Arko Hoondert" width="800" height="800"></div><div><p class="lpnaam">Arko Hoondert</p><p class="lprol">Financieel levensplanner</p></div>${volglinks}</div>
  <div class="lprechts"><div class="lpkaart"><p class="lab">Via LinkedIn</p><h1>Laten we kennismaken.</h1>
   <p>Op LinkedIn lees je vooral mijn verhaal. Ik ben benieuwd naar dat van jou.</p>
   <p>Jij kiest waar het over gaat: je werk, een keuze waar je over twijfelt, of iets wat we samen kunnen doen.</p>
