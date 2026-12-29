@@ -296,7 +296,7 @@ td.n,th.n{text-align:right;white-space:nowrap;padding-right:0}
 .lpdoen .klein{margin-top:4px}
 .lpdoen .lpwft{margin-top:16px}
 .lpboven{padding-top:28px}
-.lpprofiel img{display:block;width:100%;height:auto;aspect-ratio:.88;object-fit:cover}
+.lpprofiel img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .lpnaam{font:400 clamp(34px,4.4vw,50px)/1.1 var(--ed);letter-spacing:-.025em;color:var(--ink);margin:26px 0 8px}
 .lprol{font:400 18px/1.4 var(--ui);color:var(--muted)}
 .lpscore{margin:12px 0 0;font:400 15px/1.4 var(--ui)}
