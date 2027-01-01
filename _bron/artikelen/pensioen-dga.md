@@ -104,7 +104,7 @@ Nagelezen op 29 december 2026.
 - AOW-bedragen 2027: [Sociale Verzekeringsbank](https://www.svb.nl/nl/aow/bedragen-aow/aow-bedragen)
 - Pensioen in eigen beheer: [Belastingdienst](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/winst/vennootschapsbelasting/uitfaseren-pensioen-in-eigen-beheer)
 - Lenen van je bv, partner en eigen huis: [Belastingdienst](https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/aanmerkelijk_belang)
-- Grens voor lenen na 2027: [SRA, december 2026](https://www.sra.nl/nieuws/004501/2026/12/aanpassingen-belastingtarieven-en-vrijstellingen-vanaf-2027-2028-en-2029)
+- Grens voor lenen na 2027: [Ondernemersplein van de overheid](https://ondernemersplein.overheid.nl/wetswijzigingen/inkomstenbelasting-box2-verandert-2027/)
 - Box 2 en lenen van je bv in 2027: [Rijksoverheid, 16 december 2026](https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/belangrijkste-belastingwijzigingen-2027)
 - Salaris van een dga in 2027: [Staatscourant 2026, 43889](https://zoek.officielebekendmakingen.nl/stcrt-2026-43889.html)
 - Lijfrente aftrekken: [Belastingdienst](https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/prive/werk_en_inkomen/lijfrente/aftrekken-lijfrentepremies/aftrekken-lijfrentepremies)

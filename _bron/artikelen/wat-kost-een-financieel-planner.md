@@ -35,7 +35,7 @@ Ik ben zelf financieel planner, dus ik heb hier belang bij. Daarom staat bij elk
 | Heel plan voor particulieren, vijf kantoren | € 1.495 tot € 3.933 |
 | Heel plan voor ondernemers, drie van deze kantoren | € 2.750 tot € 7.563 |
 | Levensplan met vijf gesprekken, één van deze kantoren | € 9.075 alleen, € 10.588 samen |
-| Uurtarief, drie andere kantoren | € 146 tot € 254 |
+| Uurtarief, drie andere kantoren | € 146 tot € 263 |
 
 Dit zijn prijzen die planners zelf op hun site zetten, bekeken op 29 december 2026. Het is geen gemiddelde van alle planners. Noemt een kantoor de prijs zonder btw, dan is 21 procent erbij geteld.
 
@@ -130,7 +130,7 @@ Nagelezen op 29 december 2026.
 - Heel plan voor ondernemers: Financieel Plan Marian € 2.750 (eenmanszaak of vof), Altijd Voor Elkaar € 2.750 tot € 4.250 (ook met een bv), Holistic Banker € 7.563
 - Levensplan met vijf gesprekken: Holistic Banker € 9.075 alleen, € 10.588 samen
 - Kosten zijn maatwerk: [FFP](https://ffp.nl/wat-is-financial-planning/kosten-financieel-planner/)
-- Uurtarieven van € 121, € 175 en € 210 zonder btw: [Financieel Wijzer](https://financieel-wijzer.nl/over-financieel-wijzer/tarieven/), [Pluijm Advies](https://www.pluijmadvies.nl/overons/onze-tarieven), [Zicht](https://www.zichtadviseurs.nl/app/uploads/2025/12/Zicht_Tariefkaart_Financieel-advies-0126.pdf)
+- Uurtarieven van € 121, € 175 en € 217,50 zonder btw: [Financieel Wijzer](https://financieel-wijzer.nl/over-financieel-wijzer/tarieven/), [Pluijm Advies](https://www.pluijmadvies.nl/overons/onze-tarieven), [Zicht](https://www.zichtadviseurs.nl/doc/tariefkaart-particulier-financieel-advies)
 - Vermogen voor private banking, en wat beheer kost: [Vermogensbeheer.nl](https://www.vermogensbeheer.nl/artikelen/private-banking-overwegen)
 - Een plan bij de bank: [ABN AMRO MeesPierson](https://www.abnamro.nl/nl/privatebanking/vermogensplanning/index.html) (kosteloos voor klanten), [Rabobank](https://www.rabobank.nl/particulieren/privatebanking/vermogensplanning/) (rekent kosten)
 - Wie betaalt de adviseur: [AFM](https://www.afm.nl/nl-nl/consumenten/themas/financieel-advies/advieskosten), [Rijksoverheid](https://www.rijksoverheid.nl/onderwerpen/financiele-sector/vraag-en-antwoord/wat-betekent-het-provisieverbod-voor-mij-als-consument)
